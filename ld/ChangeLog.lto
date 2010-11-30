@@ -1,3 +1,22 @@
+2010-11-30  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR driver/42690
+	* ldgram.y: Remove cmdline to lang_add_input_file.
+	* pe-dll.c (build_filler_bfd): Likewise.
+	(add_bfd_to_link): Likewise.
+	* plugin.c (add_input_file): Likewise.
+	(add_input_library): Likewise.
+
+	* ldlang.c (new_afile): Remove cmdline.  Set cmdline to FALSE.
+	(lang_add_input_file): Remove cmdline.
+	(lang_init):  Remove cmdline to lang_add_input_file.
+	(lookup_name): Likewise.
+
+	* ldlang.h (lang_input_statement_type): Remove cmdline.
+
+	* lexsup.c (parse_args): Remove cmdline to lang_add_input_file.
+	Set cmdline to TRUE.
+
 2010-11-23  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR driver/42690

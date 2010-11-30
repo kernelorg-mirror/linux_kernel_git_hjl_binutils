@@ -963,7 +963,7 @@ build_filler_bfd (int include_edata)
   lang_input_statement_type *filler_file;
   filler_file = lang_add_input_file ("dll stuff",
 				     lang_input_file_is_fake_enum,
-				     NULL, FALSE);
+				     NULL);
   filler_file->the_bfd = filler_bfd = bfd_create ("dll stuff",
 						  link_info.output_bfd);
   if (filler_bfd == NULL
@@ -2827,7 +2827,7 @@ add_bfd_to_link (bfd *abfd, const char *name, struct bfd_link_info *linfo)
 
   fake_file = lang_add_input_file (name,
 				   lang_input_file_is_fake_enum,
-				   NULL, FALSE);
+				   NULL);
   fake_file->the_bfd = abfd;
   ldlang_add_file (fake_file);
 

@@ -242,7 +242,7 @@ void
 mri_load (const char *name)
 {
   base = 0;
-  lang_add_input_file (name, lang_input_file_is_file_enum, NULL, FALSE);
+  lang_add_input_file (name, lang_input_file_is_file_enum, NULL);
 }
 
 void

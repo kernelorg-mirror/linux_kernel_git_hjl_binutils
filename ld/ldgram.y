@@ -361,22 +361,22 @@ ifile_p1:
 input_list:
 		NAME
 		{ lang_add_input_file($1,lang_input_file_is_search_file_enum,
-				 (char *)NULL, FALSE); }
+				 (char *)NULL); }
 	|	input_list ',' NAME
 		{ lang_add_input_file($3,lang_input_file_is_search_file_enum,
-				 (char *)NULL, FALSE); }
+				 (char *)NULL); }
 	|	input_list NAME
 		{ lang_add_input_file($2,lang_input_file_is_search_file_enum,
-				 (char *)NULL, FALSE); }
+				 (char *)NULL); }
 	|	LNAME
 		{ lang_add_input_file($1,lang_input_file_is_l_enum,
-				 (char *)NULL, FALSE); }
+				 (char *)NULL); }
 	|	input_list ',' LNAME
 		{ lang_add_input_file($3,lang_input_file_is_l_enum,
-				 (char *)NULL, FALSE); }
+				 (char *)NULL); }
 	|	input_list LNAME
 		{ lang_add_input_file($2,lang_input_file_is_l_enum,
-				 (char *)NULL, FALSE); }
+				 (char *)NULL); }
 	|	AS_NEEDED '('
 		  { $<integer>$ = add_DT_NEEDED_for_regular; add_DT_NEEDED_for_regular = TRUE; }
 		     input_list ')'
