@@ -986,7 +986,8 @@ static lang_input_statement_type *
 new_afile (const char *name,
 	   lang_input_file_enum_type file_type,
 	   const char *target,
-	   bfd_boolean add_to_list)
+	   bfd_boolean add_to_list,
+	   bfd_boolean cmdline)
 {
   lang_input_statement_type *p;
 
@@ -1003,6 +1004,7 @@ new_afile (const char *name,
   lang_has_input_file = TRUE;
   p->target = target;
   p->sysrooted = FALSE;
+  p->cmdline = cmdline;
 
   if (file_type == lang_input_file_is_l_enum
       && name[0] == ':' && name[1] != '\0')
@@ -1084,9 +1086,10 @@ new_afile (const char *name,
 lang_input_statement_type *
 lang_add_input_file (const char *name,
 		     lang_input_file_enum_type file_type,
-		     const char *target)
+		     const char *target,
+		     bfd_boolean cmdline)
 {
-  return new_afile (name, file_type, target, TRUE);
+  return new_afile (name, file_type, target, TRUE, cmdline);
 }
 
 struct out_section_hash_entry
@@ -1183,7 +1186,7 @@ lang_init (void)
   lang_list_init (&lang_output_section_statement);
   lang_list_init (&file_chain);
   first_file = lang_add_input_file (NULL, lang_input_file_is_marker_enum,
-				    NULL);
+				    NULL, FALSE);
   abs_output_section =
     lang_output_section_statement_lookup (BFD_ABS_SECTION_NAME, 0, TRUE);
 
@@ -2523,7 +2526,7 @@ lookup_name (const char *name)
 
   if (search == NULL)
     search = new_afile (name, lang_input_file_is_search_file_enum,
-			default_target, FALSE);
+			default_target, FALSE, FALSE);
 
   /* If we have already added this file, or this file is not real
      don't add this file.  */

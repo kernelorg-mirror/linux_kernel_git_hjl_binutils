@@ -1,0 +1,23 @@
+2010-11-23  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR driver/42690
+	* ldfile.c (ldfile_try_open_bfd): Pass all files to plugin.  Set
+	cmdline.  Pass link_info.output_bfd to plugin_get_ir_dummy_bfd.
+
+	* ldgram.y: Pass cmdline with FALSE to lang_add_input_file.
+	* pe-dll.c (build_filler_bfd): Likewise.
+	(add_bfd_to_link): Likewise.
+	* plugin.c (add_input_file): Likewise.
+	(add_input_library): Likewise.
+
+	* ldlang.c (new_afile): Add and set cmdline.  
+	(lang_add_input_file): Add and pass cmdline.
+	(lang_init): Pass cmdline with FALSE to lang_add_input_file.
+	(lookup_name): Likewise.
+
+	* ldlang.h (lang_input_statement_type): Add cmdline.
+
+	* ldmain.c (add_archive_element): Set cmdline to FALSE.
+
+	* lexsup.c (parse_args): Pass cmdline with TRUE to
+	lang_add_input_file.

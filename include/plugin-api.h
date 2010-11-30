@@ -78,6 +78,7 @@ struct ld_plugin_input_file
   off_t offset;
   off_t filesize;
   void *handle;
+  int cmdline;
 };
 
 /* A symbol belonging to an input file managed by the plugin library.  */

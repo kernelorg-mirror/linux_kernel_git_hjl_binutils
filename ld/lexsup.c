@@ -758,7 +758,8 @@ parse_args (unsigned argc, char **argv)
 	  einfo (_("%P%F: use the --help option for usage information\n"));
 
 	case 1:			/* File name.  */
-	  lang_add_input_file (optarg, lang_input_file_is_file_enum, NULL);
+	  lang_add_input_file (optarg, lang_input_file_is_file_enum,
+			       NULL, TRUE);
 	  break;
 
 	case OPTION_IGNORE:
@@ -915,7 +916,8 @@ parse_args (unsigned argc, char **argv)
 	  ldfile_add_library_path (optarg, TRUE);
 	  break;
 	case 'l':
-	  lang_add_input_file (optarg, lang_input_file_is_l_enum, NULL);
+	  lang_add_input_file (optarg, lang_input_file_is_l_enum, NULL,
+			       TRUE);
 	  break;
 	case 'M':
 	  config.map_filename = "-";
@@ -1102,7 +1104,7 @@ parse_args (unsigned argc, char **argv)
 	      {
 		lang_add_input_file (optarg,
 				     lang_input_file_is_symbols_only_enum,
-				     NULL);
+				     NULL, TRUE);
 		break;
 	      }
 	  }

@@ -520,8 +520,10 @@ static enum ld_plugin_status
 add_input_file (const char *pathname)
 {
   ASSERT (called_plugin);
-  if (!lang_add_input_file (xstrdup (pathname), lang_input_file_is_file_enum,
-			    NULL))
+  if (trace_files || trace_file_tries)
+    info_msg ("Plugin add input file: %s\n", pathname);
+  if (!lang_add_input_file (xstrdup (pathname),
+			    lang_input_file_is_file_enum, NULL, FALSE))
     return LDPS_ERR;
   return LDPS_OK;
 }
@@ -531,8 +533,10 @@ static enum ld_plugin_status
 add_input_library (const char *pathname)
 {
   ASSERT (called_plugin);
+  if (trace_files || trace_file_tries)
+    info_msg ("Plugin add input library: %s\n", pathname);
   if (!lang_add_input_file (xstrdup (pathname), lang_input_file_is_l_enum,
-			    NULL))
+			    NULL, FALSE))
     return LDPS_ERR;
   return LDPS_OK;
 }
