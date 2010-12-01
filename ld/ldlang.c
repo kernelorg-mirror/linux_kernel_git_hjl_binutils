@@ -6420,6 +6420,7 @@ lang_process (void)
   open_input_bfds (statement_list.head, FALSE);
 
 #ifdef ENABLE_PLUGINS
+  if (plugin_active_plugins_p ())
     {
       union lang_statement_union **listend;
       /* Now all files are read, let the plugin(s) decide if there
