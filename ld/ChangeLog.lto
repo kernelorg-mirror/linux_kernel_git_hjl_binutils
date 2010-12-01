@@ -1,6 +1,18 @@
 2010-12-01  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR driver/42690
+	* testplug.c (cmdline_input_files): New.
+	(num_cmdline_input_files): Likewise.
+	(lto_output_file): Likewise.
+	(add_cmdline_input_file): Likewise.
+	(onclaim_file): Set lto_output_file.  Call add_cmdline_input_file
+	on unclaimed files.
+	(onall_symbols_read): Put LTO output files in the same order as
+	original linker command line input.
+
+2010-12-01  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR driver/42690
 	* ldfile (ldfile_try_open_bfd): Set BFD_PLUGIN if an input bfd
 	isn't claimed by plugin.
 

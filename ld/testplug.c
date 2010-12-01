@@ -135,6 +135,10 @@ static add_file_t *addfiles_list = NULL;
 /* We keep a tail pointer for easy linking on the end.  */
 static add_file_t **addfiles_tail_chain_ptr = &addfiles_list;
 
+static const char **cmdline_input_files = NULL;
+static unsigned int num_cmdline_input_files = 0;
+static const char *lto_output_file;
+
 /* Add a new claimfile on the end of the chain.  */
 static enum ld_plugin_status
 record_claim_file (const char *file)
@@ -513,6 +517,19 @@ onload (struct ld_plugin_tv *tv)
   return onload_ret;
 }
 
+static void
+add_cmdline_input_file (const struct ld_plugin_input_file *file)
+{
+  if (file->cmdline)
+    {
+      num_cmdline_input_files++;
+      cmdline_input_files
+	= realloc (cmdline_input_files,
+		   num_cmdline_input_files * sizeof (char *));
+      cmdline_input_files[num_cmdline_input_files - 1] = file->name;
+    }
+}
+
 /* Standard plugin API registerable hook.  */
 static enum ld_plugin_status
 onclaim_file (const struct ld_plugin_input_file *file, int *claimed)
@@ -539,12 +556,16 @@ onclaim_file (const struct ld_plugin_input_file *file, int *claimed)
     {
       claimfile->claimed = TRUE;
       claimfile->file = *file;
+      if (lto_output_file == NULL && num_cmdline_input_files)
+	lto_output_file = cmdline_input_files[num_cmdline_input_files - 1];
       if (claimfile->n_syms_used && !tv_add_symbols)
 	return LDPS_ERR;
       else if (claimfile->n_syms_used)
 	return (*tv_add_symbols) (claimfile->file.handle,
 				claimfile->n_syms_used, claimfile->symbols);
     }
+  else
+    add_cmdline_input_file (file);
 
   return claim_file_ret;
 }
@@ -567,10 +588,22 @@ onall_symbols_read (void)
     };
   claim_file_t *claimfile = dumpresolutions ? claimfiles_list : NULL;
   add_file_t *addfile = addfiles_list;
+  enum ld_plugin_status rv;
+  unsigned int i;
+
   TV_MESSAGE (LDPL_INFO, "hook called: all symbols read.\n");
+
+  for (i = 0; i < num_cmdline_input_files; i++)
+    {
+      rv = (*tv_add_input_file) (cmdline_input_files[i]);
+      if (rv != LDPS_OK)
+	return rv;
+      if (lto_output_file == cmdline_input_files[i])
+	break;
+    }
+
   for ( ; claimfile; claimfile = claimfile->next)
     {
-      enum ld_plugin_status rv;
       int n;
       if (claimfile->n_syms_used && !tv_get_symbols)
 	return LDPS_ERR;
@@ -602,6 +635,14 @@ onall_symbols_read (void)
       if (rv != LDPS_OK)
 	return rv;
     }
+
+  for (i++; i < num_cmdline_input_files; i++)
+    {
+      rv = (*tv_add_input_file) (cmdline_input_files[i]);
+      if (rv != LDPS_OK)
+	return rv;
+    }
+
   fflush (NULL);
   return all_symbols_read_ret;
 }
