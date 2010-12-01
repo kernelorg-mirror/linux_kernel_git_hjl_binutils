@@ -1,7 +1,3 @@
-2010-11-30  H.J. Lu  <hongjiu.lu@intel.com>
-
-	* plugin-api.h (ld_plugin_input_file): Change cmdline to bitfield.
-
 2010-11-23  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR driver/42690
