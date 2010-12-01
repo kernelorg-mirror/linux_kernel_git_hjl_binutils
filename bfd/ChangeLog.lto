@@ -1,0 +1,8 @@
+2010-12-01  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR driver/42690
+	* bfd.c (BFD_PLUGIN): New.
+	(BFD_FLAGS_SAVED): Add BFD_PLUGIN.
+	(BFD_FLAGS_FOR_BFD_USE_MASK): Likewise.
+
+	* bfd-in2.h: Regenerated.

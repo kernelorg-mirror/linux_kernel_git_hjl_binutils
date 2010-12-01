@@ -6422,6 +6422,7 @@ lang_process (void)
 #ifdef ENABLE_PLUGINS
   if (plugin_active_plugins_p ())
     {
+      bfd *p;
       union lang_statement_union **listend;
       /* Now all files are read, let the plugin(s) decide if there
 	 are any more to be added to the link before we call the
@@ -6431,11 +6432,42 @@ lang_process (void)
       if (plugin_call_all_symbols_read ())
 	einfo (_("%P%F: %s: plugin reported error after all symbols read\n"),
 	       plugin_error_plugin ());
-      /* If any new files were added, they will be on the end of the
-	 statement list, and we can open them now by getting open_input_bfds
-	 to carry on from where it ended last time.  */
+
       if (*listend)
-	open_input_bfds (*listend, FALSE);
+	{
+	  /* Exclude all sections in input bfd files processed by the
+	     plugin.  */
+	  for (p = link_info.input_bfds; p != (bfd *) NULL;
+	       p = p->link_next)
+	    {
+	      bfd *abfd = bfd_my_archive (p);
+	      if (!abfd)
+		abfd = p;
+	      if ((abfd->flags & BFD_PLUGIN) != 0)
+		{
+		  asection *sec;
+		  for (sec = p->sections; sec != NULL; sec = sec->next)
+		    sec->flags |= SEC_EXCLUDE;
+		}
+	    }
+
+	  /* Free the old already linked table and create a new one.  */
+	  bfd_section_already_linked_table_free ();
+	  if (!bfd_section_already_linked_table_init ())
+	    einfo (_("%P%F: Failed to create hash table\n"));
+
+	  /* Free the old hash table and create a new one.  */
+	  bfd_link_hash_table_free (link_info.output_bfd,
+				    link_info.hash);
+	  link_info.hash = bfd_link_hash_table_create (link_info.output_bfd);
+	  if (link_info.hash == NULL)
+	    einfo (_("%P%F: can not create hash table: %E\n"));
+
+	  /* If any new files were added, they will be on the end of the
+	     statement list, and we can open them now by getting
+	     open_input_bfds to carry on from where it ended last time.  */
+	  open_input_bfds (*listend, FALSE);
+	}
     }
 #endif /* ENABLE_PLUGINS */
 

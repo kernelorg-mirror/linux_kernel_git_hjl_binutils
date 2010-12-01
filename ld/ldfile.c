@@ -347,6 +347,8 @@ success:
 	      /* If plugin didn't claim the file, we don't need the dummy
 		 bfd.  Can't avoid speculatively creating it, alas.  */
 	      bfd_close_all_done (file.handle);
+	      /* Mark this input has been processed by plugin.  */
+	      entry->the_bfd->flags |= BFD_PLUGIN;
 	      entry->claimed = FALSE;
 	    }
 	}
