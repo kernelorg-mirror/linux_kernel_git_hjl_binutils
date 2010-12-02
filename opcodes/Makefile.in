@@ -301,7 +301,6 @@ LINK_FOR_BUILD = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) \
 	$(LDFLAGS_FOR_BUILD) -o $@
 
 @gnu_make@LIBTOOL := +$(LIBTOOL)
-@gnu_make@CC_FOR_BUILD := +$(CC_FOR_BUILD)
 libopcodes_la_LDFLAGS = $(am__append_1) -release `cat \
 	../bfd/libtool-soversion` @SHARED_LDFLAGS@
 @INSTALL_LIBBFD_TRUE@bfdlib_LTLIBRARIES = libopcodes.la
@@ -1184,6 +1183,7 @@ uninstall-am: uninstall-bfdincludeDATA uninstall-bfdlibLTLIBRARIES
 	tags tags-recursive uninstall uninstall-am \
 	uninstall-bfdincludeDATA uninstall-bfdlibLTLIBRARIES
 
+@gnu_make@override CC_FOR_BUILD := +$(CC_FOR_BUILD)
 
 disassemble.lo: disassemble.c
 @am__fastdepCC_TRUE@	$(LTCOMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ @archdefs@ $(srcdir)/disassemble.c
