@@ -1,0 +1,23 @@
+2010-12-02  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* Makefile.am (@gnu_make@CC_FOR_BUILD): Removed.
+	(@gnu_make@override CC_FOR_BUILD): New.
+	* Makefile.in: Regenerated.
+
+2010-12-02  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR binutils/12280
+	* Makefile.am (@gnu_make@LIBTOOL): New.
+	(@gnu_make@CC_FOR_BUILD): Likewise.
+
+	* configure.in: Remove GCC_CHECK_GNU_MAKE.  Add AM_GNU_MAKE.
+
+	* Makefile.in: Regenerated.
+	* configure: Likewise.
+
+2010-12-01  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR binutils/12280
+	* configure.in: Add GCC_CHECK_GNU_MAKE after AC_OUTPUT.
+	* aclocal.m4: Regenerated.
+	* configure: Likewise.

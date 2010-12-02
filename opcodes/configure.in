@@ -347,5 +347,7 @@ fi
 AC_SUBST(archdefs)
 AC_SUBST(BFD_MACHINES)
 
+AM_GNU_MAKE
+
 AC_CONFIG_FILES([Makefile po/Makefile.in:po/Make-in])
 AC_OUTPUT

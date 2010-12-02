@@ -50,14 +50,15 @@ DIST_COMMON = NEWS README ChangeLog $(srcdir)/Makefile.in \
 	ftruncate.c pread.c mremap.c yyscript.h yyscript.c \
 	$(srcdir)/../depcomp $(srcdir)/../ylwrap
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/../config/depstand.m4 \
+am__aclocal_m4_deps = $(top_srcdir)/../bfd/warning.m4 \
+	$(top_srcdir)/../config/depstand.m4 \
 	$(top_srcdir)/../config/gettext-sister.m4 \
+	$(top_srcdir)/../config/gnumake.m4 \
 	$(top_srcdir)/../config/lead-dot.m4 \
 	$(top_srcdir)/../config/nls.m4 \
 	$(top_srcdir)/../config/override.m4 \
 	$(top_srcdir)/../config/po.m4 \
-	$(top_srcdir)/../config/progtest.m4 \
-	$(top_srcdir)/../bfd/warning.m4 $(top_srcdir)/configure.ac
+	$(top_srcdir)/../config/progtest.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 am__CONFIG_DISTCLEAN_FILES = config.status config.cache config.log \
@@ -320,6 +321,7 @@ datarootdir = @datarootdir@
 docdir = @docdir@
 dvidir = @dvidir@
 exec_prefix = @exec_prefix@
+gnu_make = @gnu_make@
 host = @host@
 host_alias = @host_alias@
 host_cpu = @host_cpu@
@@ -1135,6 +1137,9 @@ uninstall-am:
 	mostlyclean-generic pdf pdf-am ps ps-am recheck recheck-html \
 	tags tags-recursive uninstall uninstall-am
 
+
+@gnu_make@override CC := +$(CC)
+@gnu_make@override CXX := +$(CXX)
 
 # Use an explicit dependency for the bison generated header file.
 expression.$(OBJEXT): yyscript.h

@@ -1,0 +1,10 @@
+2010-12-02  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR binutils/12280
+	* gnumake.m4 (GCC_CHECK_GNU_MAKE): Removed.
+	(AM_GNU_MAKE): New.
+
+2010-12-01  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR binutils/12280
+	* gnumake.m4: New.
