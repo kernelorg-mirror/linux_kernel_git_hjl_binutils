@@ -456,8 +456,8 @@ fi
 
 AC_LANG_POP(C++)
 
+AM_GNU_MAKE
+
 AM_MAINTAINER_MODE
 
 AC_OUTPUT(Makefile testsuite/Makefile po/Makefile.in:po/Make-in)
-
-GCC_CHECK_GNU_MAKE

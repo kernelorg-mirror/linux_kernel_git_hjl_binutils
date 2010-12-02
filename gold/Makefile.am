@@ -17,6 +17,9 @@ AM_CPPFLAGS = \
 	-DBINDIR="\"$(bindir)\"" -DTOOLBINDIR="\"$(tooldir)/bin\"" \
 	@INCINTL@
 
+@gnu_make@CC := +$(CC)
+@gnu_make@CXX := +$(CXX)
+
 LIBIBERTY = ../libiberty/libiberty.a
 
 if PLUGINS

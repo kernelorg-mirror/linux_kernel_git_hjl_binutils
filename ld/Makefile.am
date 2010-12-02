@@ -20,6 +20,7 @@ am__skipyacc =
 WARN_CFLAGS = @WARN_CFLAGS@
 NO_WERROR = @NO_WERROR@
 AM_CFLAGS = $(WARN_CFLAGS)
+@gnu_make@LIBTOOL := +$(LIBTOOL)
 
 # Conditionally enable the plugin interface.
 if ENABLE_PLUGINS

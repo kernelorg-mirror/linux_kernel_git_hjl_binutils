@@ -18,6 +18,9 @@ COMPILE_FOR_BUILD = $(CC_FOR_BUILD) $(INCLUDES) $(AM_CPPFLAGS) \
 LINK_FOR_BUILD = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) \
 	$(LDFLAGS_FOR_BUILD) -o $@
 
+@gnu_make@LIBTOOL := +$(LIBTOOL)
+@gnu_make@CC_FOR_BUILD := +$(CC_FOR_BUILD)
+
 libopcodes_la_LDFLAGS =
 if INSTALL_LIBBFD
 bfdlibdir = @bfdlibdir@
