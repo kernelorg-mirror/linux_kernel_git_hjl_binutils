@@ -54,8 +54,7 @@ TEXIDIR = $(srcdir)/../../texinfo/fsf
 info_TEXINFOS = bfd.texinfo
 bfd_TEXINFOS = $(DOCFILES) bfdsumm.texi
 
-@gnu_make@LIBTOOL := +$(LIBTOOL)
-@gnu_make@CC_FOR_BUILD := +$(CC_FOR_BUILD)
+@gnu_make@override CC_FOR_BUILD := +$(CC_FOR_BUILD)
 
 MKDOC = chew$(EXEEXT_FOR_BUILD)
 
