@@ -826,7 +826,6 @@ add_archive_element (struct bfd_link_info *info,
 	  file.offset = abfd->origin;
 	  file.filesize = arelt_size (abfd);
 	  file.fd = fd;
-	  file.cmdline = FALSE;
 	  /* We create a dummy BFD, initially empty, to house
 	     whatever symbols the plugin may want to add.  */
 	  file.handle = plugin_get_ir_dummy_bfd (abfd->filename, abfd);

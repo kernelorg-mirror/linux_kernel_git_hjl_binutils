@@ -324,7 +324,6 @@ success:
 	  file.offset = 0;
 	  file.filesize = lseek (fd, 0, SEEK_END);
 	  file.fd = fd;
-	  file.cmdline = entry->cmdline;
 	  /* We create a dummy BFD, initially empty, to house
 	     whatever symbols the plugin may want to add.  */
 	  file.handle = plugin_get_ir_dummy_bfd (attempt,

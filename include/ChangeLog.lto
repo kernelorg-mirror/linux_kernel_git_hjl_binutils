@@ -1,3 +1,7 @@
+2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* plugin-api.h (ld_plugin_input_file): Remove cmdline.
+
 2010-11-23  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR driver/42690

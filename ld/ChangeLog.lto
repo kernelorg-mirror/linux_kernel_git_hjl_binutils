@@ -1,3 +1,10 @@
+2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* testplug.c: Revert the last change.
+
+	* ldfile.c (ldfile_try_open_bfd): Don't set cmdline.
+	* ldmain.c (add_archive_element): Likewise.
+
 2010-12-01  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR driver/42690
