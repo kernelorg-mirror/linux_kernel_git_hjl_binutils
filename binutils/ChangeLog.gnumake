@@ -1,6 +1,0 @@
-2010-12-01  H.J. Lu  <hongjiu.lu@intel.com>
-
-	PR binutils/12280
-	* configure.in: Add GCC_CHECK_GNU_MAKE after AC_OUTPUT.
-	* aclocal.m4: Regenerated.
-	* configure: Likewise.

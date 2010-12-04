@@ -759,5 +759,3 @@ AC_CONFIG_COMMANDS([default],
  te_file=${te_file}])
 
 AC_OUTPUT
-
-GCC_CHECK_GNU_MAKE
