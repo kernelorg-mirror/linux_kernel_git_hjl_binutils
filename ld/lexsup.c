@@ -762,6 +762,8 @@ parse_args (unsigned argc, char **argv)
 	  input = lang_add_input_file (optarg,
 				       lang_input_file_is_file_enum, NULL);
 	  input->cmdline = TRUE;
+	  cmdline_list_append (cmdline_is_lang_input_statement_enum,
+			       input);
 	  break;
 
 	case OPTION_IGNORE:
@@ -921,6 +923,8 @@ parse_args (unsigned argc, char **argv)
 	  input = lang_add_input_file (optarg,
 				       lang_input_file_is_l_enum, NULL);
 	  input->cmdline = TRUE;
+	  cmdline_list_append (cmdline_is_lang_input_statement_enum,
+			       input);
 	  break;
 	case 'M':
 	  config.map_filename = "-";
@@ -1109,6 +1113,8 @@ parse_args (unsigned argc, char **argv)
 					     lang_input_file_is_symbols_only_enum,
 					     NULL);
 		input->cmdline = TRUE;
+		cmdline_list_append (cmdline_is_lang_input_statement_enum,
+				     input);
 		break;
 	      }
 	  }
@@ -1490,6 +1496,7 @@ parse_args (unsigned argc, char **argv)
 	  break;
 	case '(':
 	  lang_enter_group ();
+	  cmdline_list_append (cmdline_is_enter_group_enum, NULL);
 	  ingroup++;
 	  break;
 	case ')':
@@ -1497,6 +1504,7 @@ parse_args (unsigned argc, char **argv)
 	    einfo (_("%P%F: group ended before it began (--help for usage)\n"));
 
 	  lang_leave_group ();
+	  cmdline_list_append (cmdline_is_leave_group_enum, NULL);
 	  ingroup--;
 	  break;
 

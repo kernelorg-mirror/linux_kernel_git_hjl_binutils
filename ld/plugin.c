@@ -522,9 +522,7 @@ add_input_file (const char *pathname)
   ASSERT (called_plugin);
   if (trace_files || trace_file_tries)
     info_msg ("Plugin add input file: %s\n", pathname);
-  if (!lang_add_input_file (xstrdup (pathname), lang_input_file_is_file_enum,
-			    NULL))
-    return LDPS_ERR;
+  cmdline_list_insert_claimed_output (xstrdup (pathname));
   return LDPS_OK;
 }
 
@@ -535,9 +533,7 @@ add_input_library (const char *pathname)
   ASSERT (called_plugin);
   if (trace_files || trace_file_tries)
     info_msg ("Plugin add input library: %s\n", pathname);
-  if (!lang_add_input_file (xstrdup (pathname), lang_input_file_is_l_enum,
-			    NULL))
-    return LDPS_ERR;
+  cmdline_list_insert_claimed_output (xstrdup (pathname));
   return LDPS_OK;
 }
 

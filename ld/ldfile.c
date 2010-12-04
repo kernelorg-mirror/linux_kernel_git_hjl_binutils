@@ -340,6 +340,7 @@ success:
 	      entry->the_bfd = file.handle;
 	      entry->claimed = TRUE;
 	      bfd_make_readable (entry->the_bfd);
+	      cmdline_set_next_claimed_output ();
 	    }
 	  else
 	    {
@@ -353,6 +354,9 @@ success:
 	}
     }
 #endif /* ENABLE_PLUGINS */
+
+  /* Stage 1 is done.  */
+  entry->stage1 = TRUE;
 
   /* It opened OK, the format checked out, and the plugins have had
      their chance to claim it, so this is success.  */

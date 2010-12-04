@@ -1,5 +1,37 @@
 2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldfile.c (ldfile_try_open_bfd): Call
+	cmdline_set_next_claimed_output.  Set stage1.
+
+	* ldlang.c (cmdline_list): New.
+	(cmdline_next_claimed_output): Likewise.
+	(cmdline_list_init): Likewise.
+	(cmdline_list_append): Likewise.
+	(cmdline_set_next_claimed_output): Likewise.
+	(cmdline_list_insert_claimed_output): Likewise.
+	(debug_cmdline_list): Likewise.
+	(new_afile): Set stage1 to FALSE;
+	(lang_init): Call cmdline_list_init.
+
+	* ldlang.h (lang_input_statement_struct): Add stage1.
+	(cmdline_enum_type): New.
+	(cmdline_header_type): Likewise.
+	(cmdline_input_statement_type): Likewise.
+	(cmdline_claimed_output_type): Likewise.
+	(cmdline_union_type): Likewise.
+	(cmdline_list_type): Likewise.
+	(cmdline_list_append): Likewise.
+	(cmdline_list_insert_claimed_output): Likewise.
+	(cmdline_set_next_claimed_output): Likewise.
+
+	* lexsup.c (parse_args): Call cmdline_list_append if needed.
+
+	* plugin.c (add_input_file): Replace lang_add_input_file with
+	cmdline_list_insert_claimed_output.
+	(add_input_library): Likewise.
+
+2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* testplug.c: Revert the last change.
 
 	* ldfile.c (ldfile_try_open_bfd): Don't set cmdline.
