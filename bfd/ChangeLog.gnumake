@@ -1,11 +1,5 @@
 2010-12-02  H.J. Lu  <hongjiu.lu@intel.com>
 
-	* doc/Makefile.am (@gnu_make@LIBTOOL): New.
-	(@gnu_make@CC_FOR_BUILD): Likewise.
-	* doc/Makefile.in: Regenerated.
-
-2010-12-02  H.J. Lu  <hongjiu.lu@intel.com>
-
 	PR binutils/12280
 	* Makefile.am (@gnu_make@LIBTOOL): New.
 
