@@ -94,6 +94,7 @@ static void lang_finalize_version_expr_head
   (struct bfd_elf_version_expr_head *);
 static void cmdline_list_init (void);
 static void cmdline_get_stage2_input_files (void);
+static void debug_cmdline_list (void);
 
 /* Exported variables.  */
 const char *output_target;
@@ -6442,6 +6443,9 @@ lang_process (void)
 	einfo (_("%P%F: %s: plugin reported error after all symbols read\n"),
 	       plugin_error_plugin ());
 
+      if (trace_file_tries)
+	debug_cmdline_list ();
+
       /* Get stage 2 input files.  */
       cmdline_get_stage2_input_files ();
 
@@ -8014,12 +8018,11 @@ cmdline_get_stage2_input_files (void)
 }
 
 static void
-ATTRIBUTE_UNUSED
 debug_cmdline_list (void)
 {
   cmdline_union_type *c;
 
-  printf ("Stage 2 command line:\n ");
+  printf (_("Stage 2 command line:\n "));
 
   for (c = cmdline_list.head; c != NULL; c = c->header.next)
     switch (c->header.type)
@@ -8028,7 +8031,14 @@ debug_cmdline_list (void)
 	abort ();
       case cmdline_is_lang_input_statement_enum:
 	if (!c->input_statement.input->claimed)
-	  printf (" %s", c->input_statement.input->filename);
+	  {
+	    if (c->input_statement.input->the_bfd
+		&& (bfd_get_format (c->input_statement.input->the_bfd)
+		    == bfd_archive))
+	      printf (" %s", (c->input_statement.input->whole_archive
+			      ? "--whole-archive" : "--no-whole-archive"));
+	    printf (" %s", c->input_statement.input->filename);
+	  }
 	break;
       case cmdline_is_claimed_output_enum:
 	printf (" %s", c->claimed_output.output);
