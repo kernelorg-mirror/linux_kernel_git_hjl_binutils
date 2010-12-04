@@ -6442,14 +6442,17 @@ lang_process (void)
 	einfo (_("%P%F: %s: plugin reported error after all symbols read\n"),
 	       plugin_error_plugin ());
 
-      if (trace_file_tries)
-	debug_cmdline_list ();
-
-      /* Get stage 2 input files.  */
-      cmdline_get_stage2_input_files ();
-
-      if (*listend)
+      if (cmdline_next_claimed_output)
 	{
+	  if (trace_file_tries)
+	    debug_cmdline_list ();
+
+	  /* Get stage 2 input files.  */
+	  cmdline_get_stage2_input_files ();
+
+	  /* Must have stage 2 inputs.  */
+	  ASSERT (*listend);
+
 	  /* Exclude all sections in input bfd files processed by the
 	     plugin.  */
 	  for (p = link_info.input_bfds; p != (bfd *) NULL;
@@ -6474,13 +6477,15 @@ lang_process (void)
 	  /* Free the old hash table and create a new one.  */
 	  bfd_link_hash_table_free (link_info.output_bfd,
 				    link_info.hash);
-	  link_info.hash = bfd_link_hash_table_create (link_info.output_bfd);
+	  link_info.hash
+	    = bfd_link_hash_table_create (link_info.output_bfd);
 	  if (link_info.hash == NULL)
 	    einfo (_("%P%F: can not create hash table: %E\n"));
 
-	  /* If any new files were added, they will be on the end of the
-	     statement list, and we can open them now by getting
-	     open_input_bfds to carry on from where it ended last time.  */
+	  /* When stage 2 input files are added, they will be on the
+	     end of the statement list, and we can open them now by
+	     getting open_input_bfds to carry on from where it ended
+	     last time.  */
 	  open_input_bfds (*listend, FALSE);
 	}
     }

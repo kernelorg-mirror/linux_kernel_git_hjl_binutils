@@ -1,5 +1,10 @@
 2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (lang_process): Check cmdline_next_claimed_output
+	before opening stage 2 inputs.
+
+2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (new_afile): Don't set cmdline.
 	* lexsup.c (parse_args): Likewise.
 
