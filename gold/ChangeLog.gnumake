@@ -1,15 +1,5 @@
 2010-12-02  H.J. Lu  <hongjiu.lu@intel.com>
 
-	* Makefile.am (@gnu_make@CC): Removed.
-	(@gnu_make@CXX): Likewise.
-	(@gnu_make@override CC): New.
-	(@gnu_make@override CXX): Likewise.
-
-	* Makefile.in: Regenerated.
-	* configure: Likewise.
-
-2010-12-02  H.J. Lu  <hongjiu.lu@intel.com>
-
 	PR binutils/12280
 	* Makefile.am (@gnu_make@CC): New.
 	(@gnu_make@CXX): Likewise.

@@ -368,6 +368,8 @@ AM_CPPFLAGS = \
 	-DBINDIR="\"$(bindir)\"" -DTOOLBINDIR="\"$(tooldir)/bin\"" \
 	@INCINTL@
 
+@gnu_make@CC := +$(CC)
+@gnu_make@CXX := +$(CXX)
 LIBIBERTY = ../libiberty/libiberty.a
 @PLUGINS_TRUE@LIBDL = -ldl
 @THREADS_TRUE@THREADSLIB = -lpthread
@@ -1137,9 +1139,6 @@ uninstall-am:
 	mostlyclean-generic pdf pdf-am ps ps-am recheck recheck-html \
 	tags tags-recursive uninstall uninstall-am
 
-
-@gnu_make@override CC := +$(CC)
-@gnu_make@override CXX := +$(CXX)
 
 # Use an explicit dependency for the bison generated header file.
 expression.$(OBJEXT): yyscript.h
