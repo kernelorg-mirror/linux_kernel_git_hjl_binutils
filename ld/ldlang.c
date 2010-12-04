@@ -1008,7 +1008,6 @@ new_afile (const char *name,
   lang_has_input_file = TRUE;
   p->target = target;
   p->sysrooted = FALSE;
-  p->cmdline = FALSE;
   p->stage1 = FALSE;
 
   if (file_type == lang_input_file_is_l_enum

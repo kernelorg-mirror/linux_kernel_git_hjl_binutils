@@ -1,5 +1,12 @@
 2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (new_afile): Don't set cmdline.
+	* lexsup.c (parse_args): Likewise.
+
+	* ldlang.h (lang_input_statement_struct): Remove cmdline.
+
+2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (lang_process): Call debug_cmdline_list if
 	trace_file_tries is set.
 

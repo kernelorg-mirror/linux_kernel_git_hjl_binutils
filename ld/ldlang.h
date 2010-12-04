@@ -279,9 +279,6 @@ typedef struct lang_input_statement_struct
   /* Whether to include the entire contents of an archive.  */
   unsigned int whole_archive : 1;
 
-  /* Set if the file is specified on command line.  */
-  unsigned int cmdline : 1;
-
   /* Set if the file has been processed in stage 1 .  */
   unsigned int stage1 : 1;
 

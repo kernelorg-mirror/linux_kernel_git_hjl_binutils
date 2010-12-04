@@ -761,7 +761,6 @@ parse_args (unsigned argc, char **argv)
 	case 1:			/* File name.  */
 	  input = lang_add_input_file (optarg,
 				       lang_input_file_is_file_enum, NULL);
-	  input->cmdline = TRUE;
 	  cmdline_list_append (cmdline_is_lang_input_statement_enum,
 			       input);
 	  break;
@@ -922,7 +921,6 @@ parse_args (unsigned argc, char **argv)
 	case 'l':
 	  input = lang_add_input_file (optarg,
 				       lang_input_file_is_l_enum, NULL);
-	  input->cmdline = TRUE;
 	  cmdline_list_append (cmdline_is_lang_input_statement_enum,
 			       input);
 	  break;
@@ -1112,7 +1110,6 @@ parse_args (unsigned argc, char **argv)
 		input = lang_add_input_file (optarg,
 					     lang_input_file_is_symbols_only_enum,
 					     NULL);
-		input->cmdline = TRUE;
 		cmdline_list_append (cmdline_is_lang_input_statement_enum,
 				     input);
 		break;
