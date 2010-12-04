@@ -531,8 +531,6 @@ static enum ld_plugin_status
 add_input_file (const char *pathname)
 {
   ASSERT (called_plugin);
-  if (trace_files || trace_file_tries)
-    info_msg ("Plugin add input file: %s\n", pathname);
   cmdline_list_insert_claimed_output (xstrdup (pathname));
   return LDPS_OK;
 }
@@ -542,8 +540,6 @@ static enum ld_plugin_status
 add_input_library (const char *pathname)
 {
   ASSERT (called_plugin);
-  if (trace_files || trace_file_tries)
-    info_msg ("Plugin add input library: %s\n", pathname);
   cmdline_list_insert_claimed_output (xstrdup (pathname));
   return LDPS_OK;
 }
