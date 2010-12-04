@@ -1,5 +1,9 @@
 2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (debug_cmdline_list): Fix a typo.
+
+2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (cmdline_get_stage2_input_files): New.
 	(lang_process): Call cmdline_get_stage2_input_files if
 	cmdline_next_claimed_output isn't NULL.

@@ -8035,7 +8035,7 @@ debug_cmdline_list (void)
 	printf (" --start-group");
 	break;
       case cmdline_is_leave_group_enum:
-	printf (" --enad-group");
+	printf (" --end-group");
 	break;
       }
 
