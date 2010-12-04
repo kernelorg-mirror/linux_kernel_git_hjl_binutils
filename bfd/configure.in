@@ -1123,6 +1123,6 @@ AC_SUBST(docdir)
 AC_SUBST(htmldir)
 AC_SUBST(pdfdir)
 
-AM_GNU_MAKE
-
 AC_OUTPUT
+
+GCC_CHECK_GNU_MAKE

@@ -15,7 +15,6 @@ INCDIR	= $(BASEDIR)/include
 WARN_CFLAGS = @WARN_CFLAGS@
 NO_WERROR = @NO_WERROR@
 AM_CFLAGS = $(WARN_CFLAGS)
-@gnu_make@LIBTOOL := +$(LIBTOOL)
 
 AM_CPPFLAGS = -DDEBUG -I../bfd -I$(srcdir)/../include \
 	-I$(srcdir)/../bfd @INCINTL@ -I. \
