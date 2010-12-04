@@ -1,5 +1,9 @@
 2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* plugin.c (plugin_opt_plugin_arg): Ignore -pass-through=.
+
+2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldfile.c (ldfile_try_open_bfd): Call
 	cmdline_set_next_claimed_output.  Set stage1.
 
