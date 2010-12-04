@@ -1,5 +1,12 @@
 2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldfile.c (ldfile_try_open_bfd): Pass only object files to
+	plugin.  Don't pass link_info.output_bfd to
+	plugin_get_ir_dummy_bfd.  Turn on BFD_PLUGIN and set claimed
+	to false on non-object files.
+
+2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (lang_process): Check plugin_active_plugins_p
 	instead of cmdline_next_claimed_output.
 
