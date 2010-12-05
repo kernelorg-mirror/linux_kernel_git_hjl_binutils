@@ -1,5 +1,10 @@
 2010-12-05  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (lang_gc_sections): Don't clear SEC_EXCLUDE if
+	BFD_PLUGIN is set. 
+
+2010-12-05  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldfile.c (ldfile_try_open_bfd): Also set BFD_PLUGIN on dummy
 	IR input.
 	* ldmain.c (add_archive_element): Likewise.
