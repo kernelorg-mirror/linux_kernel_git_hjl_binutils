@@ -1,5 +1,10 @@
 2010-12-04  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (cmdline_set_next_claimed_output): Check archive
+	isn't NULL.
+
+2010-12-04  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldfile.c (ldfile_try_open_bfd): Pass NULL to
 	cmdline_set_next_claimed_output.
 
