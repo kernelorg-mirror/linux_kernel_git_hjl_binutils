@@ -1,5 +1,9 @@
 2010-12-05  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (debug_cmdline_list): Replace printf with info_msg.
+
+2010-12-05  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldmain.c (add_archive_element): Avoid bfd_my_archive.
 
 2010-12-04  H.J. Lu  <hongjiu.lu@intel.com>

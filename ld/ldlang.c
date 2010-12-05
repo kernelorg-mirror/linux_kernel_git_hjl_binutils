@@ -8039,7 +8039,7 @@ debug_cmdline_list (void)
 {
   cmdline_union_type *c;
 
-  printf (_("Stage 2 command line:\n "));
+  info_msg (_("Stage 2 command line:\n "));
 
   for (c = cmdline_list.head; c != NULL; c = c->header.next)
     switch (c->header.type)
@@ -8052,21 +8052,21 @@ debug_cmdline_list (void)
 	    if (c->input_statement.input->the_bfd
 		&& (bfd_get_format (c->input_statement.input->the_bfd)
 		    == bfd_archive))
-	      printf (" %s", (c->input_statement.input->whole_archive
+	      info_msg (" %s", (c->input_statement.input->whole_archive
 			      ? "--whole-archive" : "--no-whole-archive"));
-	    printf (" %s", c->input_statement.input->filename);
+	    info_msg (" %s", c->input_statement.input->filename);
 	  }
 	break;
       case cmdline_is_claimed_output_enum:
-	printf (" %s", c->claimed_output.output);
+	info_msg (" %s", c->claimed_output.output);
 	break;
       case cmdline_is_enter_group_enum:
-	printf (" --start-group");
+	info_msg (" --start-group");
 	break;
       case cmdline_is_leave_group_enum:
-	printf (" --end-group");
+	info_msg (" --end-group");
 	break;
       }
 
-  printf ("\n");
+  info_msg ("\n");
 }
