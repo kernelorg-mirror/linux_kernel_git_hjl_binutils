@@ -7969,6 +7969,9 @@ cmdline_list_insert_claimed_output (const char *output)
 {
   cmdline_union_type *new_opt, *next;
 
+  if (trace_files || trace_file_tries)
+    info_msg (_("insert plugin claimed output: %s\n"), output);
+
   new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
   new_opt->header.type = cmdline_is_claimed_output_enum;
   new_opt->claimed_output.output = output;
