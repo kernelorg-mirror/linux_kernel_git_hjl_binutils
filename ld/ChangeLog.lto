@@ -1,3 +1,20 @@
+2010-12-04  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldfile.c (ldfile_try_open_bfd): Pass NULL to
+	cmdline_set_next_claimed_output.
+
+	* ldlang.c (lang_process): Also check BFD_PLUGIN in the archive
+	element.
+	(cmdline_set_next_claimed_output): Accept a BFD pointer argument.
+	Check it when setting cmdline_next_claimed_output.
+
+	* ldlang.h (cmdline_set_next_claimed_output): Add a BFD pointer
+	argument.
+
+	* ldmain.c (add_archive_element): Call
+	cmdline_set_next_claimed_output with archive BFD.  Set BFD_PLUGIN
+	if input isn't claimed by plugin.
+
 2010-12-03  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldlang.c (lang_process): Check cmdline_next_claimed_output

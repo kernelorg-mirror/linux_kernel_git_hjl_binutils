@@ -694,6 +694,6 @@ typedef struct cmdline_list
 
 extern void cmdline_list_append (cmdline_enum_type, void *);
 extern void cmdline_list_insert_claimed_output (const char *);
-extern void cmdline_set_next_claimed_output (void);
+extern void cmdline_set_next_claimed_output (bfd *);
 
 #endif
