@@ -1,5 +1,13 @@
 2010-12-05  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldfile.c (ldfile_try_open_bfd): Also set BFD_PLUGIN on dummy
+	IR input.
+	* ldmain.c (add_archive_element): Likewise.
+
+	* ldlang.c (lang_process): Trace excluded/kept stage 1 input.
+
+2010-12-05  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* lexsup.c (ld_options): Add -flto and -flto-partition= for
 	GCC LTO option compatibility.
 

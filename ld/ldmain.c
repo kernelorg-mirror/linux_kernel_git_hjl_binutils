@@ -815,8 +815,7 @@ add_archive_element (struct bfd_link_info *info,
   if (plugin_active_plugins_p ())
     {
       if (archive == NULL)
-	info_msg (_("plugin ignored non-archive member: %s\n"),
-		  abfd->filename);
+	info_msg (_("plugin ignored non-archive member: %B\n"), abfd);
       else
 	{
 	  /* We must offer this archive member to the plugins to claim.  */
@@ -827,8 +826,8 @@ add_archive_element (struct bfd_link_info *info,
 	  if (fd < 0)
 	    {
 	      bfd_set_error (bfd_error_system_call);
-	      einfo (_("%P%F: plugin cannot open archive %s: %E\n"),
-		     archive->filename);
+	      einfo (_("%P%F: plugin cannot open archive %B: %E\n"),
+		     archive);
 	    }
 
 	  /* Offset and filesize must refer to the individual archive
@@ -862,10 +861,11 @@ add_archive_element (struct bfd_link_info *info,
 	    {
 	      /* Abandon the dummy BFD.  */
 	      bfd_close_all_done (file.handle);
-	      /* Mark this input has been processed by plugin.  */
-	      input->the_bfd->flags |= BFD_PLUGIN;
 	      input->claimed = FALSE;
 	    }
+
+	  /* Mark this input has been processed by plugin.  */
+	  input->the_bfd->flags |= BFD_PLUGIN;
 	}
     }
 #endif /* ENABLE_PLUGINS */

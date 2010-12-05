@@ -6467,9 +6467,15 @@ lang_process (void)
 	      if (exclude)
 		{
 		  asection *sec;
+
+		  if (trace_files || trace_file_tries)
+		    info_msg (_("exclude stage 1 input: %B\n"), p);
+
 		  for (sec = p->sections; sec != NULL; sec = sec->next)
 		    sec->flags |= SEC_EXCLUDE;
 		}
+	      else if (trace_files || trace_file_tries)
+		info_msg (_("keep stage 1 input: %B\n"), p);
 	    }
 
 	  /* Free the old already linked table and create a new one.  */
