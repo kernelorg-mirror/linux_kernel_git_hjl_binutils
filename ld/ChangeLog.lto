@@ -1,5 +1,10 @@
 2010-12-05  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* lexsup.c (ld_options): Add -flto and -flto-partition= for
+	GCC LTO option compatibility.
+
+2010-12-05  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (cmdline_list_insert_claimed_output): Call info_msg
 	if needed.
 
