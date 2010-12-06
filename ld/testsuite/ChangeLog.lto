@@ -1,3 +1,15 @@
+2010-12-05  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld-plugin/func1i.c: Removed.
+	* ld-plugin/func2h.c: Likewise.
+	* ld-plugin/func3p.c: Likewise.
+
+	* ld-plugin/func1p.c: New.
+	* ld-plugin/func2i.c: Likewise.
+	* ld-plugin/func3h.c: Likewise.
+
+	* ld-plugin/plugin.exp: Updated.
+
 2010-12-01  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR driver/42690
