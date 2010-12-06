@@ -661,7 +661,7 @@ typedef enum
   cmdline_is_leave_group_enum,
 } cmdline_enum_type;
 
-typedef struct cmdlin_header_struct
+typedef struct cmdline_header_struct
 {
   union cmdline_union *next;
   cmdline_enum_type type;
