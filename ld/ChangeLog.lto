@@ -1,3 +1,8 @@
+2010-12-07  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldlang.c (debug_cmdline_list): Take an argument.
+	(lang_process): Pass cmdline_list.head to debug_cmdline_list.
+
 2010-12-06  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldlang.h (cmdlin_header_struct): Renamed to ...

@@ -94,7 +94,7 @@ static void lang_finalize_version_expr_head
   (struct bfd_elf_version_expr_head *);
 static void cmdline_list_init (void);
 static void cmdline_get_stage2_input_files (void);
-static void debug_cmdline_list (void);
+static void debug_cmdline_list (cmdline_union_type *);
 
 /* Exported variables.  */
 const char *output_target;
@@ -6449,7 +6449,7 @@ lang_process (void)
       if (cmdline_next_claimed_output)
 	{
 	  if (trace_file_tries)
-	    debug_cmdline_list ();
+	    debug_cmdline_list (cmdline_list.head);
 
 	  /* Get stage 2 input files.  */
 	  cmdline_get_stage2_input_files ();
@@ -8049,13 +8049,11 @@ cmdline_get_stage2_input_files (void)
 }
 
 static void
-debug_cmdline_list (void)
+debug_cmdline_list (cmdline_union_type *c)
 {
-  cmdline_union_type *c;
-
   info_msg (_("Stage 2 command line:\n "));
 
-  for (c = cmdline_list.head; c != NULL; c = c->header.next)
+  for (; c != NULL; c = c->header.next)
     switch (c->header.type)
       {
       default:
