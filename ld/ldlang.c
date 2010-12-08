@@ -6512,6 +6512,11 @@ lang_process (void)
 	  open_input_bfds (*listend, FALSE);
 	}
     }
+  else if (link_info.relocatable && trace_file_tries)
+    {
+      info_msg (_("Object-only input files:\n "));
+      print_cmdline_list (cmdline_object_only_list.head);
+    }
 #endif /* ENABLE_PLUGINS */
 
   link_info.gc_sym_list = &entry_symbol;
