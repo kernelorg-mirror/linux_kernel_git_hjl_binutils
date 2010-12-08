@@ -8086,8 +8086,8 @@ print_cmdline_list (cmdline_union_type *c)
       case cmdline_is_leave_group_enum:
 	info_msg (" --end-group");
 	break;
-      case cmdline_is_claimed_archive_member_enum:
-	info_msg (" [%B]", c->claimed_archive_member.abfd);
+      case cmdline_is_object_enum:
+	info_msg (" [%B]", c->object.abfd);
 	break;
       }
 
@@ -8102,11 +8102,11 @@ cmdline_claimed_archive_member_list_append (bfd *abfd)
   cmdline_union_type *new_opt;
 
   new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
-  new_opt->header.type = cmdline_is_claimed_archive_member_enum;
+  new_opt->header.type = cmdline_is_object_enum;
   new_opt->header.next = NULL;
   *cmdline_claimed_archive_member_list.tail = new_opt;
   cmdline_claimed_archive_member_list.tail = &new_opt->header.next;
-  new_opt->claimed_archive_member.abfd = abfd;
+  new_opt->object.abfd = abfd;
 }
 
 /* Return TRUE if ABFD has been claimed by plugin.  */
@@ -8126,8 +8126,8 @@ cmdline_claimed_archive_member_p (bfd *abfd)
       {
       default:
 	abort ();
-      case cmdline_is_claimed_archive_member_enum:
-	calimed = c->claimed_archive_member.abfd;
+      case cmdline_is_object_enum:
+	calimed = c->object.abfd;
 	claimed_archive = bfd_my_archive (calimed);
 	if (strcmp (archive->filename, claimed_archive->filename) == 0
 	    && abfd->origin == calimed->origin
