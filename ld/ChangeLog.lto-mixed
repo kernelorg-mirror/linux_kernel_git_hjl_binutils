@@ -1,5 +1,17 @@
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* scripttempl/armbpabi.sc: Also discard .gnu_object_only
+	sections.
+	* scripttempl/elf.sc: Likewise.
+	* scripttempl/elf32sh-symbian.sc: Likewise.
+	* scripttempl/elf64hppa.sc: Likewise.
+	* scripttempl/elfxtensa.sc: Likewise.
+	* scripttempl/mep.sc: Likewise.
+	* scripttempl/pe.sc: Likewise.
+	* scripttempl/pep.sc: Likewise.
+
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (lang_process): Call print_cmdline_list with
 	cmdline_object_only_list.head for relocatable link if
 	trace_file_tries is set.
