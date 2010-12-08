@@ -1,5 +1,10 @@
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (cmdline_object_list_append): New.
+	(cmdline_claimed_archive_member_list_append): Use it.
+
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (print_cmdline_list): Updated.
 	(cmdline_claimed_archive_member_list_append): Likewise.
 	(cmdline_claimed_archive_member_p): Likewise.

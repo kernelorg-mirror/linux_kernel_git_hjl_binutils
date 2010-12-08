@@ -8094,19 +8094,28 @@ print_cmdline_list (cmdline_union_type *c)
   info_msg ("\n");
 }
 
-/* Append a BFD to cmdline_claimed_archive_member_list.  */
+/* Append a BFD to LIST.  */
 
-void
-cmdline_claimed_archive_member_list_append (bfd *abfd)
+static void
+cmdline_object_list_append (cmdline_list_type *list, bfd *abfd)
 {
   cmdline_union_type *new_opt;
 
   new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
   new_opt->header.type = cmdline_is_object_enum;
   new_opt->header.next = NULL;
-  *cmdline_claimed_archive_member_list.tail = new_opt;
-  cmdline_claimed_archive_member_list.tail = &new_opt->header.next;
+  *list->tail = new_opt;
+  list->tail = &new_opt->header.next;
   new_opt->object.abfd = abfd;
+}
+
+/* Append a BFD to cmdline_claimed_archive_member_list.  */
+
+void
+cmdline_claimed_archive_member_list_append (bfd *abfd)
+{
+  cmdline_object_list_append (&cmdline_claimed_archive_member_list,
+			      abfd);
 }
 
 /* Return TRUE if ABFD has been claimed by plugin.  */
