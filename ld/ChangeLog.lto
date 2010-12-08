@@ -1,5 +1,17 @@
 2010-12-07  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldfile.c (ldfile_try_open_bfd): Set BFD_PLUGIN_DUMMY on dummy
+	IR input.
+	* ldmain.c (add_archive_element): Likewise.
+
+	* plugin.c (IRONLY_SUFFIX_LEN): Removed.
+	(plugin_get_ir_dummy_bfd): Set BFD_PLUGIN_DUMMY on dummy IR
+	input.
+	(is_ir_dummy_bfd): Check BFD_PLUGIN_DUMMY.
+	(get_symbols): Re-indent.
+
+2010-12-07  H.J. Lu  <hongjiu.lu@intel.com>
+
 	PR ld/12293
 	* ldlang.c (cmdline_set_next_claimed_output): Properly check
 	archive.
