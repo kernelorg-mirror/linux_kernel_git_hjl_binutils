@@ -1,5 +1,19 @@
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (print_cmdline_list): Updated.
+	(cmdline_claimed_archive_member_list_append): Likewise.
+	(cmdline_claimed_archive_member_p): Likewise.
+
+	* ldlang.h (cmdline_enum_type): Replace
+	cmdline_is_claimed_archive_member_enum with
+	cmdline_is_object_enum.
+	(cmdline_claimed_archive_member_type): Renamed to ...
+	(cmdline_object_type): This.
+	(cmdline_union_type): Replace claimed_archive_member with
+	object.
+
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (debug_cmdline_list): Renamed to ...
 	(print_cmdline_list): This.
 	(lang_process): Updated.
