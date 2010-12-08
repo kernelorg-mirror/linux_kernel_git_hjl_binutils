@@ -848,7 +848,9 @@ add_archive_element (struct bfd_link_info *info,
 	      input->the_bfd = file.handle;
 	      input->claimed = TRUE;
 	      bfd_make_readable (input->the_bfd);
+	      input->the_bfd->flags |= BFD_PLUGIN_DUMMY;
 	      *subsbfd = input->the_bfd;
+	      cmdline_claimed_archive_member_list_append (abfd);
 	    }
 	  else
 	    {

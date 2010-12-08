@@ -71,6 +71,7 @@ static lang_statement_list_type **stat_save_ptr = &stat_save[0];
 static struct unique_sections *unique_section_list;
 static bfd_boolean ldlang_sysrooted_script = FALSE;
 static cmdline_list_type cmdline_list;
+static cmdline_list_type cmdline_claimed_archive_member_list;
 static cmdline_union_type **cmdline_next_claimed_output;
 
 /* Forward declarations.  */
@@ -92,9 +93,10 @@ static void lang_record_phdrs (void);
 static void lang_do_version_exports_section (void);
 static void lang_finalize_version_expr_head
   (struct bfd_elf_version_expr_head *);
-static void cmdline_list_init (void);
+static void cmdline_lists_init (void);
 static void cmdline_get_stage2_input_files (void);
-static void debug_cmdline_list (cmdline_union_type *);
+static void print_cmdline_list (cmdline_union_type *);
+static bfd_boolean cmdline_claimed_archive_member_p (bfd *);
 
 /* Exported variables.  */
 const char *output_target;
@@ -1183,7 +1185,7 @@ lang_init (void)
 
   output_section_statement_table_init ();
 
-  cmdline_list_init ();
+  cmdline_lists_init ();
 
   lang_list_init (stat_ptr);
 
@@ -2724,6 +2726,9 @@ load_symbols (lang_input_statement_type *entry,
 			 entry->the_bfd, member);
 		  loaded = FALSE;
 		}
+
+	      if (cmdline_claimed_archive_member_p (member))
+		continue;
 
 	      subsbfd = NULL;
 	      if (! ((*link_info.callbacks->add_archive_element)
@@ -6449,7 +6454,10 @@ lang_process (void)
       if (cmdline_next_claimed_output)
 	{
 	  if (trace_file_tries)
-	    debug_cmdline_list (cmdline_list.head);
+	    {
+	      info_msg (_("Stage 2 command line:\n "));
+	      print_cmdline_list (cmdline_list.head);
+	    }
 
 	  /* Get stage 2 input files.  */
 	  cmdline_get_stage2_input_files ();
@@ -7923,9 +7931,11 @@ lang_append_dynamic_list_cpp_new (void)
 }
 
 static void
-cmdline_list_init (void)
+cmdline_lists_init (void)
 {
   cmdline_list.tail = &cmdline_list.head;
+  cmdline_claimed_archive_member_list.tail
+    = &cmdline_claimed_archive_member_list.head;
 }
 
 /* Append a cmmand line option to cmdline_list.  */
@@ -8049,10 +8059,8 @@ cmdline_get_stage2_input_files (void)
 }
 
 static void
-debug_cmdline_list (cmdline_union_type *c)
+print_cmdline_list (cmdline_union_type *c)
 {
-  info_msg (_("Stage 2 command line:\n "));
-
   for (; c != NULL; c = c->header.next)
     switch (c->header.type)
       {
@@ -8078,7 +8086,55 @@ debug_cmdline_list (cmdline_union_type *c)
       case cmdline_is_leave_group_enum:
 	info_msg (" --end-group");
 	break;
+      case cmdline_is_claimed_archive_member_enum:
+	info_msg (" [%B]", c->claimed_archive_member.abfd);
+	break;
       }
 
   info_msg ("\n");
+}
+
+/* Append a BFD to cmdline_claimed_archive_member_list.  */
+
+void
+cmdline_claimed_archive_member_list_append (bfd *abfd)
+{
+  cmdline_union_type *new_opt;
+
+  new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
+  new_opt->header.type = cmdline_is_claimed_archive_member_enum;
+  new_opt->header.next = NULL;
+  *cmdline_claimed_archive_member_list.tail = new_opt;
+  cmdline_claimed_archive_member_list.tail = &new_opt->header.next;
+  new_opt->claimed_archive_member.abfd = abfd;
+}
+
+/* Return TRUE if ABFD has been claimed by plugin.  */
+
+static bfd_boolean
+cmdline_claimed_archive_member_p (bfd *abfd)
+{
+  cmdline_union_type *c = cmdline_claimed_archive_member_list.head;
+  bfd *archive = bfd_my_archive (abfd);
+  bfd *calimed, *claimed_archive;
+
+  if (!archive)
+    return FALSE;
+
+  for (; c != NULL; c = c->header.next)
+    switch (c->header.type)
+      {
+      default:
+	abort ();
+      case cmdline_is_claimed_archive_member_enum:
+	calimed = c->claimed_archive_member.abfd;
+	claimed_archive = bfd_my_archive (calimed);
+	if (strcmp (archive->filename, claimed_archive->filename) == 0
+	    && abfd->origin == calimed->origin
+	    && arelt_size (abfd) == arelt_size (calimed))
+	  return TRUE;
+	break;
+      }
+
+  return FALSE;
 }

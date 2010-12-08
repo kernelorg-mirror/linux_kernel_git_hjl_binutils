@@ -1,3 +1,44 @@
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldlang.c (debug_cmdline_list): Renamed to ...
+	(print_cmdline_list): This.
+	(lang_process): Updated.
+
+2010-12-07  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12295
+	* ldlang.c (cmdline_claimed_archive_member_list): New.
+	(cmdline_claimed_archive_member_p): Likewise.
+	(cmdline_list_init): Renamed to ...
+	(cmdline_lists_init): This.  Also initialize
+	cmdline_claimed_archive_member_list.
+	(lang_init): Replace cmdline_list_init with cmdline_lists_init.
+	(load_symbols): Skip the claimed archive member.
+	(debug_cmdline_list): Handle
+	cmdline_is_claimed_archive_member_enum.
+
+	* ldlang.h (cmdline_enum_type): Add
+	cmdline_is_claimed_archive_member_enum.
+	(cmdline_claimed_archive_member_type): New.
+	(cmdline_claimed_archive_member_list_append): Likewise.
+	(cmdline_union_type): Add claimed_archive_member.
+
+	* ldmain.c (add_archive_element): Call
+	cmdline_claimed_archive_member_list_append on claimed archive
+	member.
+
+2010-12-07  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldfile.c (ldfile_try_open_bfd): Set BFD_PLUGIN_DUMMY on dummy
+	IR input.
+	* ldmain.c (add_archive_element): Likewise.
+
+	* plugin.c (IRONLY_SUFFIX_LEN): Removed.
+	(plugin_get_ir_dummy_bfd): Set BFD_PLUGIN_DUMMY on dummy IR
+	input.
+	(is_ir_dummy_bfd): Check BFD_PLUGIN_DUMMY.
+	(get_symbols): Re-indent.
+
 2010-12-07  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12293
