@@ -1,3 +1,14 @@
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* bfd.c (bfd_object_type): New.
+	(bfd): Add type.
+
+	* format.c (bfd_check_format_matches): Set type.
+
+	* section.c (GNU_OBJECT_ONLY_SECTION_NAME): New.
+
+	* bfd-in2.h: Regenerated.
+
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* elf.c (special_sections_g): Add .gnu_object_only.

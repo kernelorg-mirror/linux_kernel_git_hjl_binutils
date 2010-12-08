@@ -43,6 +43,14 @@ CODE_FRAGMENT
 .    both_direction = 3
 .  };
 .
+.enum bfd_object_type
+.  {
+.    non_object,
+.    non_ir_object,
+.    ir_object,
+.    mixed_object
+.  };
+.
 .struct bfd
 .{
 .  {* A unique identifier of the BFD  *}
@@ -313,6 +321,9 @@ CODE_FRAGMENT
 .  {* Set if only required symbols should be added in the link hash table for
 .     this object.  Used by VMS linkers.  *}
 .  unsigned int selective_search : 1;
+.
+.  {* Object type.  *}
+.  unsigned int type : 2;
 .};
 .
 */

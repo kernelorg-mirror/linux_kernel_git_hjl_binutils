@@ -8138,27 +8138,3 @@ cmdline_claimed_archive_member_p (bfd *abfd)
 
   return FALSE;
 }
-
-/* Return ABFD object type.  */
-
-object_enum_type
-ldlang_classify_input_object (bfd *abfd)
-{
-  asection *sec;
-  object_enum_type type;
-
-  if (bfd_get_format (abfd) != bfd_object
-      || (abfd->flags & (DYNAMIC | EXEC_P)) != 0)
-    return non_object_enum;
-
-  type = non_ir_object_enum;
-  for (sec = abfd->sections; sec != NULL; sec = sec->next)
-    {
-      if (strcmp (sec->name, GNU_OBJECT_ONLY_SECTION_NAME) == 0)
-	return mixed_object_num;
-      else if (strncmp (sec->name, ".gnu.lto_", 9) == 0)
-	type = ir_object_enum;
-    }
-
-  return type;
-}

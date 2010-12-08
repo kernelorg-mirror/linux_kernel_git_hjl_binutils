@@ -1539,6 +1539,9 @@ struct relax_table {
 #define BFD_COM_SECTION_NAME "*COM*"
 #define BFD_IND_SECTION_NAME "*IND*"
 
+/* GNU object-only section name.  */
+#define GNU_OBJECT_ONLY_SECTION_NAME ".gnu_object_only"
+
 /* The absolute section.  */
 extern asection bfd_abs_section;
 #define bfd_abs_section_ptr ((asection *) &bfd_abs_section)
@@ -4971,6 +4974,14 @@ enum bfd_direction
     both_direction = 3
   };
 
+enum bfd_object_type
+  {
+    non_object,
+    non_ir_object,
+    ir_object,
+    mixed_object
+  };
+
 struct bfd
 {
   /* A unique identifier of the BFD  */
@@ -5241,6 +5252,9 @@ struct bfd
   /* Set if only required symbols should be added in the link hash table for
      this object.  Used by VMS linkers.  */
   unsigned int selective_search : 1;
+
+  /* Object type.  */
+  unsigned int type : 2;
 };
 
 typedef enum bfd_error

@@ -1,5 +1,12 @@
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (ldlang_classify_input_object): Removed.
+	* ldlang.h (GNU_OBJECT_ONLY_SECTION_NAME): Likewise.
+	(object_enum_type): Likewise.
+	(ldlang_classify_input_object): Likewise.
+
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (ldlang_classify_input_object): New.
 
 	* ldlang.h (GNU_OBJECT_ONLY_SECTION_NAME): New.
