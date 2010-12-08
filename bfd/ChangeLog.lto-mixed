@@ -1,5 +1,19 @@
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* bfd.c (bfd_object_type): Renamed to ..
+	(bfd_lto_object_type): This..
+	(bfd): Replace type with lto_type.
+
+	* format.c (bfd_check_format_matches): Set lto_type instead of
+	type.
+
+	* bfd-in2.h: Regenerated.
+
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* elf.c (special_sections_g): Add .gnu_object_only.
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* bfd.c (bfd_object_type): New.
 	(bfd): Add type.
 

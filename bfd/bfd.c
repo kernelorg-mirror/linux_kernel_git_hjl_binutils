@@ -43,12 +43,12 @@ CODE_FRAGMENT
 .    both_direction = 3
 .  };
 .
-.enum bfd_object_type
+.enum bfd_lto_object_type
 .  {
-.    non_object,
-.    non_ir_object,
-.    ir_object,
-.    mixed_object
+.    lto_non_object,
+.    lto_non_ir_object,
+.    lto_ir_object,
+.    lto_mixed_object
 .  };
 .
 .struct bfd
@@ -322,8 +322,8 @@ CODE_FRAGMENT
 .     this object.  Used by VMS linkers.  *}
 .  unsigned int selective_search : 1;
 .
-.  {* Object type.  *}
-.  unsigned int type : 2;
+.  {* LTO object type.  *}
+.  unsigned int lto_type : 2;
 .};
 .
 */

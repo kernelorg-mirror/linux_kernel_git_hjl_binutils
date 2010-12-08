@@ -302,22 +302,23 @@ bfd_check_format_matches (bfd *abfd, bfd_format format, char ***matching)
 	free (matching_vector);
 
       if (format == bfd_object
-	  && abfd->type != non_object
+	  && abfd->lto_type != lto_non_object
 	  && (abfd->flags & (DYNAMIC | EXEC_P)) == 0)
 	{
 	  asection *sec;
-	  enum bfd_object_type type = non_ir_object;
+	  enum bfd_lto_object_type type = lto_non_ir_object;
 	  for (sec = abfd->sections; sec != NULL; sec = sec->next)
 	    {
 	      if (strcmp (sec->name, GNU_OBJECT_ONLY_SECTION_NAME) == 0)
 		{
-		  type = mixed_object;
+		  type = lto_mixed_object;
 		  break;
 		}
-	      else if (strncmp (sec->name, ".gnu.lto_", 9) == 0)
-		type = ir_object;
+	      else if (type != lto_ir_object
+		       && strncmp (sec->name, ".gnu.lto_", 9) == 0)
+		type = lto_ir_object;
 	    }
-	  abfd->type = type;
+	  abfd->lto_type = type;
 	}
 
       return TRUE;			/* File position has moved, BTW.  */
