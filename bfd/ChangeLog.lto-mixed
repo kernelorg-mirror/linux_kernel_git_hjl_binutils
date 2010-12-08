@@ -1,5 +1,10 @@
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* format.c (bfd_set_lto_type): New.
+	(bfd_check_format_matches): Use it.
+
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* bfd.c (bfd_object_type): Renamed to ..
 	(bfd_lto_object_type): This..
 	(bfd): Replace type with lto_type.

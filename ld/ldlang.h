@@ -704,5 +704,6 @@ extern void cmdline_list_append (cmdline_enum_type, void *);
 extern void cmdline_list_insert_claimed_output (const char *);
 extern void cmdline_set_next_claimed_output (bfd *);
 extern void cmdline_claimed_archive_member_list_append (bfd *);
+extern void cmdline_object_only_list_append (bfd *);
 
 #endif

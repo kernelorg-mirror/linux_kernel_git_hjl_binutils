@@ -863,6 +863,15 @@ add_archive_element (struct bfd_link_info *info,
 	  input->the_bfd->flags |= BFD_PLUGIN;
 	}
     }
+  else if (link_info.relocatable)
+    {
+      /* For non-LTO relocatable link, we need to append non-IR object
+	 file and the object file in object-only section to the object
+	 only list.  */
+      ASSERT (abfd->lto_type != lto_mixed_object);
+      if (abfd->lto_type == lto_non_ir_object)
+	cmdline_object_only_list_append (abfd);
+    }
 #endif /* ENABLE_PLUGINS */
 
   ldlang_add_file (input);

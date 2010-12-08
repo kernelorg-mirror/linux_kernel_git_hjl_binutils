@@ -71,6 +71,7 @@ static lang_statement_list_type **stat_save_ptr = &stat_save[0];
 static struct unique_sections *unique_section_list;
 static bfd_boolean ldlang_sysrooted_script = FALSE;
 static cmdline_list_type cmdline_list;
+static cmdline_list_type cmdline_object_only_list;
 static cmdline_list_type cmdline_claimed_archive_member_list;
 static cmdline_union_type **cmdline_next_claimed_output;
 
@@ -7934,6 +7935,7 @@ static void
 cmdline_lists_init (void)
 {
   cmdline_list.tail = &cmdline_list.head;
+  cmdline_object_only_list.tail = &cmdline_object_only_list.head;
   cmdline_claimed_archive_member_list.tail
     = &cmdline_claimed_archive_member_list.head;
 }
@@ -8146,4 +8148,55 @@ cmdline_claimed_archive_member_p (bfd *abfd)
       }
 
   return FALSE;
+}
+
+/* Return TRUE if ABFD is on cmdline_object_only_list.  */
+
+static bfd_boolean
+cmdline_on_object_only_list_p (bfd *abfd)
+{
+  cmdline_union_type *c = cmdline_object_only_list.head;
+  bfd *archive = bfd_my_archive (abfd);
+  bfd *obfd, *oarchive;
+
+  if (archive)
+    for (; c != NULL; c = c->header.next)
+      switch (c->header.type)
+	{
+	default:
+	  abort ();
+	case cmdline_is_object_enum:
+	  obfd = c->object.abfd;
+	  oarchive = bfd_my_archive (obfd);
+	  if (oarchive != NULL
+	      && strcmp (archive->filename, oarchive->filename) == 0
+	      && abfd->origin == obfd->origin
+	      && arelt_size (abfd) == arelt_size (obfd))
+	    return TRUE;
+	  break;
+	}
+  else
+    for (; c != NULL; c = c->header.next)
+      switch (c->header.type)
+	{
+	default:
+	  abort ();
+	case cmdline_is_object_enum:
+	  obfd = c->object.abfd;
+	  if (bfd_my_archive (obfd) == NULL
+	      && strcmp (abfd->filename, obfd->filename) == 0)
+	    return TRUE;
+	  break;
+	}
+
+    return FALSE;
+}
+
+/* Append a BFD to cmdline_object_only_list if needed.  */
+
+void
+cmdline_object_only_list_append (bfd *abfd)
+{
+  if (!cmdline_on_object_only_list_p (abfd))
+    cmdline_object_list_append (&cmdline_object_only_list, abfd);
 }

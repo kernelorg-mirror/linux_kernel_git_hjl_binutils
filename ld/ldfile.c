@@ -366,6 +366,15 @@ success:
 	  entry->claimed = FALSE;
 	}
     }
+  else if (link_info.relocatable)
+    {
+      /* For non-LTO relocatable link, we need to append non-IR object
+	 file and the object file in object-only section to the object
+	 only list.  */
+      ASSERT (entry->the_bfd->lto_type != lto_mixed_object);
+      if (entry->the_bfd->lto_type == lto_non_ir_object)
+	cmdline_object_only_list_append (entry->the_bfd);
+    }
 #endif /* ENABLE_PLUGINS */
 
   /* Stage 1 is done.  */
