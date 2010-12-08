@@ -1,0 +1,3 @@
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* elf.c (special_sections_g): Add .gnu_object_only.

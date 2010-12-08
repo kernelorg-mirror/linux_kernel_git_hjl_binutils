@@ -653,6 +653,19 @@ extern bfd_boolean
 ldlang_override_segment_assignment
   (struct bfd_link_info *, bfd *, asection *, asection *, bfd_boolean);
 
+/* Object-only section name.  */
+#define GNU_OBJECT_ONLY_SECTION_NAME ".gnu_object_only"
+
+typedef enum
+{
+  non_object_enum,
+  non_ir_object_enum,
+  ir_object_enum,
+  mixed_object_num
+} object_enum_type;
+
+extern object_enum_type ldlang_classify_input_object (bfd *);
+
 typedef enum
 {
   cmdline_is_lang_input_statement_enum,
