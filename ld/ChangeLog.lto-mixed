@@ -1,5 +1,11 @@
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldfile.c (ldfile_try_open_bfd): Call
+	cmdline_object_only_list_append for non-LTO relocatable link.
+	* ldmain.c (add_archive_element): Likewise.
+
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* scripttempl/armbpabi.sc: Also discard .gnu_object_only
 	sections.
 	* scripttempl/elf.sc: Likewise.
