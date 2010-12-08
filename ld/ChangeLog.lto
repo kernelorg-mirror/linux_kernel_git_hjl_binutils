@@ -1,3 +1,9 @@
+2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldlang.c (debug_cmdline_list): Renamed to ...
+	(print_cmdline_list): This.
+	(lang_process): Updated.
+
 2010-12-07  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12295
