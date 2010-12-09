@@ -1755,6 +1755,64 @@ output_rel_find (asection *sec, int isdyn)
   return last;
 }
 
+static int orphan_init_done = 0;
+
+static struct orphan_save orig_hold[] =
+  {
+    { ".text",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_CODE,
+      0, 0, 0, 0 },
+    { ".rodata",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
+      0, 0, 0, 0 },
+    { ".data",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA,
+      0, 0, 0, 0 },
+    { ".bss",
+      SEC_ALLOC,
+      0, 0, 0, 0 },
+    { 0,
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
+      0, 0, 0, 0 },
+    { ".interp",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
+      0, 0, 0, 0 },
+    { ".sdata",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA | SEC_SMALL_DATA,
+      0, 0, 0, 0 },
+    { 0,
+      SEC_HAS_CONTENTS,
+      0, 0, 0, 0 },
+  };
+
+static struct orphan_save hold[] =
+  {
+    { ".text",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_CODE,
+      0, 0, 0, 0 },
+    { ".rodata",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
+      0, 0, 0, 0 },
+    { ".data",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA,
+      0, 0, 0, 0 },
+    { ".bss",
+      SEC_ALLOC,
+      0, 0, 0, 0 },
+    { 0,
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
+      0, 0, 0, 0 },
+    { ".interp",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
+      0, 0, 0, 0 },
+    { ".sdata",
+      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA | SEC_SMALL_DATA,
+      0, 0, 0, 0 },
+    { 0,
+      SEC_HAS_CONTENTS,
+      0, 0, 0, 0 },
+  };
+
 /* Place an orphan section.  We use this to put random SHF_ALLOC
    sections in the right segment.  */
 
@@ -1763,33 +1821,6 @@ gld${EMULATION_NAME}_place_orphan (asection *s,
 				   const char *secname,
 				   int constraint)
 {
-  static struct orphan_save hold[] =
-    {
-      { ".text",
-	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_CODE,
-	0, 0, 0, 0 },
-      { ".rodata",
-	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
-	0, 0, 0, 0 },
-      { ".data",
-	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA,
-	0, 0, 0, 0 },
-      { ".bss",
-	SEC_ALLOC,
-	0, 0, 0, 0 },
-      { 0,
-	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
-	0, 0, 0, 0 },
-      { ".interp",
-	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
-	0, 0, 0, 0 },
-      { ".sdata",
-	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA | SEC_SMALL_DATA,
-	0, 0, 0, 0 },
-      { 0,
-	SEC_HAS_CONTENTS,
-	0, 0, 0, 0 },
-    };
   enum orphan_save_index
     {
       orphan_text = 0,
@@ -1801,7 +1832,6 @@ gld${EMULATION_NAME}_place_orphan (asection *s,
       orphan_sdata,
       orphan_nonalloc
     };
-  static int orphan_init_done = 0;
   struct orphan_save *place;
   lang_output_section_statement_type *after;
   lang_output_section_statement_type *os;
@@ -1964,7 +1994,24 @@ gld${EMULATION_NAME}_place_orphan (asection *s,
 
   return lang_insert_orphan (s, secname, constraint, after, place, NULL, NULL);
 }
+
+/* Final emulation specific call.  */
+
+static void
+gld${EMULATION_NAME}_finish (void)
+{
+  /* Support the object-only output.  */
+  if (link_info.emit_gnu_object_only)
+    {
+      memcpy (hold, orig_hold, sizeof (orig_hold));
+      orphan_init_done = 0;
+    }
+
+  finish_default ();
+}
 EOF
+elif test x"$LDEMUL_FINISH" != xgld"$EMULATION_NAME"_finish; then
+  LDEMUL_FINISH=finish_default
 fi
 
 if test x"$LDEMUL_AFTER_ALLOCATION" != xgld"$EMULATION_NAME"_after_allocation; then
@@ -2478,7 +2525,7 @@ struct ld_emulation_xfer_struct ld_${EMULATION_NAME}_emulation =
   ${LDEMUL_GET_SCRIPT-gld${EMULATION_NAME}_get_script},
   "${EMULATION_NAME}",
   "${OUTPUT_FORMAT}",
-  ${LDEMUL_FINISH-finish_default},
+  ${LDEMUL_FINISH-gld${EMULATION_NAME}_finish},
   ${LDEMUL_CREATE_OUTPUT_SECTION_STATEMENTS-NULL},
   ${LDEMUL_OPEN_DYNAMIC_ARCHIVE-gld${EMULATION_NAME}_open_dynamic_archive},
   ${LDEMUL_PLACE_ORPHAN-gld${EMULATION_NAME}_place_orphan},

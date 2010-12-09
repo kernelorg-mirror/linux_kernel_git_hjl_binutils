@@ -476,7 +476,7 @@ extern int lang_statement_iteration;
 extern bfd_boolean missing_file;
 
 extern void lang_init
-  (void);
+  (bfd_boolean);
 extern void lang_finish
   (void);
 extern lang_memory_region_type * lang_memory_region_lookup
@@ -705,5 +705,6 @@ extern void cmdline_list_insert_claimed_output (const char *);
 extern void cmdline_set_next_claimed_output (bfd *);
 extern void cmdline_claimed_archive_member_list_append (bfd *);
 extern void cmdline_object_only_list_append (bfd *);
+extern void cmdline_output_object_only_file (void);
 
 #endif

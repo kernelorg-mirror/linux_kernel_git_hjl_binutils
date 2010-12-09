@@ -1,3 +1,29 @@
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldlang.c: Include "ldwrite.h".
+	(cmdline_get_object_only_input_files): New.
+	(cmdline_output_object_only_file): Likewise.
+	(lang_init): Take a bfd_boolean argument to supprt object-only
+	output.
+	(lang_process): Set link_info.emit_gnu_object_only
+	if needed.
+
+	* ldlang.h (lang_init): Take a bfd_boolean argument.
+	(lang_objec_only_process): New.
+
+	* ldmain.c (main): Pass FALSE to lang_init.  Use
+	ld_parse_linker_script.  Set link_info.output_bfd to NULL
+	after close.  Call cmdline_output_object_only_file if needed.
+	(ld_parse_linker_script): New.
+
+	* ldmain.h (ld_parse_linker_script): New.
+
+	* emultempl/elf32.e (orphan_init_done): Moved out of
+	gld${EMULATION_NAME}_place_orphan.
+	(hold): Likewise.
+	(gld${EMULATION_NAME}_finish): New.
+	(ld_${EMULATION_NAME}_emulation): Use gld${EMULATION_NAME}_finish.
+
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldlang.c (lang_process): Call print_cmdline_list with
