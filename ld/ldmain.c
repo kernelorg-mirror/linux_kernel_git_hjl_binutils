@@ -518,7 +518,7 @@ main (int argc, char **argv)
     }
 
   if (link_info.emit_gnu_object_only)
-    cmdline_output_object_only_file ();
+    cmdline_emit_object_only_section ();
 
   END_PROGRESS (program_name);
 

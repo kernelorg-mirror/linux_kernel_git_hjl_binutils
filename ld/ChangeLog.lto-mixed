@@ -1,5 +1,23 @@
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c: Include "elf-bfd.h".
+	(cmdline_arg): New.
+	(setup_section): Likewise.
+	(copy_section): Likewise.
+	(cmdline_fopen_temp): Likewise.
+	(cmdline_add_object_only_section): Likewise.
+	(cmdline_output_object_only_file): Renamed to ...
+	(cmdline_emit_object_only_section): This.  Call
+	cmdline_add_object_only_section.
+
+	* ldlang.h (cmdline_output_object_only_file): Renamed to ...
+	(cmdline_emit_object_only_section): This.
+
+	* ldmain.c (main): Replace cmdline_output_object_only_file
+	with cmdline_emit_object_only_section.
+
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c: Include "ldwrite.h".
 	(cmdline_get_object_only_input_files): New.
 	(cmdline_output_object_only_file): Likewise.

@@ -1,3 +1,9 @@
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* bfd.c (bfd_group_signature): New.
+
+	* bfd-in2.h: Regenerated.
+
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* format.c (bfd_set_lto_type): New.

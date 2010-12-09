@@ -1,3 +1,10 @@
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* objcopy.c (group_signature): Removed.
+	(is_strip_section): Replace group_signature with
+	bfd_group_signature.
+	(setup_section): Likewise.
+
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* readelf.c (get_section_type_name): Handle SHT_GNU_OBJECT_ONLY.
