@@ -659,7 +659,7 @@ typedef enum
   cmdline_is_claimed_output_enum,
   cmdline_is_enter_group_enum,
   cmdline_is_leave_group_enum,
-  cmdline_is_object_enum
+  cmdline_is_bfd_enum
 } cmdline_enum_type;
 
 typedef struct cmdline_header_struct
@@ -680,18 +680,18 @@ typedef struct cmdline_claimed_output_struct
   const char *output;
 } cmdline_claimed_output_type;
 
-typedef struct cmdline_object_struct
+typedef struct cmdline_bfd_struct
 {
   cmdline_header_type header;
   bfd *abfd;
-} cmdline_object_type;
+} cmdline_bfd_type;
 
 typedef union cmdline_union
 {
   cmdline_header_type header;
   cmdline_input_statement_type input_statement;
   cmdline_claimed_output_type claimed_output;
-  cmdline_object_type object;
+  cmdline_bfd_type abfd;
 } cmdline_union_type;
 
 typedef struct cmdline_list
@@ -700,8 +700,8 @@ typedef struct cmdline_list
   cmdline_union_type **tail;
 } cmdline_list_type;
 
-extern void cmdline_list_append (cmdline_enum_type, void *);
-extern void cmdline_list_insert_claimed_output (const char *);
+extern void cmdline_option_append (cmdline_enum_type, void *);
+extern void cmdline_option_insert_claimed_output (const char *);
 extern void cmdline_set_next_claimed_output (bfd *);
 extern void cmdline_claimed_archive_member_list_append (bfd *);
 extern void cmdline_object_only_list_append (bfd *);

@@ -547,7 +547,7 @@ static enum ld_plugin_status
 add_input_file (const char *pathname)
 {
   ASSERT (called_plugin);
-  cmdline_list_insert_claimed_output (xstrdup (pathname));
+  cmdline_option_insert_claimed_output (xstrdup (pathname));
   return LDPS_OK;
 }
 
@@ -556,7 +556,7 @@ static enum ld_plugin_status
 add_input_library (const char *pathname)
 {
   ASSERT (called_plugin);
-  cmdline_list_insert_claimed_output (xstrdup (pathname));
+  cmdline_option_insert_claimed_output (xstrdup (pathname));
   return LDPS_OK;
 }
 
