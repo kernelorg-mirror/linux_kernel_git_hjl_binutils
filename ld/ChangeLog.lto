@@ -1,3 +1,35 @@
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldlang.c (cmdline_list): Renamed to ...
+	(cmdline_options): This.
+	(lang_process): Updated.
+	(cmdline_lists_init): Likewise.
+	(cmdline_set_next_claimed_output): Likewise.
+	(print_cmdline_list): Likewise.
+	(cmdline_claimed_archive_member_p): Likewise.
+	(cmdline_list_append): Add a "cmdline_list_type *" argument.
+	Handle cmdline_is_bfd_enum.
+	(cmdline_option_append): New.
+	(cmdline_list_insert_claimed_output): Renamed to ...
+	(cmdline_option_insert_claimed_output): This.
+	(cmdline_object_list_append): Removed.
+	(cmdline_claimed_archive_member_list_append): Use
+	cmdline_list_append.
+
+	* ldlang.h (cmdline_enum_type): Rename cmdline_is_object_enum
+	to cmdline_enum_type.
+	(cmdline_object_type): Renamed to ...
+	(cmdline_bfd_type): This.
+	(cmdline_union_type): Replace object with abfd.
+	(cmdline_list_append): Renamed to ...
+	(cmdline_option_append): This.
+	(cmdline_list_insert_claimed_output): Renamed to ...
+	(cmdline_option_insert_claimed_output): This.
+
+	* lexsup.c (parse_args): Updated.
+	* plugin.c (add_input_file): Likewise.
+	(cmdline_option_insert_claimed_output): Likewise.
+
 2010-12-08  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldlang.c (cmdline_object_list_append): New.
