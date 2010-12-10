@@ -8001,19 +8001,19 @@ cmdline_set_next_claimed_output (bfd *archive)
     }
 }
 
-/* Insert claimed output after cmdline_next_claimed_output.  */
+/* Insert FILENAME after cmdline_next_claimed_output.  */
 
 void
-cmdline_option_insert_claimed_output (const char *output)
+cmdline_option_insert_claimed_output (const char *filename)
 {
   cmdline_union_type *new_opt, *next;
 
   if (trace_files || trace_file_tries)
-    info_msg (_("insert plugin claimed output: %s\n"), output);
+    info_msg (_("insert plugin claimed output: %s\n"), filename);
 
   new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
-  new_opt->header.type = cmdline_is_claimed_output_enum;
-  new_opt->claimed_output.output = output;
+  new_opt->header.type = cmdline_is_file_enum;
+  new_opt->file.filename = filename;
 
   next = *cmdline_next_claimed_output;
   *cmdline_next_claimed_output = new_opt;
@@ -8055,8 +8055,8 @@ cmdline_get_stage2_input_files (void)
 	      = c->input_statement.input->whole_archive;
 	  }
 	break;
-      case cmdline_is_claimed_output_enum:
-	lang_add_input_file (c->claimed_output.output,
+      case cmdline_is_file_enum:
+	lang_add_input_file (c->file.filename,
 			     lang_input_file_is_file_enum, NULL);
 	break;
       case cmdline_is_enter_group_enum:
@@ -8095,8 +8095,8 @@ print_cmdline_list (cmdline_union_type *c)
 	    info_msg (" %s", c->input_statement.input->filename);
 	  }
 	break;
-      case cmdline_is_claimed_output_enum:
-	info_msg (" %s", c->claimed_output.output);
+      case cmdline_is_file_enum:
+	info_msg (" %s", c->file.filename);
 	break;
       case cmdline_is_enter_group_enum:
 	info_msg (" --start-group");
