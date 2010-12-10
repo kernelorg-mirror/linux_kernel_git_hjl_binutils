@@ -1,3 +1,30 @@
+2010-12-10  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldlang.c (cmdline_object_only_list): Removed.
+	(cmdline_on_object_only_list_p): Likewise.
+	(cmdline_object_only_file_list): New.
+	(cmdline_object_only_archive_list): Likewise.
+	(cmdline_on_object_only_archive_list_p): Likewise.
+	(load_symbols): Call cmdline_on_object_only_archive_list_p
+	to check if an archive member should be loaded.
+	(lang_process): Check cmdline_object_only_file_list.head and
+	cmdline_object_only_archive_list.head instead of
+	cmdline_object_only_list.head.
+	(cmdline_lists_init): Initialize cmdline_object_only_file_list
+	and cmdline_object_only_archive_list instead of
+	cmdline_object_only_list.
+	(cmdline_object_only_list_append): Make it static.  Put file
+	on cmdline_object_only_file_list and archive member on
+	cmdline_object_only_archive_list.
+	(cmdline_get_object_only_input_files): Updated.  Add only the
+	first archive of the archive member group.
+	(cmdline_emit_object_only_section): Set whole_archive and
+	link_info.emitting_gnu_object_only to TRUE.
+	(cmdline_check_object_only_section): Return if
+	link_info.emitting_gnu_object_only is TRUE.
+
+	* ldlang.h (cmdline_object_only_list_append): Removed.
+
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldlang.c (cmdline_check_object_only_section): Return if

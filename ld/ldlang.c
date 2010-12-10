@@ -75,7 +75,8 @@ static lang_statement_list_type **stat_save_ptr = &stat_save[0];
 static struct unique_sections *unique_section_list;
 static bfd_boolean ldlang_sysrooted_script = FALSE;
 static cmdline_list_type cmdline_options;
-static cmdline_list_type cmdline_object_only_list;
+static cmdline_list_type cmdline_object_only_file_list;
+static cmdline_list_type cmdline_object_only_archive_list;
 static cmdline_list_type cmdline_temp_object_only_list;
 static cmdline_list_type cmdline_claimed_archive_member_list;
 static cmdline_union_type **cmdline_next_claimed_output;
@@ -104,6 +105,7 @@ static void cmdline_get_stage2_input_files (void);
 static void cmdline_get_object_only_input_files (void);
 static void print_cmdline_list (cmdline_union_type *);
 static bfd_boolean cmdline_claimed_archive_member_p (bfd *);
+static bfd_boolean cmdline_on_object_only_archive_list_p (bfd *);
 
 /* Exported variables.  */
 const char *output_target;
@@ -2736,7 +2738,12 @@ load_symbols (lang_input_statement_type *entry,
 		  loaded = FALSE;
 		}
 
-	      if (cmdline_claimed_archive_member_p (member))
+	      if (link_info.emitting_gnu_object_only)
+		{
+		  if (!cmdline_on_object_only_archive_list_p (member))
+		      continue;
+		}
+	      else if (cmdline_claimed_archive_member_p (member))
 		continue;
 
 	      subsbfd = NULL;
@@ -6543,10 +6550,13 @@ lang_process (void)
 	    }
 	}
 
-      if (trace_file_tries && cmdline_object_only_list.head)
+      if (trace_file_tries
+	  && (cmdline_object_only_file_list.head
+	      || cmdline_object_only_archive_list.head))
 	{
 	  info_msg (_("Object-only input files:\n "));
-	  print_cmdline_list (cmdline_object_only_list.head);
+	  print_cmdline_list (cmdline_object_only_file_list.head);
+	  print_cmdline_list (cmdline_object_only_archive_list.head);
 	}
     }
 
@@ -7971,7 +7981,10 @@ static void
 cmdline_lists_init (void)
 {
   cmdline_options.tail = &cmdline_options.head;
-  cmdline_object_only_list.tail = &cmdline_object_only_list.head;
+  cmdline_object_only_file_list.tail
+    = &cmdline_object_only_file_list.head;
+  cmdline_object_only_archive_list.tail
+    = &cmdline_object_only_archive_list.head;
   cmdline_temp_object_only_list.tail
     = &cmdline_temp_object_only_list.head;
   cmdline_claimed_archive_member_list.tail
@@ -8194,16 +8207,54 @@ cmdline_claimed_archive_member_p (bfd *abfd)
   return FALSE;
 }
 
-/* Return TRUE if an item with TYPE and DATA is on
-   cmdline_object_only_list.  */
+/* Return TRUE if ABFD is on cmdline_object_only_archive_list.  */
 
 static bfd_boolean
-cmdline_on_object_only_list_p (cmdline_enum_type type, void *data)
+cmdline_on_object_only_archive_list_p (bfd *abfd)
 {
-  cmdline_union_type *c = cmdline_object_only_list.head;
+  cmdline_union_type *c, *next;
+  bfd *archive, *obfd, *oarchive;
+  ufile_ptr origin = abfd->origin;
+
+  archive = bfd_my_archive (abfd);
+  for (c = cmdline_object_only_archive_list.head; c != NULL; c = next)
+    {
+      if (c->header.type != cmdline_is_bfd_enum)
+	abort ();
+
+      next = c->header.next;
+      obfd = c->abfd.abfd;
+      oarchive = bfd_my_archive (obfd);
+
+      /* The list is grouped by archive file name and sorted by member
+	 origin.  */
+      if (strcmp (archive->filename, oarchive->filename) != 0)
+	continue;
+
+      if (origin == obfd->origin)
+	return TRUE;
+      else if (origin < obfd->origin)
+	return FALSE;
+    }
+
+  return FALSE;
+}
+
+/* Append an item with TYPE and DATA to cmdline_object_only_file_list
+   or cmdline_object_only_archive_list if needed.  */
+
+static void
+cmdline_object_only_list_append (cmdline_enum_type type, void *data)
+{
+  cmdline_union_type *c;
+  cmdline_union_type *new_opt, *next, **prev;
   bfd *abfd, *archive;
   bfd *obfd, *oarchive;
+  bfd *nbfd, *narchive;
+  ufile_ptr origin, norigin;
 
+  /* Put it on cmdline_object_only_file_list if it isn't an archive
+     member.  */
   switch (type)
     {
     default:
@@ -8211,56 +8262,103 @@ cmdline_on_object_only_list_p (cmdline_enum_type type, void *data)
     case cmdline_is_bfd_enum:
       abfd = (bfd *) data;
       archive = bfd_my_archive (abfd);
-      break;
+      if (archive)
+	break;
     case cmdline_is_file_enum:
-      return FALSE;
+      cmdline_list_append (&cmdline_object_only_file_list, type, data);
+      return;
     }
 
-  if (archive)
-    for (; c != NULL; c = c->header.next)
-      switch (c->header.type)
+  /* Put archive member on cmdline_object_only_archive_list and sort
+     the list by archive name and archive member origin.  */
+  new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
+  new_opt->header.type = cmdline_is_bfd_enum;
+  new_opt->abfd.abfd = (bfd *) data;
+
+  c = cmdline_object_only_archive_list.head;
+  if (c == NULL)
+    {
+      cmdline_object_only_archive_list.head = new_opt;
+      cmdline_object_only_archive_list.tail = &new_opt->header.next;
+      return;
+    }
+
+  prev = NULL;
+  origin = abfd->origin;
+  for (; c != NULL; c = next)
+    {
+      if (c->header.type != cmdline_is_bfd_enum)
+	abort ();
+
+      next = c->header.next;
+
+      obfd = c->abfd.abfd;
+      oarchive = bfd_my_archive (obfd);
+
+      if (strcmp (archive->filename, oarchive->filename) == 0)
 	{
-	default:
-	  abort ();
-	case cmdline_is_file_enum:
-	  break;
-	case cmdline_is_bfd_enum:
-	  obfd = c->abfd.abfd;
-	  oarchive = bfd_my_archive (obfd);
-	  if (oarchive != NULL
-	      && strcmp (archive->filename, oarchive->filename) == 0
-	      && abfd->origin == obfd->origin
-	      && arelt_size (abfd) == arelt_size (obfd))
-	    return TRUE;
-	  break;
+	  bfd_boolean after;
+
+	  if (origin < obfd->origin)
+	    {
+	      /* Insert it before the current.  */
+	      new_opt->header.next = c;
+	      if (prev)
+		*prev = new_opt;
+	      else
+		cmdline_object_only_archive_list.head = new_opt;
+	      return;
+	    }
+
+	  after = TRUE;
+
+	  /* Check origin.  */
+	  while (next)
+	    {
+	      if (next->header.type != cmdline_is_bfd_enum)
+		abort ();
+
+	      nbfd = next->abfd.abfd;
+	      norigin = nbfd->origin;
+	      if (origin > norigin)
+		{
+		  /* Insert it after NEXT.  */
+		  break;
+		}
+
+	      narchive = bfd_my_archive (nbfd);
+	      if (strcmp (archive->filename, narchive->filename) != 0)
+		{
+		  /* Insert it befor NEXT.  */
+		  after = FALSE;
+		  break;
+		}
+
+	      c = next;
+	      next = next->header.next;
+	    }
+
+	  if (after && next)
+	    {
+	      c = next;
+	      next = next->header.next;
+	    }
+
+	  if (*cmdline_object_only_archive_list.tail == c->header.next)
+	    cmdline_object_only_archive_list.tail
+	      = &new_opt->header.next;
+
+	  prev = &c->header.next;
+	  new_opt->header.next = next;
+	  *prev = new_opt;
+	  return;
 	}
-  else
-    for (; c != NULL; c = c->header.next)
-      switch (c->header.type)
-	{
-	default:
-	  abort ();
-	case cmdline_is_file_enum:
-	  break;
-	case cmdline_is_bfd_enum:
-	  obfd = c->abfd.abfd;
-	  if (bfd_my_archive (obfd) == NULL
-	      && strcmp (abfd->filename, obfd->filename) == 0)
-	    return TRUE;
-	  break;
-	}
 
-    return FALSE;
-}
+      prev = &c->header.next;
+    }
 
-/* Append an item with TYPE and DATA to cmdline_object_only_list
-   if needed.  */
-
-void
-cmdline_object_only_list_append (cmdline_enum_type type, void *data)
-{
-  if (!cmdline_on_object_only_list_p (type, data))
-    cmdline_list_append (&cmdline_object_only_list, type, data);
+  *cmdline_object_only_archive_list.tail = new_opt;
+  cmdline_object_only_archive_list.tail = &new_opt->header.next;
 }
 
 /* Get object-only input files.  */
@@ -8268,10 +8366,13 @@ cmdline_object_only_list_append (cmdline_enum_type type, void *data)
 static void
 cmdline_get_object_only_input_files (void)
 {
-  cmdline_union_type *c = cmdline_object_only_list.head;
+  cmdline_union_type *c, *next;
   bfd *abfd, *archive;
+  bfd *nbfd, *narchive;
 
-  for (; c != NULL; c = c->header.next)
+  /* Add files first.  */
+  for (c = cmdline_object_only_file_list.head;
+       c != NULL; c = c->header.next)
     switch (c->header.type)
       {
       default:
@@ -8282,14 +8383,45 @@ cmdline_get_object_only_input_files (void)
 	break;
       case cmdline_is_bfd_enum:
 	abfd = c->abfd.abfd;
-	archive = bfd_my_archive (abfd);
-	if (archive)
+	if (bfd_my_archive (abfd))
 	  abort ();
-	else
-	  lang_add_input_file (abfd->filename,
-			       lang_input_file_is_file_enum, NULL);
+	lang_add_input_file (abfd->filename,
+			     lang_input_file_is_file_enum, NULL);
 	break;
       }
+
+  /* Add archive members next.  */
+  for (c = cmdline_object_only_archive_list.head; c != NULL; c = next)
+    {
+      if (c->header.type != cmdline_is_bfd_enum)
+	abort ();
+
+      next = c->header.next;
+
+      abfd = c->abfd.abfd;
+      archive = bfd_my_archive (abfd);
+   
+      /* Add the first archive of the archive member group.  */
+      lang_add_input_file (archive->filename,
+			   lang_input_file_is_file_enum, NULL);
+
+      /* Skip the rest members in the archive member group.  */
+      do
+	{
+	  if (!next)
+	    break;
+
+	  if (next->header.type != cmdline_is_bfd_enum)
+	    abort ();
+
+	  next = next->header.next;
+	  if (!next)
+	    break;
+	  nbfd = next->abfd.abfd;
+	  narchive = bfd_my_archive (nbfd);
+	}
+      while (strcmp (archive->filename, narchive->filename) == 0);
+    }
 }
 
 struct cmdline_arg
@@ -8728,6 +8860,13 @@ cmdline_emit_object_only_section (void)
   if (!bfd_section_already_linked_table_init ())
     einfo (_("%P%F: Failed to create hash table\n"));
 
+  /* Call cmdline_on_object_only_archive_list_p to check which member
+     should be loaded.  */
+  whole_archive = TRUE;
+
+  /* Set it to avoid adding more to cmdline lists.  */
+  link_info.emitting_gnu_object_only = TRUE;
+
   /* Get object-only input files.  */
   cmdline_get_object_only_input_files ();
 
@@ -8902,7 +9041,8 @@ cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
 {
   const char *filename;
 
-  if (abfd->format != bfd_object)
+  if (link_info.emitting_gnu_object_only
+      || abfd->format != bfd_object)
     return;
 
   if (lto)
