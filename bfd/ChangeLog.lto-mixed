@@ -1,3 +1,7 @@
+2010-12-10  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* elf.c (special_sections_g): Add .gnu.lto_main and .gnu.lto_.
+
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* bfd.c (bfd): Add object_only_section.
