@@ -1,5 +1,11 @@
 2010-12-10  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* elf.c (special_sections_g): Remove .gnu.lto_main and
+	.gnu.lto_.  Add ".gnu.lto".
+	(_bfd_elf_get_special_section): Allow `_' as separator.
+
+2010-12-10  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* elflink.c (elf_link_add_archive_symbols): Remove subsbfd.
 
 2010-12-10  H.J. Lu  <hongjiu.lu@intel.com>
