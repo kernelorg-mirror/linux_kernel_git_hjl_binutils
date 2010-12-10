@@ -8444,6 +8444,10 @@ setup_section (bfd *ibfd, sec_ptr isection, void *p)
   sec_ptr osection;
   const char *err;
 
+  /* Skip the object-only section.  */
+  if (ibfd->object_only_section == isection)
+    return;
+
   /* If we have already failed earlier on, do not keep on generating
      complaints now.  */
   if (arg->status)
@@ -8517,6 +8521,10 @@ copy_section (bfd *ibfd, sec_ptr isection, void *p)
   long relsize;
   flagword flags;
   const char *err;
+
+  /* Skip the object-only section.  */
+  if (ibfd->object_only_section == isection)
+    return;
 
   /* If we have already failed earlier on, do not keep on generating
      complaints now.  */
@@ -8663,6 +8671,7 @@ cmdline_add_object_only_section (bfd_byte *contents, size_t size)
   long symcount;
   long symsize;
   asymbol **isympp = NULL;
+  asymbol **osympp = NULL;
   bfd *obfd = NULL, *ibfd;
   const char *err;
   struct arg
@@ -8772,7 +8781,27 @@ cmdline_add_object_only_section (bfd_byte *contents, size_t size)
       goto loser;
     }
 
-  bfd_set_symtab (obfd, isympp, symcount);
+  if (ibfd->object_only_section)
+    {
+      /* Filter out the object-only section symbol.  */
+      long src_count = 0, dst_count = 0;
+      asymbol **from, **to;
+
+      osympp = (asymbol **) xmalloc (symcount * sizeof (asymbol *));
+      from = isympp;
+      to = osympp;
+      for (; src_count < symcount; src_count++)
+	{
+	  asymbol *sym = from[src_count];
+	  if (bfd_get_section (sym) != ibfd->object_only_section)
+	    to[dst_count++] = sym;
+	}
+      to[dst_count] = NULL;
+      symcount = dst_count;
+      bfd_set_symtab (obfd, osympp, symcount);
+    }
+  else
+    bfd_set_symtab (obfd, isympp, symcount);
 
   /* This has to happen after the symbol table has been set.  */
   bfd_map_over_sections (ibfd, copy_section, &arg);
@@ -8808,6 +8837,8 @@ cmdline_add_object_only_section (bfd_byte *contents, size_t size)
 
   /* Must be freed after bfd_close ().  */
   free (isympp);
+  if (osympp)
+    free (osympp);
 
   if (rename (ofilename, output_filename))
     {
@@ -8820,6 +8851,8 @@ cmdline_add_object_only_section (bfd_byte *contents, size_t size)
 loser:
   if (isympp)
     free (isympp);
+  if (osympp)
+    free (osympp);
   if (obfd)
     bfd_close (obfd);
   if (ofilename)

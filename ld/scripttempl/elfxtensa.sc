@@ -582,8 +582,5 @@ cat <<EOF
   ${OTHER_SECTIONS}
   ${RELOCATING+${OTHER_SYMBOLS}}
   ${RELOCATING+${DISCARDED}}
-
-  /* Always discard .gnu_object_only sections.  */
-  /DISCARD/ : { *(.gnu_object_only) }
 }
 EOF

@@ -150,9 +150,6 @@ SECTIONS
     *(.drectve)
     ${RELOCATING+ *(.note.GNU-stack)}
     ${RELOCATING+ *(.gnu.lto_*)}
-
-    /* Always discard .gnu_object_only sections.  */
-    *(.gnu_object_only)
   }
 
   .idata ${RELOCATING+BLOCK(__section_alignment__)} :
