@@ -8902,6 +8902,9 @@ cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
 {
   const char *filename;
 
+  if (abfd->format != bfd_object)
+    return;
+
   if (lto)
     {
       /* For LTO link, we only need to extract object-only section
