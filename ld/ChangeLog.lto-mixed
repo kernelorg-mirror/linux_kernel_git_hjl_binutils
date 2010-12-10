@@ -1,5 +1,17 @@
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* scripttempl/armbpabi.sc: Always discard .gnu_object_only
+	sections.
+	* scripttempl/elf.sc: Likewise.
+	* scripttempl/elf32sh-symbian.sc: Likewise.
+	* scripttempl/elf64hppa.sc: Likewise.
+	* scripttempl/elfxtensa.sc: Likewise.
+	* scripttempl/mep.sc: Likewise.
+	* scripttempl/pe.sc: Likewise.
+	* scripttempl/pep.sc: Likewise.
+
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (cmdline_temp_object_only_list): New.
 	(cmdline_lists_init): Initialize cmdline_temp_object_only_list.
 	(cmdline_list_append): Handle cmdline_is_file_enum.
