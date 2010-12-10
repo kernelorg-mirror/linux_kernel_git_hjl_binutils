@@ -8882,6 +8882,10 @@ cmdline_extract_object_only_section (bfd *abfd)
 
   close (fd);
 
+  /* It should be removed after it is done.  */
+  cmdline_list_append (&cmdline_temp_object_only_list,
+		       cmdline_is_file_enum, (void *) name);
+
   return name;
 
 loser:
@@ -8891,16 +8895,6 @@ loser:
   return NULL;
 }
 
-/* Append a FILE to cmdline_temp_object_only_list.  */
-
-static void
-cmdline_temp_object_only_list_append (const char *filename)
-{
-  cmdline_list_append (&cmdline_temp_object_only_list,
-		       cmdline_is_file_enum, (void *) filename);
-}
-
-/* Get object-only input files.  */
 /* Check and handle the object-only section.   */
 
 void
@@ -8919,7 +8913,6 @@ cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
 	case lto_mixed_object:
 	  filename = cmdline_extract_object_only_section (abfd);
 	  cmdline_option_insert_claimed_output (filename);
-	  cmdline_temp_object_only_list_append (filename);
 	  break;
 	case lto_non_ir_object:
 	case lto_ir_object:

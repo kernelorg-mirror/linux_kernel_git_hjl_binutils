@@ -1,5 +1,13 @@
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (cmdline_extract_object_only_section): Append
+	the temp file to cmdline_temp_object_only_list.
+	(cmdline_temp_object_only_list_append): Removed.
+	(cmdline_check_object_only_section): Don't call
+	cmdline_temp_object_only_list_append.
+
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* scripttempl/armbpabi.sc: Always discard .gnu_object_only
 	sections.
 	* scripttempl/elf.sc: Likewise.
