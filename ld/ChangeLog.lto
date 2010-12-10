@@ -1,5 +1,17 @@
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.h (cmdline_enum_type): Rename
+	cmdline_is_claimed_output_enum to cmdline_is_file_enum.
+	(cmdline_claimed_output_type): Removed.
+	(cmdline_file_type): New.
+	(cmdline_union_type): Replace claimed_output with file.
+
+	* ldlang.c (cmdline_option_insert_claimed_output): Updated.
+	(cmdline_get_stage2_input_files): Likewise.
+	(print_cmdline_list): Likewise.
+
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (cmdline_list): Renamed to ...
 	(cmdline_options): This.
 	(lang_process): Updated.

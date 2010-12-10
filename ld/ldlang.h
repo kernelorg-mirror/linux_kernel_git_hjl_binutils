@@ -656,7 +656,7 @@ ldlang_override_segment_assignment
 typedef enum
 {
   cmdline_is_lang_input_statement_enum,
-  cmdline_is_claimed_output_enum,
+  cmdline_is_file_enum,
   cmdline_is_enter_group_enum,
   cmdline_is_leave_group_enum,
   cmdline_is_bfd_enum
@@ -674,11 +674,11 @@ typedef struct cmdline_input_statement_struct
   lang_input_statement_type *input;
 } cmdline_input_statement_type;
 
-typedef struct cmdline_claimed_output_struct
+typedef struct cmdline_file_struct
 {
   cmdline_header_type header;
-  const char *output;
-} cmdline_claimed_output_type;
+  const char *filename;
+} cmdline_file_type;
 
 typedef struct cmdline_bfd_struct
 {
@@ -690,7 +690,7 @@ typedef union cmdline_union
 {
   cmdline_header_type header;
   cmdline_input_statement_type input_statement;
-  cmdline_claimed_output_type claimed_output;
+  cmdline_file_type file;
   cmdline_bfd_type abfd;
 } cmdline_union_type;
 
