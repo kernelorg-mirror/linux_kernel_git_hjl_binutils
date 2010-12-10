@@ -71,6 +71,7 @@ static lang_statement_list_type **stat_save_ptr = &stat_save[0];
 static struct unique_sections *unique_section_list;
 static bfd_boolean ldlang_sysrooted_script = FALSE;
 static cmdline_list_type cmdline_list;
+static cmdline_list_type cmdline_claimed_archive_member_list;
 static cmdline_union_type **cmdline_next_claimed_output;
 
 /* Forward declarations.  */
@@ -92,9 +93,10 @@ static void lang_record_phdrs (void);
 static void lang_do_version_exports_section (void);
 static void lang_finalize_version_expr_head
   (struct bfd_elf_version_expr_head *);
-static void cmdline_list_init (void);
+static void cmdline_lists_init (void);
 static void cmdline_get_stage2_input_files (void);
-static void debug_cmdline_list (void);
+static void print_cmdline_list (cmdline_union_type *);
+static bfd_boolean cmdline_claimed_archive_member_p (bfd *);
 
 /* Exported variables.  */
 const char *output_target;
@@ -1021,7 +1023,7 @@ new_afile (const char *name,
     {
     case lang_input_file_is_symbols_only_enum:
       p->filename = name;
-      p->is_archive = FALSE;
+      p->maybe_archive = FALSE;
       p->real = TRUE;
       p->local_sym_name = name;
       p->just_syms_flag = TRUE;
@@ -1029,14 +1031,14 @@ new_afile (const char *name,
       break;
     case lang_input_file_is_fake_enum:
       p->filename = name;
-      p->is_archive = FALSE;
+      p->maybe_archive = FALSE;
       p->real = FALSE;
       p->local_sym_name = name;
       p->just_syms_flag = FALSE;
       p->search_dirs_flag = FALSE;
       break;
     case lang_input_file_is_l_enum:
-      p->is_archive = TRUE;
+      p->maybe_archive = TRUE;
       p->filename = name;
       p->real = TRUE;
       p->local_sym_name = concat ("-l", name, (const char *) NULL);
@@ -1045,7 +1047,7 @@ new_afile (const char *name,
       break;
     case lang_input_file_is_marker_enum:
       p->filename = name;
-      p->is_archive = FALSE;
+      p->maybe_archive = FALSE;
       p->real = FALSE;
       p->local_sym_name = name;
       p->just_syms_flag = FALSE;
@@ -1054,7 +1056,7 @@ new_afile (const char *name,
     case lang_input_file_is_search_file_enum:
       p->sysrooted = ldlang_sysrooted_script;
       p->filename = name;
-      p->is_archive = FALSE;
+      p->maybe_archive = FALSE;
       p->real = TRUE;
       p->local_sym_name = name;
       p->just_syms_flag = FALSE;
@@ -1062,7 +1064,7 @@ new_afile (const char *name,
       break;
     case lang_input_file_is_file_enum:
       p->filename = name;
-      p->is_archive = FALSE;
+      p->maybe_archive = FALSE;
       p->real = TRUE;
       p->local_sym_name = name;
       p->just_syms_flag = FALSE;
@@ -1183,7 +1185,7 @@ lang_init (void)
 
   output_section_statement_table_init ();
 
-  cmdline_list_init ();
+  cmdline_lists_init ();
 
   lang_list_init (stat_ptr);
 
@@ -2724,6 +2726,9 @@ load_symbols (lang_input_statement_type *entry,
 			 entry->the_bfd, member);
 		  loaded = FALSE;
 		}
+
+	      if (cmdline_claimed_archive_member_p (member))
+		continue;
 
 	      subsbfd = NULL;
 	      if (! ((*link_info.callbacks->add_archive_element)
@@ -4796,6 +4801,7 @@ lang_size_sections_1
 	    bfd_vma newdot, after;
 	    lang_output_section_statement_type *os;
 	    lang_memory_region_type *r;
+	    int section_alignment = 0;
 
 	    os = &s->output_section_statement;
 	    if (os->constraint == -1)
@@ -4865,8 +4871,6 @@ lang_size_sections_1
 	      }
 	    else
 	      {
-		int align;
-
 		if (os->addr_tree == NULL)
 		  {
 		    /* No address specified for this section, get one
@@ -4917,16 +4921,16 @@ lang_size_sections_1
 		      }
 
 		    newdot = os->region->current;
-		    align = os->bfd_section->alignment_power;
+		    section_alignment = os->bfd_section->alignment_power;
 		  }
 		else
-		  align = os->section_alignment;
+		  section_alignment = os->section_alignment;
 
 		/* Align to what the section needs.  */
-		if (align > 0)
+		if (section_alignment > 0)
 		  {
 		    bfd_vma savedot = newdot;
-		    newdot = align_power (newdot, align);
+		    newdot = align_power (newdot, section_alignment);
 
 		    if (newdot != savedot
 			&& (config.warn_section_align
@@ -4982,8 +4986,8 @@ lang_size_sections_1
 	      {
 		bfd_vma lma = os->lma_region->current;
 
-		if (os->section_alignment != -1)
-		  lma = align_power (lma, os->section_alignment);
+		if (section_alignment > 0)
+		  lma = align_power (lma, section_alignment);
 		os->bfd_section->lma = lma;
 	      }
 	    else if (r->last_os != NULL
@@ -5024,8 +5028,8 @@ lang_size_sections_1
 		    else
 		      lma = dot + last->lma - last->vma;
 
-		    if (os->section_alignment != -1)
-		      lma = align_power (lma, os->section_alignment);
+		    if (section_alignment > 0)
+		      lma = align_power (lma, section_alignment);
 		    os->bfd_section->lma = lma;
 		  }
 	      }
@@ -6258,10 +6262,15 @@ lang_gc_sections (void)
     {
       LANG_FOR_EACH_INPUT_STATEMENT (f)
 	{
-	  asection *sec;
-	  for (sec = f->the_bfd->sections; sec != NULL; sec = sec->next)
-	    if ((sec->flags & SEC_DEBUGGING) == 0)
-	      sec->flags &= ~SEC_EXCLUDE;
+	  /* Don't clear SEC_EXCLUDE if BFD_PLUGIN is set.  */
+	  if ((f->the_bfd->flags & BFD_PLUGIN) == 0)
+	    {
+	      asection *sec;
+	      for (sec = f->the_bfd->sections; sec != NULL;
+		   sec = sec->next)
+		if ((sec->flags & SEC_DEBUGGING) == 0)
+		  sec->flags &= ~SEC_EXCLUDE;
+	    }
 	}
     }
 
@@ -6445,7 +6454,10 @@ lang_process (void)
       if (cmdline_next_claimed_output)
 	{
 	  if (trace_file_tries)
-	    debug_cmdline_list ();
+	    {
+	      info_msg (_("Stage 2 command line:\n "));
+	      print_cmdline_list (cmdline_list.head);
+	    }
 
 	  /* Get stage 2 input files.  */
 	  cmdline_get_stage2_input_files ();
@@ -6458,15 +6470,25 @@ lang_process (void)
 	  for (p = link_info.input_bfds; p != (bfd *) NULL;
 	       p = p->link_next)
 	    {
-	      bfd *abfd = bfd_my_archive (p);
-	      if (!abfd)
-		abfd = p;
-	      if ((abfd->flags & BFD_PLUGIN) != 0)
+	      bfd_boolean exclude = (p->flags & BFD_PLUGIN) != 0;
+	      if (!exclude)
+		{
+		  bfd *abfd = bfd_my_archive (p);
+		  if (abfd)
+		    exclude = (abfd->flags & BFD_PLUGIN) != 0;
+		}
+	      if (exclude)
 		{
 		  asection *sec;
+
+		  if (trace_files || trace_file_tries)
+		    info_msg (_("exclude stage 1 input: %B\n"), p);
+
 		  for (sec = p->sections; sec != NULL; sec = sec->next)
 		    sec->flags |= SEC_EXCLUDE;
 		}
+	      else if (trace_files || trace_file_tries)
+		info_msg (_("keep stage 1 input: %B\n"), p);
 	    }
 
 	  /* Free the old already linked table and create a new one.  */
@@ -7909,9 +7931,11 @@ lang_append_dynamic_list_cpp_new (void)
 }
 
 static void
-cmdline_list_init (void)
+cmdline_lists_init (void)
 {
   cmdline_list.tail = &cmdline_list.head;
+  cmdline_claimed_archive_member_list.tail
+    = &cmdline_claimed_archive_member_list.head;
 }
 
 /* Append a cmmand line option to cmdline_list.  */
@@ -7933,19 +7957,29 @@ cmdline_list_append (cmdline_enum_type type, void *data)
 /* Set cmdline_next_claimed_output.  */
 
 void
-cmdline_set_next_claimed_output (void)
+cmdline_set_next_claimed_output (bfd *archive)
 {
   if (!cmdline_next_claimed_output)
     {
-      cmdline_union_type *c;
+      cmdline_union_type *c, *next;
       cmdline_next_claimed_output = &cmdline_list.head;
-      for (c = cmdline_list.head; c != NULL; c = c->header.next)
-	if (c->header.type == cmdline_is_lang_input_statement_enum
-	    && !c->input_statement.input->stage1)
-	  {
-	    cmdline_next_claimed_output = &c->header.next;
-	    break;
-	  }
+      for (c = cmdline_list.head; c != NULL; c = next)
+	{
+	  next = c->header.next;
+	  /* We must put object files generated by plugin before
+	     the archive containing the IR object.  */
+	  if ((next
+	       && archive
+	       && (next->header.type
+		   == cmdline_is_lang_input_statement_enum)
+	       && archive == next->input_statement.input->the_bfd)
+	      || (c->header.type == cmdline_is_lang_input_statement_enum
+		  && !c->input_statement.input->stage1))
+	    {
+	      cmdline_next_claimed_output = &c->header.next;
+	      break;
+	    }
+	}
     }
 }
 
@@ -7955,6 +7989,9 @@ void
 cmdline_list_insert_claimed_output (const char *output)
 {
   cmdline_union_type *new_opt, *next;
+
+  if (trace_files || trace_file_tries)
+    info_msg (_("insert plugin claimed output: %s\n"), output);
 
   new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
   new_opt->header.type = cmdline_is_claimed_output_enum;
@@ -8022,13 +8059,9 @@ cmdline_get_stage2_input_files (void)
 }
 
 static void
-debug_cmdline_list (void)
+print_cmdline_list (cmdline_union_type *c)
 {
-  cmdline_union_type *c;
-
-  printf (_("Stage 2 command line:\n "));
-
-  for (c = cmdline_list.head; c != NULL; c = c->header.next)
+  for (; c != NULL; c = c->header.next)
     switch (c->header.type)
       {
       default:
@@ -8039,21 +8072,78 @@ debug_cmdline_list (void)
 	    if (c->input_statement.input->the_bfd
 		&& (bfd_get_format (c->input_statement.input->the_bfd)
 		    == bfd_archive))
-	      printf (" %s", (c->input_statement.input->whole_archive
+	      info_msg (" %s", (c->input_statement.input->whole_archive
 			      ? "--whole-archive" : "--no-whole-archive"));
-	    printf (" %s", c->input_statement.input->filename);
+	    info_msg (" %s", c->input_statement.input->filename);
 	  }
 	break;
       case cmdline_is_claimed_output_enum:
-	printf (" %s", c->claimed_output.output);
+	info_msg (" %s", c->claimed_output.output);
 	break;
       case cmdline_is_enter_group_enum:
-	printf (" --start-group");
+	info_msg (" --start-group");
 	break;
       case cmdline_is_leave_group_enum:
-	printf (" --end-group");
+	info_msg (" --end-group");
+	break;
+      case cmdline_is_object_enum:
+	info_msg (" [%B]", c->object.abfd);
 	break;
       }
 
-  printf ("\n");
+  info_msg ("\n");
+}
+
+/* Append a BFD to LIST.  */
+
+static void
+cmdline_object_list_append (cmdline_list_type *list, bfd *abfd)
+{
+  cmdline_union_type *new_opt;
+
+  new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
+  new_opt->header.type = cmdline_is_object_enum;
+  new_opt->header.next = NULL;
+  *list->tail = new_opt;
+  list->tail = &new_opt->header.next;
+  new_opt->object.abfd = abfd;
+}
+
+/* Append a BFD to cmdline_claimed_archive_member_list.  */
+
+void
+cmdline_claimed_archive_member_list_append (bfd *abfd)
+{
+  cmdline_object_list_append (&cmdline_claimed_archive_member_list,
+			      abfd);
+}
+
+/* Return TRUE if ABFD has been claimed by plugin.  */
+
+static bfd_boolean
+cmdline_claimed_archive_member_p (bfd *abfd)
+{
+  cmdline_union_type *c = cmdline_claimed_archive_member_list.head;
+  bfd *archive = bfd_my_archive (abfd);
+  bfd *calimed, *claimed_archive;
+
+  if (!archive)
+    return FALSE;
+
+  for (; c != NULL; c = c->header.next)
+    switch (c->header.type)
+      {
+      default:
+	abort ();
+      case cmdline_is_object_enum:
+	calimed = c->object.abfd;
+	claimed_archive = bfd_my_archive (calimed);
+	if (strcmp (archive->filename, claimed_archive->filename) == 0
+	    && abfd->origin == calimed->origin
+	    && arelt_size (abfd) == arelt_size (calimed))
+	  return TRUE;
+	break;
+      }
+
+  return FALSE;
 }

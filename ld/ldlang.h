@@ -249,7 +249,7 @@ typedef struct lang_input_statement_struct
 
   const char *target;
 
-  unsigned int is_archive : 1;
+  unsigned int maybe_archive : 1;
 
   /* 1 means search a set of directories for this file.  */
   unsigned int search_dirs_flag : 1;
@@ -659,9 +659,10 @@ typedef enum
   cmdline_is_claimed_output_enum,
   cmdline_is_enter_group_enum,
   cmdline_is_leave_group_enum,
+  cmdline_is_object_enum
 } cmdline_enum_type;
 
-typedef struct cmdlin_header_struct
+typedef struct cmdline_header_struct
 {
   union cmdline_union *next;
   cmdline_enum_type type;
@@ -679,11 +680,18 @@ typedef struct cmdline_claimed_output_struct
   const char *output;
 } cmdline_claimed_output_type;
 
+typedef struct cmdline_object_struct
+{
+  cmdline_header_type header;
+  bfd *abfd;
+} cmdline_object_type;
+
 typedef union cmdline_union
 {
   cmdline_header_type header;
   cmdline_input_statement_type input_statement;
   cmdline_claimed_output_type claimed_output;
+  cmdline_object_type object;
 } cmdline_union_type;
 
 typedef struct cmdline_list
@@ -694,6 +702,7 @@ typedef struct cmdline_list
 
 extern void cmdline_list_append (cmdline_enum_type, void *);
 extern void cmdline_list_insert_claimed_output (const char *);
-extern void cmdline_set_next_claimed_output (void);
+extern void cmdline_set_next_claimed_output (bfd *);
+extern void cmdline_claimed_archive_member_list_append (bfd *);
 
 #endif
