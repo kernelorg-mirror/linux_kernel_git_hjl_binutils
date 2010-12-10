@@ -8820,6 +8820,9 @@ cmdline_emit_object_only_section (void)
 
   close (fd);
 
+  /* Remove the temporary object-only file.  */ 
+  unlink (output_filename);
+
   output_filename = saved_output_filename;
 
   cmdline_add_object_only_section (contents, size);
@@ -8847,8 +8850,7 @@ cmdline_extract_object_only_section (bfd *abfd)
   if (fd < 0)
     {
       bfd_set_error (bfd_error_system_call);
-      einfo (_("%P%F:%s: cannot open object-only output: %E"),
-	     abfd->filename);
+      einfo (_("%P%F:%s: cannot open object-only output: %E"), name);
     }
 
   if (!bfd_get_full_section_contents (abfd, sec, &memhunk))
@@ -8868,7 +8870,7 @@ cmdline_extract_object_only_section (bfd *abfd)
 	{
 	  bfd_set_error (bfd_error_system_call);
 	  einfo (_("%P%F:%s: write failed on object-only output: %E"),
-		 abfd->filename);
+		 name);
 	}
 
       off += written;

@@ -1,5 +1,12 @@
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (cmdline_emit_object_only_section): Remove the
+	temporary object-only file.
+	(cmdline_extract_object_only_section): Use temporary object-only
+	filename to report error.
+
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldfile.c (ldfile_try_open_bfd): Call
 	cmdline_check_object_only_section.
 	* ldmain.c (add_archive_element): Likewise.
