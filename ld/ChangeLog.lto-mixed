@@ -1,5 +1,22 @@
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (cmdline_temp_object_only_list): New.
+	(cmdline_lists_init): Initialize cmdline_temp_object_only_list.
+	(cmdline_list_append): Handle cmdline_is_file_enum.
+	(cmdline_on_object_only_list_p): Skip cmdline_is_file_enum.
+	(cmdline_temp_object_only_list_append): New.
+	(cmdline_check_object_only_section): Call
+	cmdline_temp_object_only_list_append with extracted object-only
+	file.
+	(cmdline_remove_object_only_files): New.
+
+	* ldlang.h (cmdline_remove_object_only_files): New.
+
+	* ldmain.c (main): Call xatexit with
+	cmdline_remove_object_only_files.
+
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (cmdline_emit_object_only_section): Remove the
 	temporary object-only file.
 	(cmdline_extract_object_only_section): Use temporary object-only

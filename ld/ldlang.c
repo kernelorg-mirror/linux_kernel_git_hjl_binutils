@@ -76,6 +76,7 @@ static struct unique_sections *unique_section_list;
 static bfd_boolean ldlang_sysrooted_script = FALSE;
 static cmdline_list_type cmdline_options;
 static cmdline_list_type cmdline_object_only_list;
+static cmdline_list_type cmdline_temp_object_only_list;
 static cmdline_list_type cmdline_claimed_archive_member_list;
 static cmdline_union_type **cmdline_next_claimed_output;
 
@@ -7971,6 +7972,8 @@ cmdline_lists_init (void)
 {
   cmdline_options.tail = &cmdline_options.head;
   cmdline_object_only_list.tail = &cmdline_object_only_list.head;
+  cmdline_temp_object_only_list.tail
+    = &cmdline_temp_object_only_list.head;
   cmdline_claimed_archive_member_list.tail
     = &cmdline_claimed_archive_member_list.head;
 }
@@ -7994,6 +7997,9 @@ cmdline_list_append (cmdline_list_type *list, cmdline_enum_type type,
       break;
     case cmdline_is_lang_input_statement_enum:
       new_opt->input_statement.input = (lang_input_statement_type *) data;
+      break;
+    case cmdline_is_file_enum:
+      new_opt->file.filename = (const char *) data;
       break;
     case cmdline_is_bfd_enum:
       new_opt->abfd.abfd = (bfd *) data;
@@ -8197,7 +8203,6 @@ cmdline_on_object_only_list_p (cmdline_enum_type type, void *data)
   cmdline_union_type *c = cmdline_object_only_list.head;
   bfd *abfd, *archive;
   bfd *obfd, *oarchive;
-  const char *filename;
 
   switch (type)
     {
@@ -8206,13 +8211,9 @@ cmdline_on_object_only_list_p (cmdline_enum_type type, void *data)
     case cmdline_is_bfd_enum:
       abfd = (bfd *) data;
       archive = bfd_my_archive (abfd);
-      filename = NULL;
       break;
     case cmdline_is_file_enum:
-      abfd = NULL;
-      archive = NULL;
-      filename = (const char *) data;
-      break;
+      return FALSE;
     }
 
   if (archive)
@@ -8222,8 +8223,6 @@ cmdline_on_object_only_list_p (cmdline_enum_type type, void *data)
 	default:
 	  abort ();
 	case cmdline_is_file_enum:
-	  if (strcmp (c->file.filename, filename) == 0)
-	    return TRUE;
 	  break;
 	case cmdline_is_bfd_enum:
 	  obfd = c->abfd.abfd;
@@ -8241,6 +8240,8 @@ cmdline_on_object_only_list_p (cmdline_enum_type type, void *data)
 	{
 	default:
 	  abort ();
+	case cmdline_is_file_enum:
+	  break;
 	case cmdline_is_bfd_enum:
 	  obfd = c->abfd.abfd;
 	  if (bfd_my_archive (obfd) == NULL
@@ -8252,7 +8253,8 @@ cmdline_on_object_only_list_p (cmdline_enum_type type, void *data)
     return FALSE;
 }
 
-/* Append a BFD to cmdline_object_only_list if needed.  */
+/* Append an item with TYPE and DATA to cmdline_object_only_list
+   if needed.  */
 
 void
 cmdline_object_only_list_append (cmdline_enum_type type, void *data)
@@ -8889,6 +8891,16 @@ loser:
   return NULL;
 }
 
+/* Append a FILE to cmdline_temp_object_only_list.  */
+
+static void
+cmdline_temp_object_only_list_append (const char *filename)
+{
+  cmdline_list_append (&cmdline_temp_object_only_list,
+		       cmdline_is_file_enum, (void *) filename);
+}
+
+/* Get object-only input files.  */
 /* Check and handle the object-only section.   */
 
 void
@@ -8907,6 +8919,7 @@ cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
 	case lto_mixed_object:
 	  filename = cmdline_extract_object_only_section (abfd);
 	  cmdline_option_insert_claimed_output (filename);
+	  cmdline_temp_object_only_list_append (filename);
 	  break;
 	case lto_non_ir_object:
 	case lto_ir_object:
@@ -8934,4 +8947,22 @@ cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
 	  break;
 	}
     }
+}
+
+/* Remove temporary object-only files.  */
+
+void
+cmdline_remove_object_only_files (void)
+{
+  cmdline_union_type *c = cmdline_temp_object_only_list.head;
+
+  for (; c != NULL; c = c->header.next)
+    switch (c->header.type)
+      {
+      default:
+	abort ();
+      case cmdline_is_file_enum:
+	unlink (c->file.filename);
+	break;
+      }
 }

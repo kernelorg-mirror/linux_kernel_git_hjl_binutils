@@ -707,5 +707,6 @@ extern void cmdline_claimed_archive_member_list_append (bfd *);
 extern void cmdline_object_only_list_append (cmdline_enum_type, void *);
 extern void cmdline_emit_object_only_section (void);
 extern void cmdline_check_object_only_section (bfd *, bfd_boolean);
+extern void cmdline_remove_object_only_files (void);
 
 #endif
