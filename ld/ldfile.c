@@ -337,6 +337,9 @@ success:
 	      close (fd);
 	      if (claimed)
 		{
+		  cmdline_set_next_claimed_output (NULL);
+		  cmdline_check_object_only_section (entry->the_bfd,
+						     TRUE);
 		  /* Discard the real file's BFD and substitute the
 		    dummy one.  */
 		  bfd_close (entry->the_bfd);
@@ -344,7 +347,6 @@ success:
 		  entry->claimed = TRUE;
 		  bfd_make_readable (entry->the_bfd);
 		  entry->the_bfd->flags |= BFD_PLUGIN_DUMMY;
-		  cmdline_set_next_claimed_output (NULL);
 		}
 	      else
 		{
@@ -368,15 +370,7 @@ success:
     }
   else
 #endif /* ENABLE_PLUGINS */
-    if (link_info.relocatable)
-    {
-      /* For non-LTO relocatable link, we need to append non-IR object
-	 file and the object file in object-only section to the object
-	 only list.  */
-      ASSERT (entry->the_bfd->lto_type != lto_mixed_object);
-      if (entry->the_bfd->lto_type == lto_non_ir_object)
-	cmdline_object_only_list_append (entry->the_bfd);
-    }
+    cmdline_check_object_only_section (entry->the_bfd, FALSE);
 
   /* Stage 1 is done.  */
   entry->stage1 = TRUE;

@@ -8188,14 +8188,32 @@ cmdline_claimed_archive_member_p (bfd *abfd)
   return FALSE;
 }
 
-/* Return TRUE if ABFD is on cmdline_object_only_list.  */
+/* Return TRUE if an item with TYPE and DATA is on
+   cmdline_object_only_list.  */
 
 static bfd_boolean
-cmdline_on_object_only_list_p (bfd *abfd)
+cmdline_on_object_only_list_p (cmdline_enum_type type, void *data)
 {
   cmdline_union_type *c = cmdline_object_only_list.head;
-  bfd *archive = bfd_my_archive (abfd);
+  bfd *abfd, *archive;
   bfd *obfd, *oarchive;
+  const char *filename;
+
+  switch (type)
+    {
+    default:
+      abort ();
+    case cmdline_is_bfd_enum:
+      abfd = (bfd *) data;
+      archive = bfd_my_archive (abfd);
+      filename = NULL;
+      break;
+    case cmdline_is_file_enum:
+      abfd = NULL;
+      archive = NULL;
+      filename = (const char *) data;
+      break;
+    }
 
   if (archive)
     for (; c != NULL; c = c->header.next)
@@ -8203,6 +8221,10 @@ cmdline_on_object_only_list_p (bfd *abfd)
 	{
 	default:
 	  abort ();
+	case cmdline_is_file_enum:
+	  if (strcmp (c->file.filename, filename) == 0)
+	    return TRUE;
+	  break;
 	case cmdline_is_bfd_enum:
 	  obfd = c->abfd.abfd;
 	  oarchive = bfd_my_archive (obfd);
@@ -8233,11 +8255,10 @@ cmdline_on_object_only_list_p (bfd *abfd)
 /* Append a BFD to cmdline_object_only_list if needed.  */
 
 void
-cmdline_object_only_list_append (bfd *abfd)
+cmdline_object_only_list_append (cmdline_enum_type type, void *data)
 {
-  if (!cmdline_on_object_only_list_p (abfd))
-    cmdline_list_append (&cmdline_object_only_list,
-			 cmdline_is_bfd_enum, abfd);
+  if (!cmdline_on_object_only_list_p (type, data))
+    cmdline_list_append (&cmdline_object_only_list, type, data);
 }
 
 /* Get object-only input files.  */
@@ -8253,6 +8274,10 @@ cmdline_get_object_only_input_files (void)
       {
       default:
 	abort ();
+      case cmdline_is_file_enum:
+	lang_add_input_file (c->file.filename,
+			     lang_input_file_is_file_enum, NULL);
+	break;
       case cmdline_is_bfd_enum:
 	abfd = c->abfd.abfd;
 	archive = bfd_my_archive (abfd);
@@ -8627,7 +8652,7 @@ cmdline_add_object_only_section (bfd_byte *contents, size_t size)
   /* Copy the object-only section to the output.  */
   if (! bfd_set_section_contents (obfd, sec, contents, 0, size))
     {
-      err = _("error adding the object-only section");
+      err = _("error adding object-only section");
       goto loser;
     }
 
@@ -8665,7 +8690,7 @@ loser:
     bfd_close (obfd);
   if (ofilename)
     unlink (ofilename);
-  einfo (_("%P%F: failed to add the object-only section: %s\n"), err);
+  einfo (_("%P%F: failed to add object-only section: %s\n"), err);
 }
 
 /* Emit the final output with object-only section.  */
@@ -8759,7 +8784,7 @@ cmdline_emit_object_only_section (void)
 	   output_filename);
 
   /* Read in the object-only file.  */
-  fd = open (output_filename,  O_RDONLY | O_BINARY);
+  fd = open (output_filename, O_RDONLY | O_BINARY);
   if (fd < 0)
     {
       bfd_set_error (bfd_error_system_call);
@@ -8800,4 +8825,111 @@ cmdline_emit_object_only_section (void)
   cmdline_add_object_only_section (contents, size);
 
   free (contents);
+}
+
+/* Extract the object-only section.  */
+
+static const char *
+cmdline_extract_object_only_section (bfd *abfd)
+{
+  asection *sec = abfd->object_only_section;
+  const char *name;
+  int fd;
+  bfd_byte *memhunk = NULL;
+  size_t off, size;
+  const char *err;
+
+  /* Get a temporary object-only file.  */
+  name = make_temp_file (".obj-only.o");
+
+  /* Open the object-only file.  */
+  fd = open (name, O_WRONLY | O_BINARY);
+  if (fd < 0)
+    {
+      bfd_set_error (bfd_error_system_call);
+      einfo (_("%P%F:%s: cannot open object-only output: %E"),
+	     abfd->filename);
+    }
+
+  if (!bfd_get_full_section_contents (abfd, sec, &memhunk))
+    {
+      err = bfd_errmsg (bfd_get_error ());
+      goto loser;
+    }
+
+  off = 0;
+  size = sec->size;
+  while (off != size)
+    {
+      ssize_t written;
+
+      written = write (fd, memhunk + off, size - off);
+      if (written < 0)
+	{
+	  bfd_set_error (bfd_error_system_call);
+	  einfo (_("%P%F:%s: write failed on object-only output: %E"),
+		 abfd->filename);
+	}
+
+      off += written;
+    }
+
+  free (memhunk);
+
+  close (fd);
+
+  return name;
+
+loser:
+  einfo (_("%P%F: failed to extract object-only section: %s\n"),
+	 err);
+
+  return NULL;
+}
+
+/* Check and handle the object-only section.   */
+
+void
+cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
+{
+  const char *filename;
+
+  if (lto)
+    {
+      /* For LTO link, we only need to extract object-only section
+	 from the mixed object and put it on LTO claimed output.  */
+      switch (abfd->lto_type)
+	{
+	default:
+	  abort ();
+	case lto_mixed_object:
+	  filename = cmdline_extract_object_only_section (abfd);
+	  cmdline_option_insert_claimed_output (filename);
+	  break;
+	case lto_non_ir_object:
+	case lto_ir_object:
+	  break;
+	}
+    }
+  else if (link_info.relocatable)
+    {
+      /* For non-LTO relocatable link, we need to append non-IR object
+	 file and the object file in object-only section to the object
+	 only list.  */
+      switch (abfd->lto_type)
+	{
+	default:
+	  abort ();
+	case lto_mixed_object:
+	  filename = cmdline_extract_object_only_section (abfd);
+	  cmdline_object_only_list_append (cmdline_is_file_enum,
+					  (void *) filename);
+	  break;
+	case lto_non_ir_object:
+	  cmdline_object_only_list_append (cmdline_is_bfd_enum, abfd);
+	  break;
+	case lto_ir_object:
+	  break;
+	}
+    }
 }

@@ -1,5 +1,25 @@
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldfile.c (ldfile_try_open_bfd): Call
+	cmdline_check_object_only_section.
+	* ldmain.c (add_archive_element): Likewise.
+
+	* ldlang.c (cmdline_on_object_only_list_p): Add a
+	cmdline_enum_type argument.  Handle cmdline_is_bfd_enum and
+	cmdline_is_file_enum.
+	(cmdline_object_only_list_append): Add a cmdline_enum_type
+	argument.
+	(cmdline_get_object_only_input_files): Handle
+	cmdline_is_file_enum.
+	(cmdline_extract_object_only_section): New.
+	(cmdline_check_object_only_section): Likewise.
+
+	* ldlang.h (cmdline_object_only_list_append): Add a
+	cmdline_enum_type argument.
+	(cmdline_check_object_only_section): New.
+
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c: Include "elf-bfd.h".
 	(cmdline_arg): New.
 	(setup_section): Likewise.

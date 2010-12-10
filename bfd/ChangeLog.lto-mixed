@@ -1,5 +1,14 @@
 2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* bfd.c (bfd): Add object_only_section.
+
+	* format.c (bfd_set_lto_type): Set object_only_section for LTO
+	mixed object.
+
+	* bfd-in2.h: Regenerated.
+
+2010-12-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* bfd.c (bfd_group_signature): New.
 
 	* bfd-in2.h: Regenerated.

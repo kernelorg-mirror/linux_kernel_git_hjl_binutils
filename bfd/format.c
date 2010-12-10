@@ -111,6 +111,7 @@ bfd_set_lto_type (bfd *abfd)
 	  if (strcmp (sec->name, GNU_OBJECT_ONLY_SECTION_NAME) == 0)
 	    {
 	      type = lto_mixed_object;
+	      abfd->object_only_section = sec;
 	      break;
 	    }
 	  else if (type != lto_ir_object
