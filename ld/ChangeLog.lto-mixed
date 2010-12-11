@@ -165,7 +165,7 @@
 
 	* ldmain.h (ld_parse_linker_script): New.
 
-	* emultempl/elf32.e (orphan_init_done): Moved out of
+	* emultempl/elf32.em (orphan_init_done): Moved out of
 	gld${EMULATION_NAME}_place_orphan.
 	(hold): Likewise.
 	(gld${EMULATION_NAME}_finish): New.
