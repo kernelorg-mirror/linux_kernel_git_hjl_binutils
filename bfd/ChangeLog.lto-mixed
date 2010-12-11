@@ -1,3 +1,9 @@
+2010-12-11  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* elf.c (special_sections_g): Remove ".gnu.lto".  Add
+	".gnu.lto_".
+	(_bfd_elf_get_special_section): Don't allow `_' as separator.
+
 2010-12-10  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* elf.c (special_sections_g): Remove .gnu.lto_main and
