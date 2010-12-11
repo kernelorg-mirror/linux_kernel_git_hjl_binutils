@@ -1,5 +1,10 @@
 2010-12-11  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* elf.c (special_sections_g): Move ".gnu_object_only" after
+	".got".
+
+2010-12-11  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* elf.c (special_sections_g): Remove ".gnu.lto".  Add
 	".gnu.lto_".
 	(_bfd_elf_get_special_section): Don't allow `_' as separator.
