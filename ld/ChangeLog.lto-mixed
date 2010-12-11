@@ -1,3 +1,8 @@
+2010-12-11  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldlang.c (cmdline_object_only_list_append): Initialize
+	header.next to NULL.
+
 2010-12-10  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldlang.c (load_symbols): Optimize for add_archive_element.

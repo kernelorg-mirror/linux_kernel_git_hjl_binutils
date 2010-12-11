@@ -8272,6 +8272,7 @@ cmdline_object_only_list_append (cmdline_enum_type type, void *data)
      the list by archive name and archive member origin.  */
   new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
   new_opt->header.type = cmdline_is_bfd_enum;
+  new_opt->header.next = NULL;
   new_opt->abfd.abfd = (bfd *) data;
 
   c = cmdline_object_only_archive_list.head;
