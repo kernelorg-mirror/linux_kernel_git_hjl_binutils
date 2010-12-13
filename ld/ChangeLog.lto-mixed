@@ -1,3 +1,9 @@
+2010-12-13  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12314
+	* ldmain.c (add_archive_element): Warn about the unclaimed
+	archive member with IR.
+
 2010-12-11  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldlang.c (cmdline_object_only_list_append): Initialize
