@@ -8198,8 +8198,7 @@ cmdline_claimed_archive_member_p (bfd *abfd)
 	calimed = c->abfd.abfd;
 	claimed_archive = bfd_my_archive (calimed);
 	if (strcmp (archive->filename, claimed_archive->filename) == 0
-	    && abfd->origin == calimed->origin
-	    && arelt_size (abfd) == arelt_size (calimed))
+	    && abfd->origin == calimed->origin)
 	  return TRUE;
 	break;
       }
