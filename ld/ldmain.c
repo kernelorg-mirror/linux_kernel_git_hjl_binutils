@@ -840,8 +840,8 @@ add_archive_element (struct bfd_link_info *info,
 	      bfd_close_all_done (file.handle);
 	      input->claimed = FALSE;
 	      /* Warn about the unclaimed archive member with IR.  */
-	      if (abfd->lto_type == lto_ir_object)
-		info_msg ("%P: LTO IR sections in %B aren't used\n",
+	      if (abfd->lto_type != lto_non_ir_object)
+		info_msg ("%P: LTO IR sections in %B aren't used in stage 2 linking\n",
 			  abfd);
 	    }
 

@@ -1,5 +1,11 @@
 2010-12-13  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldmain.c (add_archive_element): Check lto_non_ir_object
+	instead of lto_ir_object when warning about the unclaimed
+	archive member with IR.
+
+2010-12-13  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (cmdline_claimed_archive_member_p): Don't check
 	arelt_size.
 
