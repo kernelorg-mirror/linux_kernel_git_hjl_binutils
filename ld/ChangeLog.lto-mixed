@@ -1,3 +1,11 @@
+2011-01-05  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* emultempl/elf32.em (orig_hold): Moved into
+	gld${EMULATION_NAME}_place_orphan.
+	(hold): Likewise.
+	(gld${EMULATION_NAME}_place_orphan): Initialize hold.
+	(gld${EMULATION_NAME}_finish): Don't copy orig_hold to hold.
+
 2010-12-13  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldmain.c (add_archive_element): Check lto_non_ir_object

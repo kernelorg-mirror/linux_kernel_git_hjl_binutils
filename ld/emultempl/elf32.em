@@ -1759,62 +1759,6 @@ output_rel_find (asection *sec, int isdyn)
 
 static int orphan_init_done = 0;
 
-static struct orphan_save orig_hold[] =
-  {
-    { ".text",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_CODE,
-      0, 0, 0, 0 },
-    { ".rodata",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
-      0, 0, 0, 0 },
-    { ".data",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA,
-      0, 0, 0, 0 },
-    { ".bss",
-      SEC_ALLOC,
-      0, 0, 0, 0 },
-    { 0,
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
-      0, 0, 0, 0 },
-    { ".interp",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
-      0, 0, 0, 0 },
-    { ".sdata",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA | SEC_SMALL_DATA,
-      0, 0, 0, 0 },
-    { 0,
-      SEC_HAS_CONTENTS,
-      0, 0, 0, 0 },
-  };
-
-static struct orphan_save hold[] =
-  {
-    { ".text",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_CODE,
-      0, 0, 0, 0 },
-    { ".rodata",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
-      0, 0, 0, 0 },
-    { ".data",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA,
-      0, 0, 0, 0 },
-    { ".bss",
-      SEC_ALLOC,
-      0, 0, 0, 0 },
-    { 0,
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
-      0, 0, 0, 0 },
-    { ".interp",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
-      0, 0, 0, 0 },
-    { ".sdata",
-      SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA | SEC_SMALL_DATA,
-      0, 0, 0, 0 },
-    { 0,
-      SEC_HAS_CONTENTS,
-      0, 0, 0, 0 },
-  };
-
 /* Place an orphan section.  We use this to put random SHF_ALLOC
    sections in the right segment.  */
 
@@ -1823,6 +1767,34 @@ gld${EMULATION_NAME}_place_orphan (asection *s,
 				   const char *secname,
 				   int constraint)
 {
+  static struct orphan_save orig_hold[] =
+    {
+      { ".text",
+	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_CODE,
+	0, 0, 0, 0 },
+      { ".rodata",
+	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
+	0, 0, 0, 0 },
+      { ".data",
+	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA,
+	0, 0, 0, 0 },
+      { ".bss",
+	SEC_ALLOC,
+	0, 0, 0, 0 },
+      { 0,
+	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
+	0, 0, 0, 0 },
+      { ".interp",
+	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_READONLY | SEC_DATA,
+	0, 0, 0, 0 },
+      { ".sdata",
+	SEC_HAS_CONTENTS | SEC_ALLOC | SEC_LOAD | SEC_DATA | SEC_SMALL_DATA,
+	0, 0, 0, 0 },
+      { 0,
+	SEC_HAS_CONTENTS,
+	0, 0, 0, 0 },
+    };
+  static struct orphan_save hold[ARRAY_SIZE (orig_hold)];
   enum orphan_save_index
     {
       orphan_text = 0,
@@ -1911,15 +1883,21 @@ gld${EMULATION_NAME}_place_orphan (asection *s,
   if (!orphan_init_done)
     {
       lang_output_section_statement_type *lookup;
-      struct orphan_save *ho;
+      struct orphan_save *ho, *horig;
 
-      for (ho = hold; ho < hold + sizeof (hold) / sizeof (hold[0]); ++ho)
-	if (ho->name != NULL)
-	  {
-	    ho->os = lang_output_section_find (ho->name);
-	    if (ho->os != NULL && ho->os->flags == 0)
-	      ho->os->flags = ho->flags;
-	  }
+      for (ho = hold, horig = orig_hold;
+	   ho < hold + ARRAY_SIZE (hold);
+	   ++ho, ++horig)
+	{
+	  *ho = *horig;
+	  if (ho->name != NULL)
+	    {
+	      ho->os = lang_output_section_find (ho->name);
+	      if (ho->os != NULL && ho->os->flags == 0)
+		ho->os->flags = ho->flags;
+	    }
+	}
+
       lookup = hold[orphan_bss].os;
       if (lookup == NULL)
 	lookup = &lang_output_section_statement.head->output_section_statement;
@@ -2004,10 +1982,7 @@ gld${EMULATION_NAME}_finish (void)
 {
   /* Support the object-only output.  */
   if (link_info.emit_gnu_object_only)
-    {
-      memcpy (hold, orig_hold, sizeof (orig_hold));
-      orphan_init_done = 0;
-    }
+    orphan_init_done = 0;
 
   finish_default ();
 }
