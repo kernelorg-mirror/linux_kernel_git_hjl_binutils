@@ -1,5 +1,10 @@
 2011-01-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (cmdline_option_append_lang_input): Replace
+	cmdline_list_append with cmdline_option_append.
+
+2011-01-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldgram.y (INPUT): Call lang_enter_input and lang_leave_input.
 	(input_list): Call cmdline_option_append_lang_input.
 

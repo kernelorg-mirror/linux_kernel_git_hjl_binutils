@@ -8077,8 +8077,7 @@ void
 cmdline_option_append_lang_input (lang_input_statement_type *input)
 {
   if (cmdline_linker_script == 2)
-    cmdline_list_append (&cmdline_options,
-			 cmdline_is_lang_input_statement_enum, input);
+    cmdline_option_append (cmdline_is_lang_input_statement_enum, input);
 }
 
 /* Prepend a command line option to cmdline_options list.  */
