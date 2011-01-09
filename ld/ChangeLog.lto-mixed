@@ -1,5 +1,23 @@
 2011-01-08  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldgram.y (GROUP): Update calls to lang_enter_group and
+	lang_leave_group.
+
+	* ldlang.c (lang_enter_group): Take a boolean argument for
+	command line.
+	(lang_leave_group): Likewise.
+	(cmdline_get_stage2_input_files): Pass FALSE to lang_enter_group
+	and lang_leave_group.
+
+	* ldlang.h (lang_enter_group): Updated to take a boolean
+	argument.
+	(lang_leave_group): Likewise.
+
+	* lexsup.c (parse_args): Update calls to lang_enter_group and
+	lang_leave_group.
+
+2011-01-08  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (cmdline_option_append_lang_input): Replace
 	cmdline_list_append with cmdline_option_append.
 

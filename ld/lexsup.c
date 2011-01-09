@@ -1499,16 +1499,14 @@ parse_args (unsigned argc, char **argv)
 	  command_line.accept_unknown_input_arch = FALSE;
 	  break;
 	case '(':
-	  lang_enter_group ();
-	  cmdline_option_append (cmdline_is_enter_group_enum, NULL);
+	  lang_enter_group (TRUE);
 	  ingroup++;
 	  break;
 	case ')':
 	  if (! ingroup)
 	    einfo (_("%P%F: group ended before it began (--help for usage)\n"));
 
-	  lang_leave_group ();
-	  cmdline_option_append (cmdline_is_leave_group_enum, NULL);
+	  lang_leave_group (TRUE);
 	  ingroup--;
 	  break;
 
@@ -1542,7 +1540,7 @@ parse_args (unsigned argc, char **argv)
 
   while (ingroup)
     {
-      lang_leave_group ();
+      lang_leave_group (FALSE);
       ingroup--;
     }
 

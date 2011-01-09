@@ -340,9 +340,9 @@ ifile_p1:
 		    '(' input_list ')'
 		  { lang_leave_input (); }
 	|	GROUP
-		  { lang_enter_group (); }
+		  { lang_enter_group (cmdline_linker_script == 1); }
 		    '(' input_list ')'
-		  { lang_leave_group (); }
+		  { lang_leave_group (cmdline_linker_script == 2); }
      	|	MAP '(' filename ')'
 		{ lang_add_map($3); }
 	|	INCLUDE filename

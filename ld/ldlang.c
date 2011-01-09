@@ -7038,7 +7038,7 @@ lang_leave_input (void)
    stat_ptr to build new statements within the group.  */
 
 void
-lang_enter_group (void)
+lang_enter_group (bfd_boolean cmdline)
 {
   lang_group_statement_type *g;
 
@@ -7046,6 +7046,8 @@ lang_enter_group (void)
   lang_list_init (&g->children);
   push_stat_ptr (&g->children);
   lang_enter_input ();
+  if (cmdline)
+    cmdline_option_append (cmdline_is_enter_group_enum, NULL);
 }
 
 /* Leave a group.  This just resets stat_ptr to start writing to the
@@ -7054,10 +7056,12 @@ lang_enter_group (void)
    but currently they can't.  */
 
 void
-lang_leave_group (void)
+lang_leave_group (bfd_boolean cmdline)
 {
   pop_stat_ptr ();
   lang_leave_input ();
+  if (cmdline)
+    cmdline_option_append (cmdline_is_leave_group_enum, NULL);
 }
 
 /* Add a new program header.  This is called for each entry in a PHDRS
@@ -8176,18 +8180,18 @@ cmdline_get_stage2_input_files (void)
 			     lang_input_file_is_file_enum, NULL);
 	break;
       case cmdline_is_enter_group_enum:
-	lang_enter_group ();
+	lang_enter_group (FALSE);
 	ingroup++;
 	break;
       case cmdline_is_leave_group_enum:
-	lang_leave_group ();
+	lang_leave_group (FALSE);
 	ingroup--;
 	break;
       }
 
   while (ingroup)
     {
-      lang_leave_group ();
+      lang_leave_group (FALSE);
       ingroup--;
     }
 }

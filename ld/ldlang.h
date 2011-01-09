@@ -607,9 +607,9 @@ extern void lang_enter_input
 extern void lang_leave_input
   (void);
 extern void lang_enter_group
-  (void);
+  (bfd_boolean);
 extern void lang_leave_group
-  (void);
+  (bfd_boolean);
 extern void lang_add_section
   (lang_statement_list_type *, asection *,
    lang_output_section_statement_type *);
