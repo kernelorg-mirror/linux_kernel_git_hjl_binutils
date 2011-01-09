@@ -8944,7 +8944,7 @@ cmdline_emit_object_only_section (void)
 
   lang_init (TRUE);
 
-  ld_parse_linker_script ();
+  ld_parse_linker_script (FALSE);
 
   /* Set up the object-only output. */
   lang_final ();

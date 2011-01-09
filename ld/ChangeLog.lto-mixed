@@ -1,3 +1,15 @@
+2011-01-09  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldlang.c (cmdline_emit_object_only_section): Pass FALSE to
+	ld_parse_linker_script.
+
+	* ldmain.c (main): Pass TRUE to ld_parse_linker_script.
+	(ld_parse_linker_script): Take a boolean argument for command
+	line.
+
+	* ldmain.h (ld_parse_linker_script): Updated to take a boolean
+	argument.
+
 2011-01-08  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldgram.y (GROUP): Update calls to lang_enter_group and
