@@ -602,6 +602,10 @@ extern void one_lang_size_sections_pass
   (bfd_boolean *, bfd_boolean);
 extern void lang_add_insert
   (const char *, int);
+extern void lang_enter_input
+  (void);
+extern void lang_leave_input
+  (void);
 extern void lang_enter_group
   (void);
 extern void lang_leave_group
@@ -701,7 +705,9 @@ typedef struct cmdline_list
   cmdline_union_type **tail;
 } cmdline_list_type;
 
+extern unsigned int cmdline_linker_script;
 extern void cmdline_option_append (cmdline_enum_type, void *);
+extern void cmdline_option_append_lang_input (lang_input_statement_type *);
 extern void cmdline_option_insert_claimed_output (const char *);
 extern void cmdline_set_next_claimed_output (bfd *);
 extern void cmdline_claimed_archive_member_list_append (bfd *);

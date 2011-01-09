@@ -106,8 +106,10 @@ static void cmdline_get_object_only_input_files (void);
 static void print_cmdline_list (cmdline_union_type *);
 static bfd_boolean cmdline_claimed_archive_member_p (bfd *);
 static bfd_boolean cmdline_on_object_only_archive_list_p (bfd *);
+static void cmdline_option_prepend (cmdline_enum_type, void *);
 
 /* Exported variables.  */
+unsigned int cmdline_linker_script;
 const char *output_target;
 lang_output_section_statement_type *abs_output_section;
 lang_statement_list_type lang_output_section_statement;
@@ -6838,6 +6840,7 @@ lang_startup (const char *name)
   first_file->real = TRUE;
 
   startup_file = name;
+  cmdline_option_prepend (cmdline_is_file_enum, (void *) name);
 }
 
 void
@@ -7010,6 +7013,27 @@ lang_add_insert (const char *where, int is_before)
   saved_script_handle = previous_script_handle;
 }
 
+/* Enter an input.  */
+
+void
+lang_enter_input (void)
+{
+  if (cmdline_linker_script)
+    cmdline_linker_script++;
+}
+
+/* Leave an input.  */
+
+void
+lang_leave_input (void)
+{
+  if (cmdline_linker_script)
+    {
+      cmdline_linker_script--;
+      ASSERT (cmdline_linker_script);
+    }
+}
+
 /* Enter a group.  This creates a new lang_group_statement, and sets
    stat_ptr to build new statements within the group.  */
 
@@ -7021,6 +7045,7 @@ lang_enter_group (void)
   g = new_stat (lang_group_statement, stat_ptr);
   lang_list_init (&g->children);
   push_stat_ptr (&g->children);
+  lang_enter_input ();
 }
 
 /* Leave a group.  This just resets stat_ptr to start writing to the
@@ -7032,6 +7057,7 @@ void
 lang_leave_group (void)
 {
   pop_stat_ptr ();
+  lang_leave_input ();
 }
 
 /* Add a new program header.  This is called for each entry in a PHDRS
@@ -7985,19 +8011,15 @@ cmdline_lists_init (void)
     = &cmdline_claimed_archive_member_list.head;
 }
 
-/* Append an item with TYPE and DATA to LIST.  */
+/* Allocate an item with TYPE and DATA.  */
 
-static void
-cmdline_list_append (cmdline_list_type *list, cmdline_enum_type type,
-		     void *data)
+static cmdline_union_type *
+cmdline_list_new (cmdline_enum_type type, void *data)
 {
   cmdline_union_type *new_opt;
 
   new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
   new_opt->header.type = type;
-  new_opt->header.next = NULL;
-  *list->tail = new_opt;
-  list->tail = &new_opt->header.next;
   switch (type)
     {
     default:
@@ -8012,14 +8034,59 @@ cmdline_list_append (cmdline_list_type *list, cmdline_enum_type type,
       new_opt->abfd.abfd = (bfd *) data;
       break;
     }
+  return new_opt;
 }
 
-/* Append a cmmand line option to cmdline_options list.  */
+/* Append an item with TYPE and DATA to LIST.  */
+
+static void
+cmdline_list_append (cmdline_list_type *list, cmdline_enum_type type,
+		     void *data)
+{
+  cmdline_union_type *new_opt = cmdline_list_new (type, data);
+  new_opt->header.next = NULL;
+  *list->tail = new_opt;
+  list->tail = &new_opt->header.next;
+}
+
+/* Prepend an item with TYPE and DATA to LIST.  */
+
+static void
+cmdline_list_prepend (cmdline_list_type *list, cmdline_enum_type type,
+		      void *data)
+{
+  cmdline_union_type *new_opt = cmdline_list_new (type, data);
+  if (list->tail == &list->head)
+    list->tail = &new_opt->header.next;
+  new_opt->header.next = list->head;
+  list->head = new_opt;
+}
+
+/* Append a command line option to cmdline_options list.  */
 
 void
 cmdline_option_append (cmdline_enum_type type, void *data)
 {
   cmdline_list_append (&cmdline_options, type, data);
+}
+
+/* Append a lang_input_statement in linker script on command line to
+   cmdline_options list.  */
+
+void
+cmdline_option_append_lang_input (lang_input_statement_type *input)
+{
+  if (cmdline_linker_script == 2)
+    cmdline_list_append (&cmdline_options,
+			 cmdline_is_lang_input_statement_enum, input);
+}
+
+/* Prepend a command line option to cmdline_options list.  */
+
+static void
+cmdline_option_prepend (cmdline_enum_type type, void *data)
+{
+  cmdline_list_prepend (&cmdline_options, type, data);
 }
 
 /* Set cmdline_next_claimed_output.  */

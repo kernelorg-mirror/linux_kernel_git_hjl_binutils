@@ -335,7 +335,10 @@ ifile_p1:
 		{ command_line.force_common_definition = TRUE ; }
 	|	INHIBIT_COMMON_ALLOCATION
 		{ command_line.inhibit_common_definition = TRUE ; }
-	|	INPUT '(' input_list ')'
+	|	INPUT
+		  { lang_enter_input (); }
+		    '(' input_list ')'
+		  { lang_leave_input (); }
 	|	GROUP
 		  { lang_enter_group (); }
 		    '(' input_list ')'
@@ -361,23 +364,47 @@ ifile_p1:
 
 input_list:
 		NAME
-		{ lang_add_input_file($1,lang_input_file_is_search_file_enum,
-				 (char *)NULL); }
+		{
+		  lang_input_statement_type *input;
+		  input = lang_add_input_file($1,lang_input_file_is_search_file_enum,
+					      (char *)NULL);
+		  cmdline_option_append_lang_input(input);
+		}
 	|	input_list ',' NAME
-		{ lang_add_input_file($3,lang_input_file_is_search_file_enum,
-				 (char *)NULL); }
+		{
+		  lang_input_statement_type *input;
+		  input = lang_add_input_file($3,lang_input_file_is_search_file_enum,
+					      (char *)NULL);
+		  cmdline_option_append_lang_input(input);
+		}
 	|	input_list NAME
-		{ lang_add_input_file($2,lang_input_file_is_search_file_enum,
-				 (char *)NULL); }
+		{
+		  lang_input_statement_type *input;
+		  input = lang_add_input_file($2,lang_input_file_is_search_file_enum,
+					      (char *)NULL);
+		  cmdline_option_append_lang_input(input);
+		}
 	|	LNAME
-		{ lang_add_input_file($1,lang_input_file_is_l_enum,
-				 (char *)NULL); }
+		{
+		  lang_input_statement_type *input;
+		  input = lang_add_input_file($1,lang_input_file_is_l_enum,
+					      (char *)NULL);
+		  cmdline_option_append_lang_input(input);
+		}
 	|	input_list ',' LNAME
-		{ lang_add_input_file($3,lang_input_file_is_l_enum,
-				 (char *)NULL); }
+		{
+		  lang_input_statement_type *input;
+		  input = lang_add_input_file($3,lang_input_file_is_l_enum,
+					      (char *)NULL);
+		  cmdline_option_append_lang_input(input);
+		}
 	|	input_list LNAME
-		{ lang_add_input_file($2,lang_input_file_is_l_enum,
-				 (char *)NULL); }
+		{
+		  lang_input_statement_type *input;
+		  input = lang_add_input_file($2,lang_input_file_is_l_enum,
+					      (char *)NULL);
+		  cmdline_option_append_lang_input(input);
+		}
 	|	AS_NEEDED '('
 		  { $<integer>$ = add_DT_NEEDED_for_regular; add_DT_NEEDED_for_regular = TRUE; }
 		     input_list ')'

@@ -1,3 +1,28 @@
+2011-01-08  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldgram.y (INPUT): Call lang_enter_input and lang_leave_input.
+	(input_list): Call cmdline_option_append_lang_input.
+
+	* ldlang.c (cmdline_option_prepend): New.
+	(cmdline_linker_script): Likewise.
+	(lang_enter_input): Likewise.
+	(lang_leave_input): Likewise.
+	(cmdline_list_new): Likewise.
+	(cmdline_list_prepend): Likewise.
+	(cmdline_option_append_lang_input): Likewise.
+	(lang_startup): Call cmdline_option_prepend.
+	(lang_enter_group): Call lang_enter_input.
+	(lang_leave_group): Call lang_leave_input.
+	(cmdline_list_append): Use cmdline_list_new.
+
+	* ldlang.h (lang_enter_input): New.
+	(lang_leave_input): Likewise.
+	(cmdline_linker_script): Likewise.
+	(cmdline_option_append_lang_input): Likewise.
+
+	* lexsup.c (parse_args): Set and clear cmdline_linker_script
+	before and after parsing linker script.
+
 2011-01-05  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* emultempl/elf32.em (orig_hold): Moved into
