@@ -6840,7 +6840,8 @@ lang_startup (const char *name)
   first_file->real = TRUE;
 
   startup_file = name;
-  cmdline_option_prepend (cmdline_is_file_enum, (void *) name);
+  cmdline_option_prepend (cmdline_is_lang_input_statement_enum,
+			  first_file);
 }
 
 void

@@ -1,5 +1,10 @@
 2011-01-09  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (lang_startup): Call cmdline_option_prepend with
+	first_file.
+
+2011-01-09  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (cmdline_emit_object_only_section): Pass FALSE to
 	ld_parse_linker_script.
 
