@@ -68,6 +68,13 @@ static void gld${EMULATION_NAME}_after_allocation (void);
 static lang_output_section_statement_type *gld${EMULATION_NAME}_place_orphan
   (asection *, const char *, int);
 EOF
+if test x"$LDEMUL_PLACE_ORPHAN" != xgld"$EMULATION_NAME"_place_orphan; then
+fragment <<EOF
+static void gld${EMULATION_NAME}_finish (void);
+static int orphan_init_done = 0;
+
+EOF
+fi
 
 if [ "x${USE_LIBPATH}" = xyes ] ; then
   case ${target} in
@@ -1757,8 +1764,6 @@ output_rel_find (asection *sec, int isdyn)
   return last;
 }
 
-static int orphan_init_done = 0;
-
 /* Place an orphan section.  We use this to put random SHF_ALLOC
    sections in the right segment.  */
 
@@ -1974,6 +1979,10 @@ gld${EMULATION_NAME}_place_orphan (asection *s,
 
   return lang_insert_orphan (s, secname, constraint, after, place, NULL, NULL);
 }
+EOF
+
+if test x"$LDEMUL_FINISH" != xgld"$EMULATION_NAME"_finish; then
+fragment <<EOF
 
 /* Final emulation specific call.  */
 
@@ -1987,6 +1996,7 @@ gld${EMULATION_NAME}_finish (void)
   finish_default ();
 }
 EOF
+fi
 elif test x"$LDEMUL_FINISH" != xgld"$EMULATION_NAME"_finish; then
   LDEMUL_FINISH=finish_default
 fi

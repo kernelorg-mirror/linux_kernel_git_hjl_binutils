@@ -1,3 +1,19 @@
+2011-01-12  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12391
+	* emultempl/alphaelf.em (alpha_finish): Replace finish_default
+	with gld${EMULATION_NAME}_finish ().
+
+	* emultempl/armelf.em (gld${EMULATION_NAME}_finish): Reset
+	orphan_init_done if needed before calling finish_default.
+	* emultempl/ppc64elf.em (gld${EMULATION_NAME}_finish): Likwise.
+	* emultempl/spuelf.em (gld${EMULATION_NAME}_finish): Likwise.
+
+	* emultempl/elf32.em (gld${EMULATION_NAME}_finish): Declared
+	earlier.
+	(orphan_init_done): Likewise.
+	(gld${EMULATION_NAME}_finish): Don't define if defined.
+
 2011-01-10  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* plugin.c (IRONLY_SUFFIX): Removed.
