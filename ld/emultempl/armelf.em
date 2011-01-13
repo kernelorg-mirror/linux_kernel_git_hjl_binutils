@@ -387,10 +387,6 @@ gld${EMULATION_NAME}_finish (void)
 	}
     }
 
-  /* Support the object-only output.  */
-  if (link_info.emit_gnu_object_only)
-    orphan_init_done = 0;
-
   finish_default ();
 
   if (thumb_entry_symbol)

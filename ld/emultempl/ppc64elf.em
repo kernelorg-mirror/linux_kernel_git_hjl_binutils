@@ -557,11 +557,6 @@ gld${EMULATION_NAME}_finish (void)
     }
 
   ppc64_elf_restore_symbols (&link_info);
-
-  /* Support the object-only output.  */
-  if (link_info.emit_gnu_object_only)
-    orphan_init_done = 0;
-
   finish_default ();
 }
 
