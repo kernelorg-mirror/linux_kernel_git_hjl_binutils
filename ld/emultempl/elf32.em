@@ -67,6 +67,7 @@ static void gld${EMULATION_NAME}_before_allocation (void);
 static void gld${EMULATION_NAME}_after_allocation (void);
 static lang_output_section_statement_type *gld${EMULATION_NAME}_place_orphan
   (asection *, const char *, int);
+static void gld${EMULATION_NAME}_finish (void);
 EOF
 
 if [ "x${USE_LIBPATH}" = xyes ] ; then
@@ -1974,22 +1975,29 @@ gld${EMULATION_NAME}_place_orphan (asection *s,
 
   return lang_insert_orphan (s, secname, constraint, after, place, NULL, NULL);
 }
+EOF
+fi
+
+fragment <<EOF
 
 /* Final emulation specific call.  */
 
 static void
 gld${EMULATION_NAME}_finish (void)
 {
+EOF
+if test x"$LDEMUL_PLACE_ORPHAN" != xgld"$EMULATION_NAME"_place_orphan; then
+fragment <<EOF
   /* Support the object-only output.  */
   if (link_info.emit_gnu_object_only)
     orphan_init_done = 0;
 
+EOF
+fi
+fragment <<EOF
   finish_default ();
 }
 EOF
-elif test x"$LDEMUL_FINISH" != xgld"$EMULATION_NAME"_finish; then
-  LDEMUL_FINISH=finish_default
-fi
 
 if test x"$LDEMUL_AFTER_ALLOCATION" != xgld"$EMULATION_NAME"_after_allocation; then
 fragment <<EOF
