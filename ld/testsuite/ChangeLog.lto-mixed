@@ -1,0 +1,7 @@
+2011-01-13  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld-plugin/lto-1a.c: New.
+	* ld-plugin/lto-1b.c: Likewise.
+	* ld-plugin/lto.exp: Likewise.
+
+	* lib/ld-lib.exp (check_lto_available): New.
