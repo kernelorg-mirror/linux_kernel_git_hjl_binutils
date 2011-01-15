@@ -1,3 +1,7 @@
+2011-01-14  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* lib/ld-lib.exp (check_lto_available): Don't use ld_compile.
+
 2011-01-13  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ld-plugin/lto-1a.c: New.

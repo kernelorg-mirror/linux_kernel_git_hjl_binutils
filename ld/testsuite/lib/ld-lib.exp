@@ -1477,7 +1477,8 @@ proc check_lto_available { } {
 	set f [open $src "w"]
 	puts $f ""
 	close $f
-	if [ld_compile "$CC -S -flto -fuse-linker-plugin" $src $output] {
+	set status [remote_exec host $CC "-S -flto -fuse-linker-plugin $src -o $output"]
+	if { [lindex $status 0] == 0 } {
 	    set lto_available_saved 1
 	} else {
 	    set lto_available_saved 0
