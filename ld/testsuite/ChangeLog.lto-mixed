@@ -1,5 +1,23 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	PR ld/12291
+	* ld-plugin/dummy.s: New.
+	* ld-plugin/lto-4.out: Likewise.
+	* ld-plugin/lto-4a.c: Likewise.
+	* ld-plugin/lto-4b.c: Likewise.
+	* ld-plugin/lto-4c.c: Likewise.
+	* ld-plugin/lto-4r.d: Likewise.
+
+	* ld-plugin/lto-3r.d: New.
+
+	* ld-plugin/lto.exp (lto_link_tests): Remove "-nostdlib -r"
+	test.  Add a mixed IR/non-IR test.
+	(lto_run_tests): Add a mixed IR/non-IR test.
+	Run lto-3r and create tmpdir/lto-3.o.
+	Run lto-4r and create tmpdir/lto-4.o.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/lto.exp (lto_run_tests): Test -Wl,--whole-archive
 	and -Wl,--no-whole-archive.
 
