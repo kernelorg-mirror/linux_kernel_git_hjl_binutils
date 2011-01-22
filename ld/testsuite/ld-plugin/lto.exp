@@ -35,23 +35,29 @@ set lto_link_tests {
   {"LTO 2"
    "-static -O2 -flto -fuse-linker-plugin tmpdir/lto-2.o -lm" ""
    {dummy.c} {} "lto-2.exe"}
-  {"Build libdummy.a 3"
-   "" "-O2"
+  {"Build libdummy.a 3a"
+   "" "-flto"
    {lto-3a.c} {} "libdummy.a"}
+  {"Build libdummy.a 3c"
+   "" "-O2"
+   {lto-3c.c} {} "libdummy.a"}
   {"Build liblto-3.a"
    "" "-flto"
    {lto-3b.c} {} "liblto-3.a"}
   {"Build lto-3.o"
    "-nostdlib -r -flto -fuse-linker-plugin" "-flto"
    {lto-3b.c} {} "lto-3.o" "c"}
+  {"LTO 3a"
+   "-O2 -flto -fuse-linker-plugin tmpdir/lto-3a.o tmpdir/lto-3c.o tmpdir/liblto-3.a" ""
+   {dummy.c} {{"nm" {} "lto-3.d"}} "lto-3.exe" "c"}
 }
 
 set lto_run_tests {
-  {"LTO 3a"
-   "-O2 -flto -fuse-linker-plugin tmpdir/lto-3a.o tmpdir/liblto-3.a" ""
-   {dummy.c} "lto-3a.exe" "lto-3.out" "" "c"}
   {"LTO 3b"
-   "-O2 -flto -fuse-linker-plugin tmpdir/lto-3a.o tmpdir/lto-3.o" ""
+   "-O2 -flto -fuse-linker-plugin tmpdir/lto-3a.o tmpdir/lto-3c.o tmpdir/liblto-3.a" ""
+   {dummy.c} "lto-3a.exe" "lto-3.out" "" "c"}
+  {"LTO 3c"
+   "-O2 -flto -fuse-linker-plugin tmpdir/lto-3a.o tmpdir/lto-3c.o tmpdir/lto-3.o" ""
    {dummy.c} "lto-3b.exe" "lto-3.out" "" "c"}
 }
 

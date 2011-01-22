@@ -1,5 +1,17 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ld-plugin/lto-3.d: New.
+	* ld-plugin/lto-3c.c: Likewise.
+
+	* ld-plugin/lto-3a.c (main): Call bar.
+	* ld-plugin/lto-3.out: Updated.
+
+	* ld-plugin/lto.exp (lto_link_tests): Test optimized out
+	symbol.
+	(lto_run_tests): Updated.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/lto.exp (lto_link_tests): Add "ld -r" test.
 	(lto_run_tests): Likewise.
 
