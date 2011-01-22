@@ -1,9 +1,20 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ld-plugin/lto-3.out: New.
+	* ld-plugin/lto-3a.c: Likewise.
+	* ld-plugin/lto-3b.c: Likewise.
+
+	* ld-plugin/lto.exp (lto_tests): Renamed to ...
+	(lto_link_tests): Add LTO 3.
+	(lto_run_tests): New.
+	Run lto_run_tests.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/dummy.c: New.
 	* ld-plugin/lto-2.c: Likewise.
 
-	* lto.exp (lto_tests): Add LTO 2 test.
+	* ld-plugin/lto.exp (lto_tests): Add LTO 2 test.
 
 2011-01-14  H.J. Lu  <hongjiu.lu@intel.com>
 

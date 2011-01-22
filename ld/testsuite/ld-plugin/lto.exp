@@ -25,18 +25,29 @@ if { ![check_plugin_api_available]
     return
 }
 
-if ![ld_compile "$CC -O2 -flto -fuse-linker-plugin" $srcdir/$subdir/lto-2.c tmpdir/lto-2.o] {
-    fail "LTO"
-    return
-}
-
-set lto_tests {
+set lto_link_tests {
   {"LTO 1"
    "-O2 -flto -fuse-linker-plugin" "-flto -fuse-linker-plugin"
    {lto-1a.c lto-1b.c} {} "lto-1.exe"}
+  {"Build libdummy.a 2"
+   "" "-O2 -flto -fuse-linker-plugin"
+   {lto-2.c} {} "libdummy.a"}
   {"LTO 2"
    "-static -O2 -flto -fuse-linker-plugin tmpdir/lto-2.o -lm" ""
    {dummy.c} {} "lto-2.exe"}
+  {"Build libdummy.a 3"
+   "" "-O2"
+   {lto-3a.c} {} "libdummy.a"}
+  {"Build liblto-3.a"
+   "" "-flto"
+   {lto-3b.c} {} "liblto-3.a"}
 }
 
-run_cc_link_tests $lto_tests
+set lto_run_tests {
+  {"LTO 3"
+   "-O2 -flto -fuse-linker-plugin tmpdir/lto-3a.o tmpdir/liblto-3.a" ""
+   {dummy.c} "lto-3.exe" "lto-3.out" "" "c"}
+}
+
+run_cc_link_tests $lto_link_tests
+run_ld_link_exec_tests [] $lto_run_tests
