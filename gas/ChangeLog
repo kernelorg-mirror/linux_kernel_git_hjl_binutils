@@ -1,3 +1,96 @@
+2011-01-20  Nick Clifton  <nickc@redhat.com>
+
+	PR gas/12384
+	* config/tc-h8300.c (constant_fits_width_p): Use correct type for
+	comparison.
+
+2011-01-18  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* write.c (compress_debug): Return if section size is smaller
+	than 32 bytes.
+
+2011-01-18  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR gas/12409
+	* write.c (compress_debug): Return if section size is 0.
+
+2011-01-18  Mingfeng Wu  <mingfeng@faraday-tech.com>
+
+	* config/tc-arm.c (arm_cpus): Add Faraday ARMv5TE compatible
+	cores: fa606te, fa616te, fmp626.  Modify the VFP of fa626te.
+	* doc/c-arm.texi (ARM Options): Add -mcpu={fa606te, fa616te,
+	fmp626} options.
+
+2011-01-18  Nick Clifton  <nickc@redhat.com>
+
+	PR gas/12390
+	* doc/all.texi: Add NS32K
+	* doc/as.texinfo: Remove target specific details of which
+	characters act as comment initiators and statement separators into
+	individual target specific files.
+	* doc/c-alpha.texi (Alpha-Chars): Document special behaviour of
+	the hash character at the start of a line.
+	* doc/c-arm.texi (ARM-Chars): Likewise.
+	* doc/c-avr.texi (AVR-Chars): Likewise.
+	* doc/c-d10v.texi (D10V-Chars): Likewise.
+	* doc/c-d30v.texi (D30V-Chars):	Likewise.
+	* doc/c-mmix.texi (MMIX-Chars): Likewise.
+	* doc/c-s390.texi (s390 characters): Likewise.
+	* doc/c-sh.texi (SH-Chars): Likewise.
+	* doc/c-sh64.texi (SH64-Chars): Likewise.
+	* doc/c-sparc.texi (SPARC-Chars): Likewise.
+	* doc/c-tic6x.texi (TIC6X Syntax): Likewise.
+	* doc/c-xtensa.texi (Xtensa Syntax): Likewise.
+	* doc/c-z80.texi (Z80-Chars): Likewise.
+	* doc/c-z8k.texi (Z8000-Chars): Likewise.
+	* doc/c-pdp11.texi (PDP11-Syntax): Document line separator character.
+	* doc/c-arc.texi (ARC-Chars): Fill in this subsection.
+	* doc/c-bfin.texi (Blackfin Syntax): Document line comment and
+	line separator characters.
+	* doc/c-cr16.texi (CR16 Syntax): Likewise.
+	* doc/c-i386.texi (i386-Chars): Likewise.
+	* doc/c-i860.texi (i860-Chars):	Likewise.
+	* doc/c-i960.texi (i960-Chars):	Likewise.
+	* doc/c-ip2k.texi (IP2K-Chars):	Likewise.
+	* doc/c-lm32.texi (LM32-Chars):	likewise.
+	* doc/c-m32c.texi (M32C-Chars): Likewise.
+	* doc/c-m68hc11.texi (M68HC11-syntax): Likewise.
+	* doc/c-m68k.texi (M68K-Chars): Likewise.
+	* doc/c-microblaze.texi (MicroBlaze-Chars): Likewise.
+	* doc/c-msp430.texi (MSP430-Chars): Likewise.
+	* doc/c-mt.texi (MT-Chars): Likewise.
+	* doc/c-ns32k.texi (NS32K-Chars): Likewise.
+	* doc/c-pj.texi (PJ-Chars): Likewise.
+	* doc/c-ppc.texi (PowerPC-Chars): Likewise.
+	* doc/c-rx.texi (RX-Chars): Likewise.
+	* doc/c-score.texi (SCORE-Chars): Likewise.
+	* doc/c-tic54x.texi (TIC54X-Chars): Likewise.
+	* doc/c-v850.texi (V850-Chars): Likewise.
+	* doc/c-vax.texi (VAX-Chars): Likewise.
+	* doc/c-xc16x.texi (xc16x-Chars): Likewise.
+
+2011-01-17  Quentin Neill  <quentin.neill@amd.com>
+
+	* config/tc-i386.c (cpu_arch): Add CPU_TBM_FLAGS.
+
+	* doc/c-i386.texi (i386-TBM): New section.
+
+2011-01-16  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* config/tc-i386.c (disallow_64bit_disp): Renamed to ...
+	(disallow_64bit_reloc): This.
+	(md_assemble): Don't check movabs for x32 mode here.
+	(i386_target_format): Updated.
+	(tc_gen_reloc): Check if 64bit relocations are allowed.
+
+2011-01-15  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* config/tc-i386.c (disallow_64bit_disp): New.
+	(x86_elf_abi): Replace X86_64_LP64_ABI/X86_64_ILP32_ABI with
+	X86_64_ABI/X86_64_X32_ABI.
+	(md_assemble): Don't allow movabs with relocation in x32 mode.
+	(i386_target_format): Updated.
+
 2011-01-14  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* config/tc-i386.c (OPTION_N32): Renamed to ...
@@ -6,7 +99,7 @@
 	(md_parse_option): Updated.
 	(md_show_usage): Likewise.
 
-	* doc/c-i386.texi: Replace n32 with x32.
+	* doc/c-i386.texi: Replace --n32 with --x32.
 
 2011-01-11  Mingjie Xing  <mingjie.xing@gmail.com>
 
