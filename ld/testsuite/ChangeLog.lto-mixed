@@ -1,5 +1,10 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ld-plugin/lto.exp (lto_link_tests): Add "ld -r" test.
+	(lto_run_tests): Likewise.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/lto-3.out: New.
 	* ld-plugin/lto-3a.c: Likewise.
 	* ld-plugin/lto-3b.c: Likewise.
