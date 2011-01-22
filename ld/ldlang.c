@@ -9185,6 +9185,8 @@ cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
 	  abort ();
 	case lto_mixed_object:
 	  filename = cmdline_extract_object_only_section (abfd);
+	  lang_add_input_file (filename,
+			       lang_input_file_is_file_enum, NULL);
 	  cmdline_option_insert_claimed_output (filename);
 	  break;
 	case lto_non_ir_object:

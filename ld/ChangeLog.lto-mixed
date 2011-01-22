@@ -1,3 +1,9 @@
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12430
+	* ldlang.c (cmdline_check_object_only_section): Call
+	lang_add_input_file to add object only file for LTO.
+
 2011-01-13  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12391
