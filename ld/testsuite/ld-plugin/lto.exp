@@ -63,6 +63,9 @@ set lto_link_tests {
   {"LTO 6"
    "-O2 -flto -fuse-linker-plugin" ""
    {lto-6.c} {} "lto-6.exe" "c"}
+  {"Build libdummy.a PR ld/12365"
+   "" "-flto -O2"
+   {pr12365a.c pr12365b.c pr12365c.c} {} "libdummy.a"}
 }
 
 # Generate input files for complex LTO tests for ELF.
@@ -138,6 +141,15 @@ set catch_output [run_host_cmd "$ar" "rc tmpdir/liblto-4a.a tmpdir/lto-4a.o tmpd
 if {![string match "" $catch_output]} {
     unresolved $testname
     return
+}
+
+# Check exported LTO linker errors.
+set testname "PR ld/12365"
+set exec_output [run_host_cmd "$CC" "-O2 -flto -fuse-linker-plugin tmpdir/pr12365a.o tmpdir/pr12365b.o tmpdir/pr12365c.o"]
+if { [ regexp "undefined reference to `my_bcopy'" $exec_output ] } {
+    pass $testname
+} {
+    fail $testname
 }
 
 # Run "ld -r" to generate inputs for complex LTO tests.
