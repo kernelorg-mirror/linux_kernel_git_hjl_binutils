@@ -1,5 +1,12 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* * ld-plugin/lto.exp (lto_link_shared_tests): Renamed to ...
+	(lto_link_elf_tests): This.
+	(lto_run_shared_tests): Renamed to ...
+	(lto_run_elf_tests): This.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	PR ld/12248
 	* ld-plugin/lto-7.out: New.
 	* ld-plugin/lto-7a.c: Likewise.
