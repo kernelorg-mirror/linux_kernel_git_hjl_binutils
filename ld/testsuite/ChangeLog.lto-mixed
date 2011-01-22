@@ -1,5 +1,12 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	PR ld/12364
+	* ld-plugin/lto-6.c: New.
+
+	* ld-plugin/lto.exp (lto_run_tests): Add "LTO 6".
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	PR ld/12291
 	* ld-plugin/lto-4r-d.d: New.
 

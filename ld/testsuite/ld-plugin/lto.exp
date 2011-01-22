@@ -59,6 +59,9 @@ set lto_link_tests {
   {"Build libdummy.a 5b"
    "" "-flto"
    {lto-5b.c} {} "libdummy.a"}
+  {"LTO 6"
+   "-O2 -flto -fuse-linker-plugin" ""
+   {lto-6.c} {} "lto-6.exe" "c"}
 }
 
 set lto_link_symbol_tests {
