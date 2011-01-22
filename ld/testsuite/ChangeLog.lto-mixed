@@ -1,5 +1,10 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ld-plugin/lto.exp (lto_run_tests): Test -Wl,--whole-archive
+	and -Wl,--no-whole-archive.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/lto-3.d: New.
 	* ld-plugin/lto-3c.c: Likewise.
 
