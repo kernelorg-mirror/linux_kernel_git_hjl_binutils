@@ -25,6 +25,7 @@ if { ![check_plugin_api_available]
     return
 }
 
+# Simple LTO tests and generate input files for complex LTO test.
 set lto_link_tests {
   {"LTO 1"
    "-O2 -flto -fuse-linker-plugin" "-flto -fuse-linker-plugin"
@@ -64,6 +65,7 @@ set lto_link_tests {
    {lto-6.c} {} "lto-6.exe" "c"}
 }
 
+# Check final symbols in executables.
 set lto_link_symbol_tests {
   {"LTO 3 symbol"
    "-O2 -flto -fuse-linker-plugin tmpdir/lto-3a.o tmpdir/lto-3c.o tmpdir/liblto-3.a" ""
@@ -73,6 +75,7 @@ set lto_link_symbol_tests {
    {dummy.c} {{"nm" {} "lto-5.d"}} "lto-5.exe" "c"}
 }
 
+# LTO run-time tests.
 set lto_run_tests {
   {"LTO 3a"
    "-O2 -flto -fuse-linker-plugin tmpdir/lto-3a.o tmpdir/lto-3c.o tmpdir/liblto-3.a" ""
@@ -107,6 +110,7 @@ if {![string match "" $catch_output]} {
     return
 }
 
+# Run "ld -r" to generate inputs for complex LTO tests.
 run_dump_test "lto-3r"
 remote_exec host "mv" "tmpdir/dump tmpdir/lto-3.o"
 run_dump_test "lto-4r-a"

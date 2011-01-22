@@ -1,5 +1,14 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ld-plugin/lto-4r-a.d: Replace readelf with objdump.
+	* ld-plugin/lto-4r-b.d: Likewise.
+	* ld-plugin/lto-4r-c.d: Likewise.
+	* ld-plugin/lto-4r-d.d: Likewise.
+
+	* ld-plugin/lto.exp: Add comments.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	PR ld/12364
 	* ld-plugin/lto-6.c: New.
 

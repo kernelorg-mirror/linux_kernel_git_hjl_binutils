@@ -1,7 +1,7 @@
 #ld: -r --whole-archive tmpdir/liblto-4a.a
 #source: dummy.s
-#readelf: -S --wide
+#objdump: -h
 
 #...
-.* .gnu_object_only[ ]+GNU_OBJECT_ONLY.*
+.* .gnu_object_only.*
 #pass

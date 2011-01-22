@@ -1,7 +1,7 @@
 #ld: -r tmpdir/lto-4a.o tmpdir/lto-4b.o
 #source: dummy.s
-#readelf: -S --wide
+#objdump: -h
 
 #...
-.* .gnu_object_only[ ]+GNU_OBJECT_ONLY.*
+.* .gnu_object_only.*
 #pass
