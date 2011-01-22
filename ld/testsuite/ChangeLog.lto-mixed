@@ -1,6 +1,21 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12291
+	* ld-plugin/lto-5.out: New.
+	* ld-plugin/lto-5a.c: Likewise.
+	* ld-plugin/lto-5b.c: Likewise.
+	* ld-plugin/lto-5r.d: Likewise.
+
+	* ld-plugin/lto.exp (lto_link_tests): Remove "LTO 3a" test.
+	Add a new "ld -r" test.
+	(lto_link_symbol_tests): New.
+	(lto_run_tests): Add a new "ld -r" test.
+	Run lto-5r and create tmpdir/lto-5.o.
+	Run lto_link_symbol_tests.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12291
 	* ld-plugin/dummy.s: New.
 	* ld-plugin/lto-4.out: Likewise.
 	* ld-plugin/lto-4a.c: Likewise.
