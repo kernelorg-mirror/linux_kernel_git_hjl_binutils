@@ -1,6 +1,21 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12291
+	* ld-plugin/lto-4r.d: Renamed to ...
+	* ld-plugin/lto-4r-a.d: This.
+
+	* ld-plugin/lto-4r-b.d: New.
+	* ld-plugin/lto-4r-c.d: Likewise.
+
+	* ld-plugin/lto.exp (lto_run_tests): Rename "LTO 4" to
+	"LTO 4a".  Add "LTO 4b".
+	Run lto-4r-a instead of lto-4r.
+	Run lto-4r-b and create tmpdir/lto-4r-b.o.
+	Run lto-4r-c and create tmpdir/lto-4r-c.o.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12291
 	* ld-plugin/lto-5.out: New.
 	* ld-plugin/lto-5a.c: Likewise.
 	* ld-plugin/lto-5b.c: Likewise.

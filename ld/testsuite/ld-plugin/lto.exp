@@ -80,8 +80,11 @@ set lto_run_tests {
   {"LTO 3c"
    "-O2 -flto -fuse-linker-plugin tmpdir/lto-3a.o tmpdir/lto-3c.o -Wl,--whole-archive tmpdir/liblto-3.a -Wl,--no-whole-archive tmpdir/liblto-3.a" ""
    {dummy.c} "lto-3d.exe" "lto-3.out" "" "c"}
-  {"LTO 4"
-   "-O2 -flto -fuse-linker-plugin tmpdir/lto-4.o" ""
+  {"LTO 4a"
+   "-O2 -flto -fuse-linker-plugin tmpdir/lto-4r-a.o" ""
+   {dummy.c} "lto-4.exe" "lto-4.out" "" "c"}
+  {"LTO 4b"
+   "-O2 -flto -fuse-linker-plugin tmpdir/lto-4r-c.o" ""
    {dummy.c} "lto-4.exe" "lto-4.out" "" "c"}
   {"LTO 5"
    "-O2 -flto -fuse-linker-plugin tmpdir/lto-5.o" ""
@@ -91,8 +94,12 @@ set lto_run_tests {
 run_cc_link_tests $lto_link_tests
 run_dump_test "lto-3r"
 remote_exec host "mv" "tmpdir/dump tmpdir/lto-3.o"
-run_dump_test "lto-4r"
-remote_exec host "mv" "tmpdir/dump tmpdir/lto-4.o"
+run_dump_test "lto-4r-a"
+remote_exec host "mv" "tmpdir/dump tmpdir/lto-4r-a.o"
+run_dump_test "lto-4r-b"
+remote_exec host "mv" "tmpdir/dump tmpdir/lto-4r-b.o"
+run_dump_test "lto-4r-c"
+remote_exec host "mv" "tmpdir/dump tmpdir/lto-4r-c.o"
 run_dump_test "lto-5r"
 remote_exec host "mv" "tmpdir/dump tmpdir/lto-5.o"
 run_cc_link_tests $lto_link_symbol_tests
