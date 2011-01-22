@@ -9178,7 +9178,8 @@ cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
   if (lto)
     {
       /* For LTO link, we only need to extract object-only section
-	 from the mixed object and put it on LTO claimed output.  */
+	 from the mixed object, add it to input, and put it on LTO
+	 claimed output.  */
       switch (abfd->lto_type)
 	{
 	default:
