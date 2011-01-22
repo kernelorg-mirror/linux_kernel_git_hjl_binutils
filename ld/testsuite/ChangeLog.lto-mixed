@@ -1,5 +1,19 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	PR ld/12248
+	* ld-plugin/lto-7.out: New.
+	* ld-plugin/lto-7a.c: Likewise.
+	* ld-plugin/lto-7b.c: Likewise.
+	* ld-plugin/lto-7c.c: Likewise.
+	* ld-plugin/lto-7d.c: Likewise.
+
+	* ld-plugin/lto.exp (lto_link_shared_tests): New.
+	(lto_run_shared_tests): Likewise.
+	Run lto_link_shared_tests and lto_run_shared_tests for ELF
+	targets.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/lto-4r-a.d: Replace readelf with objdump.
 	* ld-plugin/lto-4r-b.d: Likewise.
 	* ld-plugin/lto-4r-c.d: Likewise.
