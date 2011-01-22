@@ -25,10 +25,18 @@ if { ![check_plugin_api_available]
     return
 }
 
+if ![ld_compile "$CC -O2 -flto -fuse-linker-plugin" $srcdir/$subdir/lto-2.c tmpdir/lto-2.o] {
+    fail "LTO"
+    return
+}
+
 set lto_tests {
   {"LTO 1"
    "-O2 -flto -fuse-linker-plugin" "-flto -fuse-linker-plugin"
    {lto-1a.c lto-1b.c} {} "lto-1.exe"}
+  {"LTO 2"
+   "-static -O2 -flto -fuse-linker-plugin tmpdir/lto-2.o -lm" ""
+   {dummy.c} {} "lto-2.exe"}
 }
 
 run_cc_link_tests $lto_tests
