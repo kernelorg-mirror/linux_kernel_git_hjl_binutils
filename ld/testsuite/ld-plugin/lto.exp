@@ -150,9 +150,12 @@ set lto_run_tests {
   {"LTO 11"
    "-O -flto -fuse-linker-plugin tmpdir/liblto-11.a" ""
    {dummy.c} "lto-11.exe" "lto-11.out" "" "c"}
-  {"LTO 12"
+  {"LTO 12a"
    "-O -flto -fuse-linker-plugin tmpdir/lto-12a.o tmpdir/liblto-12.a tmpdir/lto-12b.o" ""
-   {dummy.c} "lto-12.exe" "lto-12.out" "" "c"}
+   {dummy.c} "lto-12a.exe" "lto-12.out" "" "c"}
+  {"LTO 12b"
+   "-O -flto -fuse-linker-plugin tmpdir/lto-12a.o tmpdir/lto-12b.o tmpdir/liblto-12.a" ""
+   {dummy.c} "lto-12b.exe" "lto-12.out" "" "c"}
 }
 
 # LTO run-time tests for ELF

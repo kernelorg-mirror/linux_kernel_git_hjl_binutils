@@ -1,5 +1,11 @@
 2011-01-23  H.J. Lu  <hongjiu.lu@intel.com>
 
+	PR ld/12314
+	* ld-plugin/lto.exp (lto_run_tests): Rename "LTO 12" to
+	"LTO 12a".  Add "LTO 12b".
+
+2011-01-23  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/lto-4r-d.d: Replace tmpdir/liblto-4a.a with
 	tmpdir/liblto-4.a.
 

@@ -1,5 +1,11 @@
 2011-01-23  H.J. Lu  <hongjiu.lu@intel.com>
 
+	PR ld/12314
+	* ldmain.c (add_archive_element): Ignore the unclaimed archive
+	member with IR.
+
+2011-01-23  H.J. Lu  <hongjiu.lu@intel.com>
+
 	PR ld/12248
 	* ldlang.c (cmdline_prune_input_archives): New.
 	(lang_process): Call cmdline_prune_input_archives before
