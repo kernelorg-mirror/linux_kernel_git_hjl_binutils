@@ -1,5 +1,23 @@
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
+	PR ld/12369
+	* ld-plugin/lto-9.cc: New.
+	* ld-plugin/lto-9.d: Likewise.
+
+	PR ld/12430
+	* ld-plugin/lto-10.out: New.
+	* ld-plugin/lto-10a.c: Likewise.
+	* ld-plugin/lto-10b.c: Likewise.
+	* ld-plugin/lto-10r.d: Likewise.
+
+	* ld-plugin/lto.exp (lto_link_tests): Prepare for "LTO 9 symbol"
+	and "LTO 10".
+	(lto_link_symbol_tests): Add "LTO 9 symbol".
+	(lto_run_tests): Add "LTO 10".
+	Run lto-10r and create tmpdir/lto-10.o.
+
+2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
+
 	PR ld/12365
 	* ld-plugin/pr12365a.c: New.
 	* ld-plugin/pr12365b.c: Likewise.

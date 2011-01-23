@@ -66,6 +66,15 @@ set lto_link_tests {
   {"Build libdummy.a PR ld/12365"
    "" "-flto -O2"
    {pr12365a.c pr12365b.c pr12365c.c} {} "libdummy.a"}
+  {"Build libdummy.a 9"
+   "" "-O2 -flto"
+   {lto-9.cc} {} "libdummy.a"}
+  {"Build libdummy.a 10a"
+   "" "-O2"
+   {lto-10a.c} {} "libdummy.a"}
+  {"Build libdummy.a 10b"
+   "" "-O2 -flto"
+   {lto-10b.c} {} "libdummy.a"}
 }
 
 # Generate input files for complex LTO tests for ELF.
@@ -92,6 +101,9 @@ set lto_link_symbol_tests {
   {"LTO 5 symbol"
    "-O2 -flto -fuse-linker-plugin tmpdir/lto-5.o" ""
    {dummy.c} {{"nm" {} "lto-5.d"}} "lto-5.exe" "c"}
+  {"LTO 9 symbol"
+   "-O2 -flto -fuse-linker-plugin tmpdir/lto-9.o" ""
+   {dummy.c} {{"nm" {-C} "lto-9.d"}} "lto-9.exe" "c++"}
 }
 
 # LTO run-time tests.
@@ -117,6 +129,9 @@ set lto_run_tests {
   {"LTO 5"
    "-O2 -flto -fuse-linker-plugin tmpdir/lto-5.o" ""
    {dummy.c} "lto-5.exe" "lto-5.out" "" "c"}
+  {"LTO 10"
+   "-O2 -flto -fuse-linker-plugin tmpdir/lto-10.o" ""
+   {dummy.c} "lto-10.exe" "lto-10.out" "" "c"}
 }
 
 # LTO run-time tests for ELF
@@ -165,6 +180,8 @@ run_dump_test "lto-4r-d"
 remote_exec host "mv" "tmpdir/dump tmpdir/lto-4r-d.o"
 run_dump_test "lto-5r"
 remote_exec host "mv" "tmpdir/dump tmpdir/lto-5.o"
+run_dump_test "lto-10r"
+remote_exec host "mv" "tmpdir/dump tmpdir/lto-10.o"
 
 run_cc_link_tests $lto_link_symbol_tests
 
