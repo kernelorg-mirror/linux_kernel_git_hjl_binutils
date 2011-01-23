@@ -1,3 +1,17 @@
+2011-01-23  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12248
+	* ldlang.c (cmdline_prune_input_archives): New.
+	(lang_process): Call cmdline_prune_input_archives before
+	stage 2 linking.
+	(cmdline_list_new): Handle cmdline_is_claimed_file_enum.
+	(cmdline_get_stage2_input_files): Likewise.
+	(print_cmdline_list): Likewise.
+	(cmdline_option_insert_claimed_output): Replace
+	cmdline_is_file_enum with cmdline_is_claimed_file_enum.
+
+	* ldlang.h (cmdline_enum_type): Add cmdline_is_claimed_file_enum.
+
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldlang.c (cmdline_check_object_only_section): Update

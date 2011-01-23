@@ -1,3 +1,24 @@
+2011-01-23  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld-plugin/lto-4r-d.d: Replace tmpdir/liblto-4a.a with
+	tmpdir/liblto-4.a.
+
+	PR ld/12248
+	* ld-plugin/lto-11.out: New.
+	* ld-plugin/lto-11a.c: Likewise.
+	* ld-plugin/lto-11b.c: Likewise.
+	* ld-plugin/lto-11c.c: Likewise.
+	* ld-plugin/lto-12.out: Likewise.
+	* ld-plugin/lto-12a.c: Likewise.
+	* ld-plugin/lto-12b.c: Likewise.
+	* ld-plugin/lto-12c.c: Likewise.
+
+	* ld-plugin/lto.exp (lto_link_tests): Prepare for "LTO 11" and
+	"LTO 12".
+	(lto_run_tests): Add "LTO 11" and "LTO 12".
+	Build tmpdir/liblto-4.a instead of tmpdir/liblto-4a.a.
+	Build tmpdir/liblto-11.a.
+
 2011-01-22  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12369

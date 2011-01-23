@@ -1,4 +1,4 @@
-#ld: -r --whole-archive tmpdir/liblto-4a.a
+#ld: -r --whole-archive tmpdir/liblto-4.a
 #source: dummy.s
 #objdump: -h
 

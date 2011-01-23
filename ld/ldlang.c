@@ -100,6 +100,7 @@ static void lang_do_version_exports_section (void);
 static void lang_finalize_version_expr_head
   (struct bfd_elf_version_expr_head *);
 static void cmdline_lists_init (void);
+static void cmdline_prune_input_archives (void);
 static void cmdline_get_stage2_input_files (void);
 static void cmdline_get_object_only_input_files (void);
 static void print_cmdline_list (cmdline_union_type *);
@@ -6473,6 +6474,10 @@ lang_process (void)
 
       if (cmdline_next_claimed_output)
 	{
+	  /* Prune archives between the fist and last claimed
+	     inputs.  */
+	  cmdline_prune_input_archives ();
+
 	  if (trace_file_tries)
 	    {
 	      info_msg (_("Stage 2 command line:\n "));
@@ -8065,6 +8070,7 @@ cmdline_list_new (cmdline_enum_type type, void *data)
       new_opt->input_statement.input = (lang_input_statement_type *) data;
       break;
     case cmdline_is_file_enum:
+    case cmdline_is_claimed_file_enum:
       new_opt->file.filename = (const char *) data;
       break;
     case cmdline_is_bfd_enum:
@@ -8165,7 +8171,7 @@ cmdline_option_insert_claimed_output (const char *filename)
     info_msg (_("insert plugin claimed output: %s\n"), filename);
 
   new_opt = (cmdline_union_type *) stat_alloc (sizeof (*new_opt));
-  new_opt->header.type = cmdline_is_file_enum;
+  new_opt->header.type = cmdline_is_claimed_file_enum;
   new_opt->file.filename = filename;
 
   next = *cmdline_next_claimed_output;
@@ -8178,6 +8184,68 @@ cmdline_option_insert_claimed_output (const char *filename)
     }
   else
     cmdline_next_claimed_output = &new_opt->header.next;
+}
+
+/* Prune archives between the fist and last claimed inputs.  */
+
+static void
+cmdline_prune_input_archives (void)
+{
+  cmdline_union_type *c;
+  unsigned int i;
+  unsigned int first_claimed = (unsigned int) -1;
+  unsigned int last_claimed = (unsigned int) -1;
+
+  /* Record the first and last claimed inputs.  */
+  c = cmdline_options.head;
+  for (i = 0; c != NULL; i++, c = c->header.next)
+    switch (c->header.type)
+      {
+      default:
+	abort ();
+      case cmdline_is_lang_input_statement_enum:
+	if (c->input_statement.input->claimed)
+	  {
+	    if (first_claimed == (unsigned int) -1) 
+	      first_claimed = i;
+	    last_claimed = i;
+	  }
+	break;
+      case cmdline_is_claimed_file_enum:
+	if (first_claimed == (unsigned int) -1) 
+	  first_claimed = i;
+	last_claimed = i;
+	break;
+      case cmdline_is_file_enum:
+      case cmdline_is_enter_group_enum:
+      case cmdline_is_leave_group_enum:
+	break;
+      }
+
+  ASSERT (first_claimed != (unsigned int) -1
+	  && last_claimed != (unsigned int) -1);
+
+  c = cmdline_options.head;
+  for (i = 0; c != NULL; i++, c = c->header.next)
+    switch (c->header.type)
+      {
+      default:
+	abort ();
+      case cmdline_is_lang_input_statement_enum:
+	/* Ignore archives between the fist and last claimed inputs.  */
+	if (!c->input_statement.input->claimed
+	    && c->input_statement.input->the_bfd
+	    && c->input_statement.input->the_bfd->format == bfd_archive
+	    && i > first_claimed
+	    && i < last_claimed)
+	  c->input_statement.input->claimed = TRUE;
+	break;
+      case cmdline_is_file_enum:
+      case cmdline_is_claimed_file_enum:
+      case cmdline_is_enter_group_enum:
+      case cmdline_is_leave_group_enum:
+	break;
+      }
 }
 
 /* Get stage 2 input files.  */
@@ -8209,6 +8277,7 @@ cmdline_get_stage2_input_files (void)
 	  }
 	break;
       case cmdline_is_file_enum:
+      case cmdline_is_claimed_file_enum:
 	lang_add_input_file (c->file.filename,
 			     lang_input_file_is_file_enum, NULL);
 	break;
@@ -8249,6 +8318,7 @@ print_cmdline_list (cmdline_union_type *c)
 	  }
 	break;
       case cmdline_is_file_enum:
+      case cmdline_is_claimed_file_enum:
 	info_msg (" %s", c->file.filename);
 	break;
       case cmdline_is_enter_group_enum:
