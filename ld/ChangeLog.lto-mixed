@@ -1,3 +1,16 @@
+2011-01-26  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12439
+	* ldlang.c (cmdline_prune_input_archives): Removed.
+	(lang_process): Updated.
+	(cmdline_list_new):Likewise.
+	(cmdline_option_insert_claimed_output): Likewise.
+	(cmdline_get_stage2_input_files): Likewise.
+	(print_cmdline_list): Likewise.
+
+	* ldlang.h (cmdline_enum_type): Remove
+	cmdline_is_claimed_file_enum.
+
 2011-01-23  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12314

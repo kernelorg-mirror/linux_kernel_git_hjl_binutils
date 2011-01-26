@@ -664,7 +664,6 @@ typedef enum
 {
   cmdline_is_lang_input_statement_enum,
   cmdline_is_file_enum,
-  cmdline_is_claimed_file_enum,
   cmdline_is_enter_group_enum,
   cmdline_is_leave_group_enum,
   cmdline_is_bfd_enum
