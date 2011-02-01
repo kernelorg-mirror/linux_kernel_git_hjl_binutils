@@ -96,6 +96,12 @@ set lto_link_tests {
   {"Build liblto-13.a"
    "" "-O2"
    {lto-13c.c} {} "liblto-13.a"}
+  {"Build libdummy.a 14a"
+   "" "-flto"
+   {lto-14a.c lto-14b.c} {} "libdummy.a"}
+  {"Build liblto-14.a"
+   "" "-flto"
+   {lto-14c.c} {} "liblto-14.a"}
 }
 
 # Generate input files for complex LTO tests for ELF.
@@ -165,6 +171,9 @@ set lto_run_tests {
   {"LTO 13"
    "-O -flto -fuse-linker-plugin tmpdir/lto-13a.o tmpdir/liblto-13.a tmpdir/lto-13b.o" ""
    {dummy.c} "lto-13.exe" "lto-13.out" "" "c"}
+  {"LTO 14"
+   "-O2 -flto -fuse-linker-plugin tmpdir/lto-14a.o -Wl,--whole-archive tmpdir/liblto-14.a -Wl,--no-whole-archive tmpdir/lto-14b.o" ""
+   {dummy.c} "lto-14.exe" "lto-14.out" "" "c"}
 }
 
 # LTO run-time tests for ELF
