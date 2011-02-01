@@ -6524,6 +6524,9 @@ lang_process (void)
 	  if (link_info.hash == NULL)
 	    einfo (_("%P%F: can not create hash table: %E\n"));
 
+	  /* Free the old cref hash table.  */
+	  cref_hash_table_free ();
+
 	  /* When stage 2 input files are added, they will be on the
 	     end of the statement list, and we can open them now by
 	     getting open_input_bfds to carry on from where it ended

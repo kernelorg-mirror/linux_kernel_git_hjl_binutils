@@ -1,3 +1,13 @@
+2011-02-01  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12439
+	* ld.h (cref_hash_table_free): New.
+
+	* ldcref.c (cref_hash_table_free): New.
+
+	* ldlang.c (lang_process): Call cref_hash_table_free before
+	stage 2 linking.
+
 2011-01-26  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12439
