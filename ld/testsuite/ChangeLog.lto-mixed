@@ -1,3 +1,9 @@
+2011-02-16  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12365
+	* ld-plugin/lto.exp: Pass "$gcc_gas_flag $gcc_ld_flag" to
+	compiler.
+
 2011-02-01  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12319
