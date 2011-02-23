@@ -1,3 +1,9 @@
+2011-02-23  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12496
+	* elflink.c (elf_link_add_archive_symbols): Don't load the IR
+	archive member twice.
+
 2010-12-11  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* elf.c (special_sections_g): Move ".gnu_object_only" after

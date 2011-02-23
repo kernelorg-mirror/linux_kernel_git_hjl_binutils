@@ -1,3 +1,13 @@
+2011-02-23  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12496
+	* ld-plugin/lto-15.out: New.
+	* ld-plugin/lto-15a.c: Likewise.
+	* ld-plugin/lto-15b.c: Likewise.
+
+	* ld-plugin/lto.exp (lto_link_tests): Prepare for "LTO 15".
+	(lto_run_tests): Add "LTO 15".
+
 2011-02-16  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12365

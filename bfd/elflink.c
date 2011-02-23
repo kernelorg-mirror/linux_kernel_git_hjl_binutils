@@ -5066,6 +5066,9 @@ elf_link_add_archive_symbols (bfd *abfd, struct bfd_link_info *info)
 	     something wrong with the archive.  */
 	  if (element->archive_pass != 0)
 	    {
+	      /* Don't load the IR archive member twice.  */
+	      if (element->lto_type == lto_ir_object)
+		continue;
 	      bfd_set_error (bfd_error_bad_value);
 	      goto error_return;
 	    }
