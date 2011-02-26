@@ -1,10 +1,13 @@
-2011-02-24  H.J. Lu  <hongjiu.lu@intel.com>
+2011-02-25  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12507
-	* ld-plugin/lto-16.c: New.
-	* ld-plugin/lto-16.d: Likewise.
+	* ld-plugin/lto-16a.c: New.
+	* ld-plugin/lto-16a.d: Likewise.
+	* ld-plugin/lto-16b.c: Likewise.
+	* ld-plugin/lto-16b.d: Likewise.
 
-	* ld-plugin/lto.exp (lto_link_symbol_tests): Add "LTO 16 symbol".
+	* ld-plugin/lto.exp (lto_link_symbol_tests): Add "LTO 16a symbol"
+	and "LTO 16b symbol".
 
 2011-02-23  H.J. Lu  <hongjiu.lu@intel.com>
 

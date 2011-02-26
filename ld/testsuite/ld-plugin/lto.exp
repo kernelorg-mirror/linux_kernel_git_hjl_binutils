@@ -137,9 +137,12 @@ set lto_link_symbol_tests {
   {"LTO 9 symbol"
    "-O2 -flto -fuse-linker-plugin tmpdir/lto-9.o" ""
    {dummy.c} {{"nm" {-C} "lto-9.d"}} "lto-9.exe" "c++"}
-  {"LTO 16 symbol"
+  {"LTO 16a symbol"
    "-O2 -e foo -nostdlib -flto -fuse-linker-plugin" "-flto"
-   {lto-16.c} {{"nm" {} "lto-16.d"}} "lto-16.exe" "c"}
+   {lto-16a.c} {{"nm" {} "lto-16a.d"}} "lto-16.exe" "c"}
+  {"LTO 16b symbol"
+   "-O2 -e foo -u bar -nostdlib -flto -fuse-linker-plugin" "-flto"
+   {lto-16a.c lto-16b.c} {{"nm" {} "lto-16b.d"}} "lto-16b.exe" "c"}
 }
 
 # LTO run-time tests.
