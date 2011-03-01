@@ -1,3 +1,43 @@
+2011-02-28  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* gas/mips/alnv_ps-swap.d: New test for ALNV.PS instruction
+	branch swapping.
+	* gas/mips/alnv_ps-swap.s: Source for the new test.
+	* gas/mips/mips.exp: Run the new test.
+
+2011-02-28  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* gas/mips/relax-bposge.l: New test for DSP branch relaxation.
+	* gas/mips/relax-bposge.s: Source for the new test.
+	* gas/mips/mips.exp: Run the new test.
+
+2011-02-28  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* gas/mips/relax-at.d: New test for branch relaxation with .set
+	at.
+	* gas/mips/relax.s: Update to support the new test.
+	* gas/mips/relax.l: Update accordingly.
+	* gas/mips/relax.d: Update for multi-arch invocation.
+	* gas/mips/mips.exp: Run the new test.  Adjust to run "relax"
+	across all applicable architectures.
+
+2011-02-28  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* gas/mips/branch-misc-2.d: Adjust for relocation change.
+	* gas/mips/branch-misc-2pic.d: Likewise.
+	* gas/mips/branch-misc-4.d: New test for PC-relative relocation
+	overflow.
+	* gas/mips/branch-misc-4-64.d: Likewise.
+	* gas/mips/branch-misc-4.s: Source for the new tests.
+	* testsuite/gas/mips/mips.exp: Run the new tests.
+
+2011-02-28  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* gas/mips/relax-swap1.l: Adjust for message capitalization
+	correction.
+	* gas/mips/relax-swap2.l: Likewise.
+	* gas/mips/relax.l: Likewise.
+
 2011-02-25  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* gas/i386/ilp32/ilp32.exp: Run reloc64.
