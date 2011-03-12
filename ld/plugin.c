@@ -39,6 +39,11 @@
 /* Report plugin symbols.  */
 bfd_boolean report_plugin_symbols;
 
+/* The suffix to append to the name of the real (claimed) object file
+   when generating a dummy BFD to hold the IR symbols sent from the
+   plugin.  For cosmetic use only; appears in maps, crefs etc.  */
+#define IRONLY_SUFFIX " (symbol from plugin)"
+
 /* Stores a single argument passed to a plugin.  */
 typedef struct plugin_arg
 {
@@ -240,7 +245,6 @@ plugin_get_ir_dummy_bfd (const char *name, bfd *srctemplate)
   bfd_make_writable (abfd);
   bfd_copy_private_bfd_data (srctemplate, abfd);
   bfd_set_gp_size (abfd, bfd_get_gp_size (abfd));
-  abfd->flags |= BFD_PLUGIN_DUMMY;
   /* Create a minimal set of sections to own the symbols.  */
   sec = bfd_make_section_old_way (abfd, ".text");
   bfd_set_section_flags (abfd, sec,
@@ -255,9 +259,14 @@ plugin_get_ir_dummy_bfd (const char *name, bfd *srctemplate)
 static bfd_boolean
 is_ir_dummy_bfd (const bfd *abfd)
 {
-  if (abfd == NULL)
-    return FALSE;
-  return (abfd->flags & BFD_PLUGIN_DUMMY) != 0;
+  /* ABFD can sometimes legitimately be NULL, e.g. when called from one
+     of the linker callbacks for a symbol in the *ABS* or *UND* sections.
+     Likewise, the usrdata field may be NULL if ABFD was added by the
+     backend without a corresponding input statement, as happens e.g.
+     when processing DT_NEEDED dependencies.  */
+  return abfd
+	 && abfd->usrdata
+	 && ((lang_input_statement_type *)(abfd->usrdata))->claimed;
 }
 
 /* Helpers to convert between BFD and GOLD symbol formats.  */

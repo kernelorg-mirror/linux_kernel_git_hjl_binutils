@@ -346,7 +346,6 @@ success:
 		  entry->the_bfd = file.handle;
 		  entry->claimed = TRUE;
 		  bfd_make_readable (entry->the_bfd);
-		  entry->the_bfd->flags |= BFD_PLUGIN_DUMMY;
 		}
 	      else
 		{

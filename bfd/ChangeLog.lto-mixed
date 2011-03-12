@@ -1,3 +1,11 @@
+2011-03-12  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* bfd.c (BFD_PLUGIN_DUMMY): Removed.
+	(BFD_FLAGS_SAVED): Remove BFD_PLUGIN_DUMMY.
+	(BFD_FLAGS_FOR_BFD_USE_MASK): Likewise.
+
+	* bfd-in2.h: Regenerated.
+
 2011-02-23  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12496
