@@ -6618,6 +6618,9 @@ lang_process (void)
 	  /* Free the old cref hash table.  */
 	  cref_hash_table_free ();
 
+	  /* Reset the input file chain.  */
+	  lang_list_init (&input_file_chain);
+
 	  /* When stage 2 input files are added, they will be on the
 	     end of the statement list, and we can open them now by
 	     getting open_input_bfds to carry on from where it ended
