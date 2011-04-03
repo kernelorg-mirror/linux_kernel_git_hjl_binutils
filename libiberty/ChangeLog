@@ -1,7 +1,6 @@
-2011-03-04  Michael Snyder  <msnyder@vmware.com>
+2011-03-31  Tristan Gingold  <gingold@adacore.com>
 
-	* cplus-dem.c (ada_demangle): Stop memory leak.
-	Also fix a one line indent problem.
+	* makefile.vms (OBJS): Add filename_cmp.obj
 
 2011-02-28  Kai Tietz  <kai.tietz@onevision.com>
 
