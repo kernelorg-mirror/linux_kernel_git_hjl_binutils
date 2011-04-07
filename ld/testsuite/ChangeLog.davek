@@ -1,0 +1,12 @@
+2011-04-07  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld-plugin/func1p.c: New.
+	* ld-plugin/func2i.c: Likewise.
+	* ld-plugin/func2.c: Likewise.
+	* ld-plugin/func3h.c: Likewise.
+
+	* ld-plugin/plugin.exp: Add object files for symbols claimed
+	or created by testplugin.
+	* ld-plugin/plugin-7.d: Updated.
+	* ld-plugin/plugin-8.d: Likewise.
+	* ld-plugin/plugin-9.d: Likewise.
