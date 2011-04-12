@@ -1,3 +1,14 @@
+2011-04-11  Nick Clifton  <nickc@redhat.com>
+
+	* binutils-all/arm/simple.s: Fix assembly problems for COFF based
+	ARM toolchaisn by removing .type and .size directives.
+
+2011-04-07  Paul Carroll<pcarroll@codesourcery.com>
+
+	* binutils-all/arm/simple.s: Demo issue with objdump with
+	multiple input files
+	* binutils-all/arm/objdump.exp: added new ARM test case code
+
 2011-04-06  Joseph Myers  <joseph@codesourcery.com>
 
 	* binutils-all/objcopy.exp (*arm*-*-coff): Change to arm*-*-coff.
