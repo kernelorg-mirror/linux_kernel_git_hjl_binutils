@@ -198,24 +198,6 @@ add_cref (const char *name,
     r->def = TRUE;
 }
 
-/* Free the cref hash table.  */
-
-void
-cref_hash_table_free (void)
-{
-  if (cref_initialized)
-    {
-      bfd_hash_table_free (&cref_table.root);
-      cref_initialized = FALSE;
-      cref_symcount = 0;
-      old_table = NULL;
-      old_size = 0;
-      old_count = 0;
-      old_symcount = 0;
-      alloc_mark = NULL;
-    }
-}
-
 /* Called before loading an as-needed library to take a snapshot of
    the cref hash table, and after we have loaded or found that the
    library was not needed.  */

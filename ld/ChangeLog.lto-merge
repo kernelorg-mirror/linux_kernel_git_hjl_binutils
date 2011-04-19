@@ -1,5 +1,10 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ld.h (cref_hash_table_free): Removed.
+	* ldcref.c (cref_hash_table_free): Likewise.
+
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldmain.c (ld_parse_linker_script): Update comments.
 
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
