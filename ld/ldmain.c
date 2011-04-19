@@ -367,7 +367,7 @@ main (int argc, char **argv)
 	link_info.discard = discard_all;
     }
 
-  ld_parse_linker_script (TRUE);
+  ld_parse_linker_script ();
 
   if (trace_file_tries)
     {
@@ -1478,7 +1478,7 @@ notice (struct bfd_link_info *info,
    on command line.  */
 
 void
-ld_parse_linker_script (bfd_boolean cmdline)
+ld_parse_linker_script ()
 {
   /* If we have not already opened and parsed a linker script,
      try the default script from command line first.  */
@@ -1497,8 +1497,6 @@ ld_parse_linker_script (bfd_boolean cmdline)
       int isfile;
       char *s = ldemul_get_script (&isfile);
 
-      if (cmdline)
-	cmdline_linker_script = 1;
       if (isfile)
 	ldfile_open_default_command_file (s);
       else
@@ -1509,7 +1507,5 @@ ld_parse_linker_script (bfd_boolean cmdline)
       parser_input = input_script;
       yyparse ();
       lex_string = NULL;
-      if (cmdline)
-	cmdline_linker_script = 0;
     }
 }

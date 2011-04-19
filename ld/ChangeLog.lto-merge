@@ -1,5 +1,29 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldgram.y: Don't call lang_enter_input nor lang_leave_input.
+
+	* ldlang.c (cmdline_linker_script): Removed.
+	(lang_enter_input): Likewise.
+	(lang_leave_input): Likewise.
+	(lang_enter_group): Don't call lang_enter_input.
+	(lang_leave_group): Don't call lang_leave_input.
+	(cmdline_emit_object_only_section): Update ld_parse_linker_script
+	call.
+
+	* ldlang.h lang_enter_input): Likewise.
+	(lang_leave_input): Likewise.
+	(cmdline_linker_script): Likewise.
+
+	* ldmain.c (main): Update ld_parse_linker_script call.
+	(ld_parse_linker_script): Remove function argument.  Don't set
+	cmdline_linker_script.
+
+	* ldmain.h (ld_parse_linker_script): Remove function argument.
+
+	* lexsup.c (parse_args): Don't set cmdline_linker_script.
+
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldfile.c (ldfile_try_open_bfd): Don't call
 	cmdline_set_next_claimed_output.  Don't set stage1.
 

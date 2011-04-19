@@ -336,10 +336,7 @@ ifile_p1:
 		{ command_line.force_common_definition = TRUE ; }
 	|	INHIBIT_COMMON_ALLOCATION
 		{ command_line.inhibit_common_definition = TRUE ; }
-	|	INPUT
-		  { lang_enter_input (); }
-		    '(' input_list ')'
-		  { lang_leave_input (); }
+	|	INPUT '(' input_list ')'
 	|	GROUP
 		  { lang_enter_group (); }
 		    '(' input_list ')'

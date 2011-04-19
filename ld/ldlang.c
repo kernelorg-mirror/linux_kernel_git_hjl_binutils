@@ -103,7 +103,6 @@ static void print_cmdline_list (cmdline_union_type *);
 static bfd_boolean cmdline_on_object_only_archive_list_p (bfd *);
 
 /* Exported variables.  */
-unsigned int cmdline_linker_script;
 const char *output_target;
 lang_output_section_statement_type *abs_output_section;
 lang_statement_list_type lang_output_section_statement;
@@ -7087,27 +7086,6 @@ lang_add_insert (const char *where, int is_before)
   saved_script_handle = previous_script_handle;
 }
 
-/* Enter an input.  */
-
-void
-lang_enter_input (void)
-{
-  if (cmdline_linker_script)
-    cmdline_linker_script++;
-}
-
-/* Leave an input.  */
-
-void
-lang_leave_input (void)
-{
-  if (cmdline_linker_script)
-    {
-      cmdline_linker_script--;
-      ASSERT (cmdline_linker_script);
-    }
-}
-
 /* Enter a group.  This creates a new lang_group_statement, and sets
    stat_ptr to build new statements within the group.  */
 
@@ -7119,7 +7097,6 @@ lang_enter_group (void)
   g = new_stat (lang_group_statement, stat_ptr);
   lang_list_init (&g->children);
   push_stat_ptr (&g->children);
-  lang_enter_input ();
 }
 
 /* Leave a group.  This just resets stat_ptr to start writing to the
@@ -7131,7 +7108,6 @@ void
 lang_leave_group (void)
 {
   pop_stat_ptr ();
-  lang_leave_input ();
 }
 
 /* Add a new program header.  This is called for each entry in a PHDRS
@@ -9056,7 +9032,7 @@ cmdline_emit_object_only_section (void)
 
   lang_init (TRUE);
 
-  ld_parse_linker_script (FALSE);
+  ld_parse_linker_script ();
 
   /* Set up the object-only output. */
   lang_final ();
