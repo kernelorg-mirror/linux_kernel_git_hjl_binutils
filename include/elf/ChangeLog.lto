@@ -1,0 +1,4 @@
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12391
+	* common.h (SHT_GNU_OBJECT_ONLY): New.
