@@ -1,5 +1,9 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c: Remove commented out functions.
+
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldgram.y: Don't call lang_enter_input nor lang_leave_input.
 
 	* ldlang.c (cmdline_linker_script): Removed.
