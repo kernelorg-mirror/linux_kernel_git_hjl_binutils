@@ -1,5 +1,9 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldmain.c (ld_parse_linker_script): Update comments.
+
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (cmdline_list_new): Don't check
 	cmdline_is_lang_input_statement_enum.
 	(print_cmdline_list): Don't check

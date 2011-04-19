@@ -1474,8 +1474,7 @@ notice (struct bfd_link_info *info,
   return TRUE;
 }
 
-/* Parse the linker script.  If CMDLINE is TRUE, treat it as if it is
-   on command line.  */
+/* Parse the linker script.   */
 
 void
 ld_parse_linker_script ()
