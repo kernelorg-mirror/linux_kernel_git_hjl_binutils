@@ -773,7 +773,6 @@ add_archive_element (struct bfd_link_info *info,
 {
   lang_input_statement_type *input;
   lang_input_statement_type orig_input;
-  bfd *archive;
 
   input = (lang_input_statement_type *)
       xcalloc (1, sizeof (lang_input_statement_type));
@@ -785,33 +784,22 @@ add_archive_element (struct bfd_link_info *info,
      (if enabled) may possibly alter it to point to a replacement
      BFD, but we still want to output the original BFD filename.  */
   orig_input = *input;
-  archive = bfd_my_archive (abfd);
 #ifdef ENABLE_PLUGINS
   if (bfd_my_archive (abfd) != NULL
       && plugin_active_plugins_p ()
       && !no_more_claiming)
     {
-      if (archive == NULL)
-	info_msg (_("plugin ignored non-archive member: %B\n"), abfd);
-      else
+      /* We must offer this archive member to the plugins to claim.  */
+      int fd = open (bfd_my_archive (abfd)->filename, O_RDONLY | O_BINARY);
+      if (fd >= 0)
 	{
-	  /* We must offer this archive member to the plugins to claim.  */
-	  int fd = open (archive->filename, O_RDONLY | O_BINARY);
 	  struct ld_plugin_input_file file;
 	  int claimed = 0;
-
-	  if (fd < 0)
-	    {
-	      bfd_set_error (bfd_error_system_call);
-	      einfo (_("%P%F: plugin cannot open archive %B: %E\n"),
-		     archive);
-	    }
-
 	  /* Offset and filesize must refer to the individual archive
 	     member, not the whole file, and must exclude the header.
 	     Fortunately for us, that is how the data is stored in the
 	     origin field of the bfd and in the arelt_data.  */
-	  file.name = archive->filename;
+	  file.name = bfd_my_archive (abfd)->filename;
 	  file.offset = abfd->origin;
 	  file.filesize = arelt_size (abfd);
 	  file.fd = fd;
@@ -907,16 +895,16 @@ add_archive_element (struct bfd_link_info *info,
 	  header_printed = TRUE;
 	}
 
-      if (archive == NULL)
+      if (bfd_my_archive (abfd) == NULL)
 	{
 	  minfo ("%s", bfd_get_filename (abfd));
 	  len = strlen (bfd_get_filename (abfd));
 	}
       else
 	{
-	  minfo ("%s(%s)", bfd_get_filename (archive),
+	  minfo ("%s(%s)", bfd_get_filename (bfd_my_archive (abfd)),
 		 bfd_get_filename (abfd));
-	  len = (strlen (bfd_get_filename (archive))
+	  len = (strlen (bfd_get_filename (bfd_my_archive (abfd)))
 		 + strlen (bfd_get_filename (abfd))
 		 + 2);
 	}

@@ -1,5 +1,9 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldmain.c (add_archive_element): Don't check non-archive member.
+
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c (lang_process): Don't rescan archives twice.
 
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
