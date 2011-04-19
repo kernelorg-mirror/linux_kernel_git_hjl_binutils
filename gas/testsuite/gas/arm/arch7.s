@@ -74,7 +74,7 @@ label2:
 	msr	psp, r0
 	msr	primask, r0
 	msr	basepri, r0
-	msr	basepri_max, r0
+	msr	BASEPRI_MAX, r0
 	msr	faultmask, r0
 	msr	control, r0
 	mrs	r0, xpsr
