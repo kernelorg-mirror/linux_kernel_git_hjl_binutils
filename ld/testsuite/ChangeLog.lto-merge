@@ -1,0 +1,13 @@
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld-plugin/func2.c: Removed.
+
+	* ld-plugin/lto.exp: Update expected LTO linker errors.
+
+	* ld-plugin/plugin.exp: Remove func2.c usage.
+
+	* ld-plugin/plugin-7.d: Update expected LTO linker errors for
+	GCC 4.6.
+	* ld-plugin/plugin-8.d: Likewise.
+
+	* ld-plugin/plugin-9.d: Updated.

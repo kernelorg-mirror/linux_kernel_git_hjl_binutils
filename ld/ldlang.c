@@ -74,12 +74,9 @@ static lang_statement_list_type *stat_save[10];
 static lang_statement_list_type **stat_save_ptr = &stat_save[0];
 static struct unique_sections *unique_section_list;
 static bfd_boolean ldlang_sysrooted_script = FALSE;
-static cmdline_list_type cmdline_options;
 static cmdline_list_type cmdline_object_only_file_list;
 static cmdline_list_type cmdline_object_only_archive_list;
 static cmdline_list_type cmdline_temp_object_only_list;
-static cmdline_list_type cmdline_claimed_archive_member_list;
-static cmdline_union_type **cmdline_next_claimed_output;
 
 /* Forward declarations.  */
 static void exp_init_os (etree_type *);
@@ -96,24 +93,14 @@ static void print_statement_list (lang_statement_union_type *,
 static void print_statements (void);
 static void print_input_section (asection *, bfd_boolean);
 static bfd_boolean lang_one_common (struct bfd_link_hash_entry *, void *);
-#ifdef ENABLE_PLUGINS
-static void lang_list_insert_after (lang_statement_list_type *destlist,
-				    lang_statement_list_type *srclist,
-				    lang_statement_union_type **field);
-static void lang_list_remove_tail (lang_statement_list_type *destlist,
-				   lang_statement_list_type *origlist);
-#endif /* ENABLE_PLUGINS */
 static void lang_record_phdrs (void);
 static void lang_do_version_exports_section (void);
 static void lang_finalize_version_expr_head
   (struct bfd_elf_version_expr_head *);
 static void cmdline_lists_init (void);
-static void cmdline_get_stage2_input_files (void);
 static void cmdline_get_object_only_input_files (void);
 static void print_cmdline_list (cmdline_union_type *);
-static bfd_boolean cmdline_claimed_archive_member_p (bfd *);
 static bfd_boolean cmdline_on_object_only_archive_list_p (bfd *);
-static void cmdline_option_prepend (cmdline_enum_type, void *);
 
 /* Exported variables.  */
 unsigned int cmdline_linker_script;
@@ -1081,7 +1068,6 @@ new_afile (const char *name,
   lang_has_input_file = TRUE;
   p->target = target;
   p->sysrooted = FALSE;
-  p->stage1 = FALSE;
 
   if (file_type == lang_input_file_is_l_enum
       && name[0] == ':' && name[1] != '\0')
@@ -2810,10 +2796,8 @@ load_symbols (lang_input_statement_type *entry,
 	      if (link_info.emitting_gnu_object_only)
 		{
 		  if (!cmdline_on_object_only_archive_list_p (member))
-		      continue;
+		    continue;
 		}
-	      else if (cmdline_claimed_archive_member_p (member))
-		continue;
 
 	      subsbfd = member;
 	      if (!(*link_info.callbacks
@@ -3211,6 +3195,9 @@ enum open_bfd_mode
     OPEN_BFD_FORCE = 1,
     OPEN_BFD_RESCAN = 2
   };
+#ifdef ENABLE_PLUGINS
+static lang_input_statement_type *plugin_insert = NULL;
+#endif
 
 static void
 open_input_bfds (lang_statement_union_type *s, enum open_bfd_mode mode)
@@ -3267,6 +3254,10 @@ open_input_bfds (lang_statement_union_type *s, enum open_bfd_mode mode)
 		 force it to be researched unless the whole archive
 		 has been loaded already.  Do the same for a rescan.  */
 	      if (mode != OPEN_BFD_NORMAL
+#ifdef ENABLE_PLUGINS
+		  && ((mode & OPEN_BFD_RESCAN) == 0
+		      || plugin_insert == NULL)
+#endif
 		  && !s->input_statement.whole_archive
 		  && s->input_statement.loaded
 		  && bfd_check_format (s->input_statement.the_bfd,
@@ -3302,6 +3293,12 @@ open_input_bfds (lang_statement_union_type *s, enum open_bfd_mode mode)
 		    }
 		}
 	    }
+#ifdef ENABLE_PLUGINS
+	  /* If we have found the point at which a plugin added new
+	     files, clear plugin_insert to enable archive rescan.  */
+	  if (&s->input_statement == plugin_insert)
+	    plugin_insert = NULL;
+#endif
 	  break;
 	case lang_assignment_statement_enum:
 	  if (s->assignment_statement.exp->assign.hidden)
@@ -6309,15 +6306,14 @@ lang_gc_sections (void)
     {
       LANG_FOR_EACH_INPUT_STATEMENT (f)
 	{
-	  /* Don't clear SEC_EXCLUDE if BFD_PLUGIN is set.  */
-	  if ((f->the_bfd->flags & BFD_PLUGIN) == 0)
-	    {
-	      asection *sec;
-	      for (sec = f->the_bfd->sections; sec != NULL;
-		   sec = sec->next)
-		if ((sec->flags & SEC_DEBUGGING) == 0)
-		  sec->flags &= ~SEC_EXCLUDE;
-	    }
+	  asection *sec;
+#ifdef ENABLE_PLUGINS
+	  if (f->claimed)
+	    continue;
+#endif
+	  for (sec = f->the_bfd->sections; sec != NULL; sec = sec->next)
+	    if ((sec->flags & SEC_DEBUGGING) == 0)
+	      sec->flags &= ~SEC_EXCLUDE;
 	}
     }
 
@@ -6488,6 +6484,38 @@ find_replacements_insert_point (void)
      insert point.  */
   return lastobject;
 }
+
+/* Insert SRCLIST into DESTLIST after given element by chaining
+   on FIELD as the next-pointer.  (Counterintuitively does not need
+   a pointer to the actual after-node itself, just its chain field.)  */
+
+static void
+lang_list_insert_after (lang_statement_list_type *destlist,
+			lang_statement_list_type *srclist,
+			lang_statement_union_type **field)
+{
+  *(srclist->tail) = *field;
+  *field = srclist->head;
+  if (destlist->tail == field)
+    destlist->tail = srclist->tail;
+}
+
+/* Detach new nodes added to DESTLIST since the time ORIGLIST
+   was taken as a copy of it and leave them in ORIGLIST.  */
+
+static void
+lang_list_remove_tail (lang_statement_list_type *destlist,
+		       lang_statement_list_type *origlist)
+{
+  union lang_statement_union **savetail;
+  /* Check that ORIGLIST really is an earlier state of DESTLIST.  */
+  ASSERT (origlist->head == destlist->head);
+  savetail = origlist->tail;
+  origlist->head = *(savetail);
+  origlist->tail = destlist->tail;
+  destlist->tail = savetail;
+  *savetail = NULL;
+}
 #endif /* ENABLE_PLUGINS */
 
 void
@@ -6522,8 +6550,7 @@ lang_process (void)
     {
       lang_statement_list_type added;
       lang_statement_list_type files, inputfiles;
-      union lang_statement_union **listend;
-      listend = statement_list.tail;
+
       /* Now all files are read, let the plugin(s) decide if there
 	 are any more to be added to the link before we call the
 	 emulation's after_open hook.  We create a private list of
@@ -6549,98 +6576,32 @@ lang_process (void)
 	{
 	  /* If so, we will insert them into the statement list immediately
 	     after the first input file that was claimed by the plugin.  */
-	  lang_input_statement_type *claim1 = find_replacements_insert_point ();
+	  plugin_insert = find_replacements_insert_point ();
 	  /* If a plugin adds input files without having claimed any, we
 	     don't really have a good idea where to place them.  Just putting
 	     them at the start or end of the list is liable to leave them
 	     outside the crtbegin...crtend range.  */
-	  ASSERT (claim1 != NULL);
-	  /* Splice the new statement list into the old one after claim1.  */
-	  lang_list_insert_after (stat_ptr, &added, &claim1->header.next);
+	  ASSERT (plugin_insert != NULL);
+	  /* Splice the new statement list into the old one.  */
+	  lang_list_insert_after (stat_ptr, &added,
+				  &plugin_insert->header.next);
 	  /* Likewise for the file chains.  */
 	  lang_list_insert_after (&input_file_chain, &inputfiles,
-				  &claim1->next_real_file);
+				  &plugin_insert->next_real_file);
 	  /* We must be careful when relinking file_chain; we may need to
 	     insert the new files at the head of the list if the insert
 	     point chosen is the dummy first input file.  */
-	  if (claim1->filename)
-	    lang_list_insert_after (&file_chain, &files, &claim1->next);
+	  if (plugin_insert->filename)
+	    lang_list_insert_after (&file_chain, &files, &plugin_insert->next);
 	  else
 	    lang_list_insert_after (&file_chain, &files, &file_chain.head);
+
+	  /* Rescan archives in case new undefined symbols have appeared.  */
+	  open_input_bfds (statement_list.head, OPEN_BFD_RESCAN);
 	}
 
-#if 0
       /* Rescan any archives in case new undefined symbols have appeared.  */
       open_input_bfds (statement_list.head, OPEN_BFD_RESCAN);
-#endif
-
-      if (cmdline_next_claimed_output)
-	{
-	  bfd *p;
-
-	  if (trace_file_tries)
-	    {
-	      info_msg (_("Stage 2 command line:\n "));
-	      print_cmdline_list (cmdline_options.head);
-	    }
-
-	  /* Get stage 2 input files.  */
-	  cmdline_get_stage2_input_files ();
-
-	  /* Must have stage 2 inputs.  */
-	  ASSERT (*listend);
-
-	  /* Exclude all sections in input bfd files processed by the
-	     plugin.  */
-	  for (p = link_info.input_bfds; p != (bfd *) NULL;
-	       p = p->link_next)
-	    {
-	      bfd_boolean exclude = (p->flags & BFD_PLUGIN) != 0;
-	      if (!exclude)
-		{
-		  bfd *abfd = bfd_my_archive (p);
-		  if (abfd)
-		    exclude = (abfd->flags & BFD_PLUGIN) != 0;
-		}
-	      if (exclude)
-		{
-		  asection *sec;
-
-		  if (trace_files || trace_file_tries)
-		    info_msg (_("exclude stage 1 input: %B\n"), p);
-
-		  for (sec = p->sections; sec != NULL; sec = sec->next)
-		    sec->flags |= SEC_EXCLUDE;
-		}
-	      else if (trace_files || trace_file_tries)
-		info_msg (_("keep stage 1 input: %B\n"), p);
-	    }
-
-	  /* Free the old already linked table and create a new one.  */
-	  bfd_section_already_linked_table_free ();
-	  if (!bfd_section_already_linked_table_init ())
-	    einfo (_("%P%F: Failed to create hash table\n"));
-
-	  /* Free the old hash table and create a new one.  */
-	  bfd_link_hash_table_free (link_info.output_bfd,
-				    link_info.hash);
-	  link_info.hash
-	    = bfd_link_hash_table_create (link_info.output_bfd);
-	  if (link_info.hash == NULL)
-	    einfo (_("%P%F: can not create hash table: %E\n"));
-
-	  /* Free the old cref hash table.  */
-	  cref_hash_table_free ();
-
-	  /* Reset the input file chain.  */
-	  lang_list_init (&input_file_chain);
-
-	  /* When stage 2 input files are added, they will be on the
-	     end of the statement list, and we can open them now by
-	     getting open_input_bfds to carry on from where it ended
-	     last time.  */
-	  open_input_bfds (*listend, FALSE);
-	}
     }
   else
 #endif /* ENABLE_PLUGINS */
@@ -6954,8 +6915,6 @@ lang_startup (const char *name)
   first_file->filename = name;
   first_file->local_sym_name = name;
   first_file->real = TRUE;
-  cmdline_option_prepend (cmdline_is_lang_input_statement_enum,
-			  first_file);
 }
 
 void
@@ -7096,40 +7055,6 @@ lang_statement_append (lang_statement_list_type *list,
   list->tail = field;
 }
 
-#ifdef ENABLE_PLUGINS
-/* Insert SRCLIST into DESTLIST after given element by chaining
-   on FIELD as the next-pointer.  (Counterintuitively does not need
-   a pointer to the actual after-node itself, just its chain field.)  */
-
-static void
-lang_list_insert_after (lang_statement_list_type *destlist,
-			lang_statement_list_type *srclist,
-			lang_statement_union_type **field)
-{
-  *(srclist->tail) = *field;
-  *field = srclist->head;
-  if (destlist->tail == field)
-    destlist->tail = srclist->tail;
-}
-
-/* Detach new nodes added to DESTLIST since the time ORIGLIST
-   was taken as a copy of it and leave them in ORIGLIST.  */
-
-static void
-lang_list_remove_tail (lang_statement_list_type *destlist,
-		       lang_statement_list_type *origlist)
-{
-  union lang_statement_union **savetail;
-  /* Check that ORIGLIST really is an earlier state of DESTLIST.  */
-  ASSERT (origlist->head == destlist->head);
-  savetail = origlist->tail;
-  origlist->head = *(savetail);
-  origlist->tail = destlist->tail;
-  destlist->tail = savetail;
-  *savetail = NULL;
-}
-#endif /* ENABLE_PLUGINS */
-
 /* Set the output format type.  -oformat overrides scripts.  */
 
 void
@@ -7187,7 +7112,7 @@ lang_leave_input (void)
    stat_ptr to build new statements within the group.  */
 
 void
-lang_enter_group (bfd_boolean cmdline)
+lang_enter_group (void)
 {
   lang_group_statement_type *g;
 
@@ -7195,8 +7120,6 @@ lang_enter_group (bfd_boolean cmdline)
   lang_list_init (&g->children);
   push_stat_ptr (&g->children);
   lang_enter_input ();
-  if (cmdline)
-    cmdline_option_append (cmdline_is_enter_group_enum, NULL);
 }
 
 /* Leave a group.  This just resets stat_ptr to start writing to the
@@ -7205,12 +7128,10 @@ lang_enter_group (bfd_boolean cmdline)
    but currently they can't.  */
 
 void
-lang_leave_group (bfd_boolean cmdline)
+lang_leave_group (void)
 {
   pop_stat_ptr ();
   lang_leave_input ();
-  if (cmdline)
-    cmdline_option_append (cmdline_is_leave_group_enum, NULL);
 }
 
 /* Add a new program header.  This is called for each entry in a PHDRS
@@ -8194,15 +8115,12 @@ lang_ld_feature (char *str)
 static void
 cmdline_lists_init (void)
 {
-  cmdline_options.tail = &cmdline_options.head;
   cmdline_object_only_file_list.tail
     = &cmdline_object_only_file_list.head;
   cmdline_object_only_archive_list.tail
     = &cmdline_object_only_archive_list.head;
   cmdline_temp_object_only_list.tail
     = &cmdline_temp_object_only_list.head;
-  cmdline_claimed_archive_member_list.tail
-    = &cmdline_claimed_archive_member_list.head;
 }
 
 /* Allocate an item with TYPE and DATA.  */
@@ -8243,6 +8161,7 @@ cmdline_list_append (cmdline_list_type *list, cmdline_enum_type type,
   list->tail = &new_opt->header.next;
 }
 
+#if 0
 /* Prepend an item with TYPE and DATA to LIST.  */
 
 static void
@@ -8385,6 +8304,7 @@ cmdline_get_stage2_input_files (void)
       ingroup--;
     }
 }
+#endif
 
 static void
 print_cmdline_list (cmdline_union_type *c)
@@ -8422,6 +8342,7 @@ print_cmdline_list (cmdline_union_type *c)
   info_msg ("\n");
 }
 
+#if 0
 /* Append a BFD to cmdline_claimed_archive_member_list.  */
 
 void
@@ -8459,6 +8380,7 @@ cmdline_claimed_archive_member_p (bfd *abfd)
 
   return FALSE;
 }
+#endif
 
 /* Return TRUE if ABFD is on cmdline_object_only_archive_list.  */
 
@@ -9345,7 +9267,6 @@ cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
 	  filename = cmdline_extract_object_only_section (abfd);
 	  lang_add_input_file (filename,
 			       lang_input_file_is_file_enum, NULL);
-	  cmdline_option_insert_claimed_output (filename);
 	  break;
 	case lto_non_ir_object:
 	case lto_ir_object:

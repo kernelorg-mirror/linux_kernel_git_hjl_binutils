@@ -1,0 +1,46 @@
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldfile.c (ldfile_try_open_bfd): Don't call
+	cmdline_set_next_claimed_output.  Don't set stage1.
+
+	* ldgram.y: Update lang_enter_group/lang_leave_group calls.
+	Don't call cmdline_option_append_lang_input.
+
+	* ldlang.c (cmdline_options): Removed.
+	(cmdline_claimed_archive_member_list): Likewise.
+	(cmdline_next_claimed_output): Likewise.
+	(cmdline_get_stage2_input_files): Likewise.
+	(cmdline_claimed_archive_member_p): Likewise.
+	(cmdline_option_prepend): Likewise.
+	(cmdline_list_prepend): Likewise.
+	(cmdline_option_append): Likewise.
+	(cmdline_option_append_lang_input): Likewise.
+	(cmdline_set_next_claimed_output): Likewise.
+	(cmdline_option_insert_claimed_output): Likewise.
+	(cmdline_claimed_archive_member_list_append): Likewise.
+	(load_symbols): Don't call cmdline_claimed_archive_member_p.
+	(lang_process): Remove stage 2 linking.
+	(lang_enter_group): Remove function argument.  Don't call
+	cmdline_option_append.
+	(lang_leave_group): Likewise.
+	(cmdline_lists_init): Don't initialize cmdline_options.tail
+	nor cmdline_claimed_archive_member_list.tail.
+
+	* ldlang.h (lang_input_statement_type): Remove stage1.
+	(lang_enter_group): Remove function argument.
+	(lang_leave_group): Likewise.
+	(cmdline_option_append): Removed.
+	(cmdline_option_append_lang_input): Likewise.
+	(cmdline_option_insert_claimed_output): Likewise.
+	(cmdline_set_next_claimed_output): Likewise.
+	(cmdline_claimed_archive_member_list_append): Likewise.
+
+	* ldmain.c (add_archive_element): Don't call
+	cmdline_set_next_claimed_output.
+
+	* lexsup.c (parse_args): Don't call cmdline_option_append.
+	Update lang_enter_group/lang_leave_group calls.
+
+	* plugin.c (add_input_file): Don't call
+	cmdline_option_insert_claimed_output.  Call lang_add_input_file.
+	(add_input_library): Likewise.

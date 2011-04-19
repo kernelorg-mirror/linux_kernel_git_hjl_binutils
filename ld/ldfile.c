@@ -312,7 +312,9 @@ success:
      bfd_object that it sets the bfd's arch and mach, which
      will be needed when and if we want to bfd_create a new
      one using this one as a template.  */
-  if (plugin_active_plugins_p ())
+  if (bfd_check_format (entry->the_bfd, bfd_object)
+      && plugin_active_plugins_p ()
+      && !no_more_claiming)
     {
       if (bfd_check_format (entry->the_bfd, bfd_object))
 	{
@@ -337,7 +339,6 @@ success:
 	      close (fd);
 	      if (claimed)
 		{
-		  cmdline_set_next_claimed_output (NULL);
 		  cmdline_check_object_only_section (entry->the_bfd,
 						     TRUE);
 		  /* Discard the real file's BFD and substitute the
@@ -370,9 +371,6 @@ success:
   else
 #endif /* ENABLE_PLUGINS */
     cmdline_check_object_only_section (entry->the_bfd, FALSE);
-
-  /* Stage 1 is done.  */
-  entry->stage1 = TRUE;
 
   /* It opened OK, the format checked out, and the plugins have had
      their chance to claim it, so this is success.  */

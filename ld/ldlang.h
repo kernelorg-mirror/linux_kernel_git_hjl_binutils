@@ -279,9 +279,6 @@ typedef struct lang_input_statement_struct
   /* Whether to include the entire contents of an archive.  */
   unsigned int whole_archive : 1;
 
-  /* Set if the file has been processed in stage 1 .  */
-  unsigned int stage1 : 1;
-
   /* Set when bfd opening is successful.  */
   unsigned int loaded : 1;
 
@@ -611,9 +608,9 @@ extern void lang_enter_input
 extern void lang_leave_input
   (void);
 extern void lang_enter_group
-  (bfd_boolean);
+  (void);
 extern void lang_leave_group
-  (bfd_boolean);
+  (void);
 extern void lang_add_section
   (lang_statement_list_type *, asection *,
    lang_output_section_statement_type *);
@@ -713,11 +710,6 @@ typedef struct cmdline_list
 } cmdline_list_type;
 
 extern unsigned int cmdline_linker_script;
-extern void cmdline_option_append (cmdline_enum_type, void *);
-extern void cmdline_option_append_lang_input (lang_input_statement_type *);
-extern void cmdline_option_insert_claimed_output (const char *);
-extern void cmdline_set_next_claimed_output (bfd *);
-extern void cmdline_claimed_archive_member_list_append (bfd *);
 extern void cmdline_emit_object_only_section (void);
 extern void cmdline_check_object_only_section (bfd *, bfd_boolean);
 extern void cmdline_remove_object_only_files (void);
