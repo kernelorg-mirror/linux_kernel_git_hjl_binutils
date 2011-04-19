@@ -1,0 +1,4 @@
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* elflink.c (elf_link_add_archive_symbols): Don't check the IR
+	archive member.
