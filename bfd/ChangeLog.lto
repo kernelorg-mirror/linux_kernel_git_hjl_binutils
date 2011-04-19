@@ -1,6 +1,5 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
-	PR ld/12391
 	* bfd.c (bfd_lto_object_type): New.
 	(bfd): Add object_only_section and lto_type.
 	(bfd_group_signature): New.

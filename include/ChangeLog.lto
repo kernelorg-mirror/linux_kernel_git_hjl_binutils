@@ -1,5 +1,4 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
-	PR ld/12391
 	* bfdlink.h (bfd_link_info): Add emit_gnu_object_only and
 	emitting_gnu_object_only.

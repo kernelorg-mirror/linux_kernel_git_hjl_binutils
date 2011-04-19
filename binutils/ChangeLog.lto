@@ -1,6 +1,5 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
-	PR ld/12391
 	* objcopy.c (group_signature): Removed.
 	(is_strip_section): Replace group_signature with
 	bfd_group_signature.

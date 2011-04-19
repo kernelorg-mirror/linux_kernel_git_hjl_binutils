@@ -1,6 +1,5 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
-	PR ld/12391
 	* emultempl/alphaelf.em (alpha_finish): Replace finish_default
 	with gld${EMULATION_NAME}_finish.
 
