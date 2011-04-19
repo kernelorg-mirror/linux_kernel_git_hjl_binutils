@@ -660,10 +660,7 @@ lang_ld_feature (char *);
 
 typedef enum
 {
-  cmdline_is_lang_input_statement_enum,
   cmdline_is_file_enum,
-  cmdline_is_enter_group_enum,
-  cmdline_is_leave_group_enum,
   cmdline_is_bfd_enum
 } cmdline_enum_type;
 
@@ -672,12 +669,6 @@ typedef struct cmdline_header_struct
   union cmdline_union *next;
   cmdline_enum_type type;
 } cmdline_header_type;
-
-typedef struct cmdline_input_statement_struct
-{
-  cmdline_header_type header;
-  lang_input_statement_type *input;
-} cmdline_input_statement_type;
 
 typedef struct cmdline_file_struct
 {
@@ -694,7 +685,6 @@ typedef struct cmdline_bfd_struct
 typedef union cmdline_union
 {
   cmdline_header_type header;
-  cmdline_input_statement_type input_statement;
   cmdline_file_type file;
   cmdline_bfd_type abfd;
 } cmdline_union_type;

@@ -8112,9 +8112,6 @@ cmdline_list_new (cmdline_enum_type type, void *data)
     {
     default:
       break;
-    case cmdline_is_lang_input_statement_enum:
-      new_opt->input_statement.input = (lang_input_statement_type *) data;
-      break;
     case cmdline_is_file_enum:
       new_opt->file.filename = (const char *) data;
       break;
@@ -8145,25 +8142,8 @@ print_cmdline_list (cmdline_union_type *c)
       {
       default:
 	abort ();
-      case cmdline_is_lang_input_statement_enum:
-	if (!c->input_statement.input->claimed)
-	  {
-	    if (c->input_statement.input->the_bfd
-		&& (bfd_get_format (c->input_statement.input->the_bfd)
-		    == bfd_archive))
-	      info_msg (" %s", (c->input_statement.input->whole_archive
-			      ? "--whole-archive" : "--no-whole-archive"));
-	    info_msg (" %s", c->input_statement.input->filename);
-	  }
-	break;
       case cmdline_is_file_enum:
 	info_msg (" %s", c->file.filename);
-	break;
-      case cmdline_is_enter_group_enum:
-	info_msg (" --start-group");
-	break;
-      case cmdline_is_leave_group_enum:
-	info_msg (" --end-group");
 	break;
       case cmdline_is_bfd_enum:
 	info_msg (" [%B]", c->abfd.abfd);

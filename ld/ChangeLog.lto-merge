@@ -1,5 +1,18 @@
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (cmdline_list_new): Don't check
+	cmdline_is_lang_input_statement_enum.
+	(print_cmdline_list): Don't check
+	cmdline_is_lang_input_statement_enum, cmdline_is_enter_group_enum
+	nor cmdline_is_leave_group_enum.
+
+	* ldlang.h (cmdline_enum_type): Remove
+	cmdline_is_lang_input_statement_enum, cmdline_is_enter_group_enum
+	and cmdline_is_leave_group_enum.
+	(cmdline_union_type): Remove input_statement.
+
+2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ldlang.c: Remove commented out functions.
 
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
