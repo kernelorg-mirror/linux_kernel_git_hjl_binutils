@@ -6543,8 +6543,6 @@ lang_process (void)
   open_input_bfds (statement_list.head, OPEN_BFD_NORMAL);
 
 #ifdef ENABLE_PLUGINS
-  /* We call plugin_active_plugins_p () to check any plugin errors
-     from plugin_call_all_symbols_read ().  */
   if (plugin_active_plugins_p ())
     {
       lang_statement_list_type added;
@@ -6598,9 +6596,6 @@ lang_process (void)
 	  /* Rescan archives in case new undefined symbols have appeared.  */
 	  open_input_bfds (statement_list.head, OPEN_BFD_RESCAN);
 	}
-
-      /* Rescan any archives in case new undefined symbols have appeared.  */
-      open_input_bfds (statement_list.head, OPEN_BFD_RESCAN);
     }
   else
 #endif /* ENABLE_PLUGINS */
