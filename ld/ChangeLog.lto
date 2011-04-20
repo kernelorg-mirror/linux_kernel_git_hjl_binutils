@@ -77,6 +77,8 @@
 	* ldmain.h (ld_parse_linker_script): New.
 
 	* plugin.c (plugin_opt_plugin_arg): Ignore -pass-through=.
+	(plugin_maybe_claim): Call cmdline_check_object_only_section
+	on claimed IR files.
 
 	* scripttempl/armbpabi.sc: Also discard .gnu_object_only
 	sections.

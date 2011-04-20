@@ -1,3 +1,12 @@
+2011-04-20  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ldfile.c (ldfile_try_open_bfd): Don't call
+	cmdline_check_object_only_section on claimed IR files here.
+	* ldmain.c (add_archive_element): Likewise.
+
+	* plugin.c (plugin_maybe_claim): Call
+	cmdline_check_object_only_section on claimed IR files.
+
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldmain.c (add_archive_element): Don't check non-archive member.
