@@ -71,7 +71,6 @@
 	Use ld_parse_linker_script.  Set link_info.output_bfd to NULL
 	after close.  Call cmdline_emit_object_only_section if needed.
 	(add_archive_element): Call cmdline_check_object_only_section.
-	Check lto_non_ir_object.
 	(ld_parse_linker_script): New.
 
 	* ldmain.h (ld_parse_linker_script): New.
