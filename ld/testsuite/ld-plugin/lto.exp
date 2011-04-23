@@ -108,6 +108,9 @@ set lto_link_tests {
   {"Build liblto-15.a"
    "" "-flto"
    {lto-15b.c} {} "liblto-15.a"}
+  {"PR ld/12696"
+   "-O2 -flto -fuse-linker-plugin -r -nostdlib" "-O2 -flto"
+   {pr12696-1.cc} {} "pr12696-1r.o" "c"}
 }
 
 # Generate input files for complex LTO tests for ELF.
