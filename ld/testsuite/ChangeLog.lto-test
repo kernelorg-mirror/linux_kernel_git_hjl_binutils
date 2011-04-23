@@ -1,3 +1,10 @@
+2011-04-23  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12696
+	* ld-plugin/pr12696-1.cc: New.
+
+	* ld-plugin/lto.exp (lto_link_tests): Add "PR ld/12696".
+
 2011-04-18  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ld-plugin/func2.c: Removed.
