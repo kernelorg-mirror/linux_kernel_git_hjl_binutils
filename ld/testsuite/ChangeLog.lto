@@ -1,5 +1,13 @@
 2011-05-14  H.J. Lu  <hongjiu.lu@intel.com>
 
+	PR ld/12758
+	* ld-plugin/lto.exp (lto_link_tests): Add tests for PR ld/12758.
+
+	* ld-plugin/pr12758a.s: New.
+	* ld-plugin/pr12758b.c: Likewise.
+
+2011-05-14  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/lto.exp (lto_link_symbol_tests): Replace "-e foo"
 	with "-Wl,-e,foo".
 
