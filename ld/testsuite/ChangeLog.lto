@@ -1,3 +1,8 @@
+2011-05-14  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld-plugin/lto.exp (lto_link_symbol_tests): Replace "-e foo"
+	with "-Wl,-e,foo".
+
 2011-04-23  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12696
