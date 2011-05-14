@@ -120,6 +120,15 @@ set lto_link_tests {
   {"PR ld/12758"
    "-O2 -Wl,-e,foo -nostdlib -flto -fuse-linker-plugin tmpdir/pr12758a.o -Wl,--start-group tmpdir/libpr12758.a -Wl,--end-group" ""
    {dummy.c} {} "pr12758.exe"}
+  {"Build libdummy.a PR ld/12760"
+   "" ""
+   {pr12760a.c} {} "libdummy.a"}
+  {"Build libpr12760.a"
+   "" "-flto -O2"
+   {pr12760b.c} {} "libpr12760.a"}
+  {"PR ld/12760"
+   "-O2 -Wl,-e,foo -nostdlib -flto -fuse-linker-plugin tmpdir/pr12760a.o -Wl,--start-group tmpdir/libpr12760.a -Wl,--end-group" ""
+   {dummy.c} {} "pr12760.exe"}
 }
 
 # Generate input files for complex LTO tests for ELF.
