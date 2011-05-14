@@ -1,3 +1,88 @@
+2011-05-10  Tristan Gingold  <gingold@adacore.com>
+
+	* dwarf.c (process_extended_line_op): Dump unknown records.
+
+2011-05-07  Alan Modra  <amodra@gmail.com>
+
+	PR binutils/12632
+	* objcopy.c (copy_archive): Check bfd_openw result in unknown object
+	case.  Rewrite without goto.
+
+2011-05-03  Jakub Jelinek  <jakub@redhat.com>
+
+	* dwarf.c (decode_location_expression): Handle DW_OP_GNU_const_type,
+	DW_OP_GNU_regval_type, DW_OP_GNU_deref_type, DW_OP_GNU_convert
+	and DW_OP_GNU_reinterpret.
+
+	* MAINTAINERS: Add myself as DWARF2 maintainer.
+
+2011-05-02  Alan Modra  <amodra@gmail.com>
+
+	PR binutils/12720
+	Revert the following change
+	Michael Snyder  <msnyder@vmware.com>
+	* ar.c (move_members): Plug memory leak.
+	(delete_members): Plug memory leak.
+
+2011-04-28  Tom Tromey  <tromey@redhat.com>
+
+	* NEWS: Add note about --dwarf-depth, --dwarf-start, and
+	dwarf-mode.el.
+	* objdump.c (suppress_bfd_header): New global.
+	(usage): Update.
+	(OPTION_DWARF_DEPTH, OPTION_DWARF_START): New constants.
+	(options): Add dwarf-depth and dwarf-start entries.
+	(dump_bfd): Use suppress_bfd_header.
+	(main): Handle OPTION_DWARF_START, OPTION_DWARF_DEPTH.
+	* doc/binutils.texi (objcopy): Document --dwarf-depth and
+	--dwarf-start.
+	(readelf): Likewise.
+	* dwarf-mode.el: New file.
+	* dwarf.c (dwarf_cutoff_level, dwarf_start_die): New globals.
+	(read_and_display_attr_value): Also check debug_info_p.
+	(process_debug_info): Handle dwarf_start_die and
+	dwarf_cutoff_level.
+	* dwarf.h (dwarf_cutoff_level, dwarf_start_die): Declare.
+	* readelf.c (usage): Update.
+	(OPTION_DWARF_DEPTH): New macro.
+	(OPTION_DWARF_START): Likewise.
+	(options): Add dwarf-depth and dwarf-start entries.
+	(parse_args): Handle OPTION_DWARF_START and OPTION_DWARF_DEPTH.
+
+2011-04-28  Jan Kratochvil  <jan.kratochvil@redhat.com>
+
+	* dwarf.c (display_gdb_index): Support version 5, warn on version 4.
+
+2011-04-27  Tristan Gingold  <gingold@adacore.com>
+
+	* dwarf.c (process_extended_line_op): Handle
+	DW_LNE_HP_source_file_correlation.
+
+2011-04-27  Nick Clifton  <nickc@redhat.com>
+
+	* po/da.po: Updated Danish translation.
+
+2011-04-21  Tom Tromey  <tromey@redhat.com>
+
+	* readelf.c (print_stapsdt_note): New function.
+	(process_note): Use it.
+
+2011-04-21  Tom Tromey  <tromey@redhat.com>
+
+	* readelf.c (get_stapsdt_note_type): New function.
+	(process_note): Recognize "stapsdt" notes.
+
+2011-04-21  Tom Tromey  <tromey@redhat.com>
+
+	* readelf.c (process_corefile_note_segment): Change header field
+	widths.
+	(process_note): Change field widths.
+
+2011-04-21  Tom Tromey  <tromey@redhat.com>
+
+	* readelf.c (print_gnu_note): New function.
+	(process_note): Use it.
+
 2011-04-21  Jie Zhang  <jzhang918@gmail.com>
 
 	* MAINTAINERS: Update my email address.
