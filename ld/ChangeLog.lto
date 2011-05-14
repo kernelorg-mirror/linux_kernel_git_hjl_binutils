@@ -1,3 +1,11 @@
+2011-05-14  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12760
+	* ldmain.c (warning_callback): Don't warn plugin dummy.
+
+	* plugin.c (plugin_notice): Set u.undef.abfd when undefining
+	symbols from plugin dummy.
+
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* emultempl/alphaelf.em (alpha_finish): Replace finish_default

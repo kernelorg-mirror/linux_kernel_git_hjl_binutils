@@ -940,12 +940,19 @@ plugin_notice (struct bfd_link_info *info,
 	 definition, and strong symbols will normally cause multiple
 	 definition errors.  Avoid this by making the symbol appear
 	 to be undefined.  */
-      else if (((h->type == bfd_link_hash_defweak
+      else if ((h->type == bfd_link_hash_defweak
 		 || h->type == bfd_link_hash_defined)
 		&& is_ir_dummy_bfd (h->u.def.section->owner))
-	       || (h->type == bfd_link_hash_common
-		   && is_ir_dummy_bfd (h->u.c.p->section->owner)))
-	h->type = bfd_link_hash_undefweak;
+	{
+	  h->u.undef.abfd = h->u.def.section->owner;
+	  h->type = bfd_link_hash_undefweak;
+	}
+      else if (h->type == bfd_link_hash_common
+	       && is_ir_dummy_bfd (h->u.c.p->section->owner))
+	{
+	  h->u.undef.abfd = h->u.c.p->section->owner;
+	  h->type = bfd_link_hash_undefweak;
+	}
     }
 
   /* Continue with cref/nocrossref/trace-sym processing.  */
