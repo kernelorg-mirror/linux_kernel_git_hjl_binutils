@@ -141,10 +141,10 @@ set lto_link_symbol_tests {
    "-O2 -flto -fuse-linker-plugin tmpdir/lto-9.o" ""
    {dummy.c} {{"nm" {-C} "lto-9.d"}} "lto-9.exe" "c++"}
   {"LTO 16a symbol"
-   "-O2 -e foo -nostdlib -flto -fuse-linker-plugin" "-flto"
+   "-O2 -Wl,-e,foo -nostdlib -flto -fuse-linker-plugin" "-flto"
    {lto-16a.c} {{"nm" {} "lto-16a.d"}} "lto-16.exe" "c"}
   {"LTO 16b symbol"
-   "-O2 -e foo -u bar -nostdlib -flto -fuse-linker-plugin" "-flto"
+   "-O2 -Wl,-e,foo -u bar -nostdlib -flto -fuse-linker-plugin" "-flto"
    {lto-16a.c lto-16b.c} {{"nm" {} "lto-16b.d"}} "lto-16b.exe" "c"}
 }
 
