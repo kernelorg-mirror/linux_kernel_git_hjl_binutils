@@ -1,3 +1,9 @@
+2011-05-14  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12758
+	* elflink.c (elf_link_add_archive_symbols): Don't load the IR
+	archive member twice.
+
 2011-04-19  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* bfd.c (bfd_lto_object_type): New.
