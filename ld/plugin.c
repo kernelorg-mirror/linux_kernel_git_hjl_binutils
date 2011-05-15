@@ -946,12 +946,18 @@ plugin_notice (struct bfd_link_info *info,
 	{
 	  h->u.undef.abfd = h->u.def.section->owner;
 	  h->type = bfd_link_hash_undefweak;
+	  if (h->u.undef.next != NULL
+	      || link_info.hash->undefs_tail == h)
+	    bfd_link_repair_undef_list (link_info.hash);
 	}
       else if (h->type == bfd_link_hash_common
 	       && is_ir_dummy_bfd (h->u.c.p->section->owner))
 	{
 	  h->u.undef.abfd = h->u.c.p->section->owner;
 	  h->type = bfd_link_hash_undefweak;
+	  if (h->u.undef.next != NULL
+	      || link_info.hash->undefs_tail == h)
+	    bfd_link_repair_undef_list (link_info.hash);
 	}
     }
 

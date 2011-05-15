@@ -1,3 +1,9 @@
+2011-05-15  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/12760
+	* plugin.c (plugin_notice): Call bfd_link_repair_undef_list when
+	undefining symbols from plugin dummy.
+
 2011-05-14  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12760
