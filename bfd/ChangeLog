@@ -1,3 +1,12 @@
+2011-05-16  Alan Modra  <amodra@gmail.com>
+
+	* linker.c (_bfd_generic_link_add_one_symbol): Don't init u.undef.weak.
+
+2011-05-15  Richard Sandiford  <rdsandiford@googlemail.com>
+
+	* elfxx-mips.c (_bfd_mips_elf_check_relocs): Record both local and
+	global GOT entries for GOT_PAGE relocations against global symbols.
+
 2011-05-13  Bernd Schmidt  <bernds@codesourcery.com>
 
 	* config.bfd (tic6x-*-elf, tic6x-*-uclinux): New.
@@ -82,7 +91,7 @@
 	* elf.c (_bfd_elf_section_offset): Check SEC_ELF_REVERSE_COPY.
 
 	* elflink.c (elf_link_input_bfd): Reverse copy .ctors/.dtors
-	sections if needed. 
+	sections if needed.
 
 	* section.c (SEC_ELF_REVERSE_COPY): New.
 	* bfd-in2.h: Regenerated.
