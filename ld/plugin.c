@@ -983,9 +983,6 @@ plugin_notice (struct bfd_link_info *info,
 	{
 	  h->type = bfd_link_hash_undefweak;
 	  h->u.undef.abfd = sym_bfd;
-	  if (h->u.undef.next != NULL
-	      || link_info.hash->undefs_tail == h)
-	    bfd_link_repair_undef_list (link_info.hash);
 	}
     }
 
