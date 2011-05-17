@@ -1,5 +1,10 @@
 2011-05-17  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ldlang.c (cmdline_remove_object_only_files): Return if
+	ENABLE_PLUGINS is undefined or plugin_save_temps is true.
+
+2011-05-17  H.J. Lu  <hongjiu.lu@intel.com>
+
 	PR ld/12760
 	* plugin.c (plugin_notice): Don't call bfd_link_repair_undef_list
 	when undefining symbols from plugin dummy.

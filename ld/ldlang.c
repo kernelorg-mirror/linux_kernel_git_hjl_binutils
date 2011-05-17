@@ -9068,8 +9068,14 @@ cmdline_check_object_only_section (bfd *abfd, bfd_boolean lto)
 void
 cmdline_remove_object_only_files (void)
 {
-  cmdline_union_type *c = cmdline_temp_object_only_list.head;
+  cmdline_union_type *c;
 
+#ifdef ENABLE_PLUGINS
+  if (plugin_save_temps)
+    return;
+#endif
+
+  c = cmdline_temp_object_only_list.head;
   for (; c != NULL; c = c->header.next)
     switch (c->header.type)
       {
