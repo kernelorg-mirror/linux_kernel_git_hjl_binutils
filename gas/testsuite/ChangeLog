@@ -1,3 +1,200 @@
+2011-06-26  Richard Sandiford  <rdsandiford@googlemail.com>
+
+	* gas/mips/24k-branch-delay-1.d: Do not allow stores to be put
+	into delay slots.
+	* gas/mips/24k-triple-stores-1.d: Put the first nop after the
+	second store, rather than the first.
+	* gas/mips/24k-triple-stores-2.d: Likewise.
+	* gas/mips/24k-triple-stores-4.d: Likewise.
+	* gas/mips/24k-triple-stores-8.d: Likewise.
+	* gas/mips/24k-triple-stores-3.d: Remove first nop.
+	* gas/mips/24k-triple-stores-5.d: Likewise.
+	* gas/mips/24k-triple-stores-6.d: Likewise.
+	* gas/mips/24k-triple-stores-7.d: Likewise.
+	* gas/mips/24k-triple-stores-9.d: Add a nop after the second store.
+	Expect a nop at the end.
+	* gas/mips/24k-triple-stores-10.d: Put the first nop after the
+	second store, rather than the first.  Expect a nop at the end.
+
+2011-06-25  Richard Sandiford  <rdsandiford@googlemail.com>
+
+	* gas/mips/vr4130.s: Add some more ".set noreorder" tests.
+	* gas/mips/vr4130.d: Update accordingly.
+
+2011-06-23  Richard Sandiford  <rdsandiford@googlemail.com>
+
+	* gas/mips/pr12915.s, gas/mips/pr12915.d: New test.
+	* gas/mips/mips.exp: Run it.
+
+2011-06-21  Sameera Deshpande  <sameera.deshpande@arm.com>
+
+	* gas/arm/vcvt-bad.d: New test.
+	* gas/arm/vcvt-bad.l: Likewise.
+	* gas/arm/vcvt-bad.s: Likewise.
+	* gas/arm/vcvt.d: Likewise.
+	* gas/arm/vcvt.s: Likewise.
+
+2011-06-14  Tristan Gingold  <gingold@adacore.com>
+
+	* gas/ppc/test1xcoff32.d: Adjust for csect anchor.
+
+2011-06-13  Walter Lee  <walt@tilera.com>
+
+	* gas/tilepro/t_constants.s: New file.
+	* gas/tilepro/t_constants.d: Likewise.
+	* gas/tilepro/t_insns.s: Likewise.
+	* gas/tilepro/tilepro.exp: Likewise.
+	* gas/tilepro/t_insns.d: Likewise.
+	* gas/tilegx/tilegx.exp: Likewise.
+	* gas/tilegx/t_insns.d: Likewise.
+	* gas/tilegx/t_insns.s: Likewise.
+
+2011-06-13  Nick Clifton  <nickc@redhat.com>
+
+	PR gas/12854
+	* gas/arm/shift-bad.s: New test.
+	* gas/arm/shift-bad.l: Expcted error output.
+	* gas/arm/shift-bad.s: New control file.
+
+2011-06-12  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* gas/i386/arch-10-lzcnt.d: Updated.
+	* gas/i386/x86-64-arch-2-lzcnt.d: Likewise.
+
+2011-06-10  H.J. Lu  <hongjiu.lu@intel.com>
+
+	AVX Programming Reference (June, 2011)
+	* gas/i386/arch-10-1.l: Updated.
+	* gas/i386/arch-10-2.l: Likewise.
+	* gas/i386/arch-10-3.l: Likewise.
+	* gas/i386/arch-10-4.l: Likewise.
+
+	* gas/i386/arch-10.s: Add LZCNT to comments.
+	* gas/i386/x86-64-arch-2.s: Likewise.
+
+	* gas/i386/arch-10-lzcnt.d: New.
+	* gas/i386/avx-gather-intel.d: Likewise.
+	* gas/i386/avx-gather.d: Likewise.
+	* gas/i386/avx-gather.s: Likewise.
+	* gas/i386/avx2-intel.d: Likewise.
+	* gas/i386/avx2.d: Likewise.
+	* gas/i386/avx2.s: Likewise
+	* gas/i386/avx256int-intel.d: Likewise.
+	* gas/i386/avx256int.d: Likewise.
+	* gas/i386/avx256int.s: Likewise.
+	* gas/i386/bmi2-intel.d: Likewise.
+	* gas/i386/bmi2.d: Likewise.
+	* gas/i386/bmi2.s: Likewise.
+	* gas/i386/inval-invpcid.l:Likewise.
+	* gas/i386/inval-invpcid.s: Likewise.
+	* gas/i386/invpcid-intel.d: Likewise.
+	* gas/i386/invpcid.d: Likewise.
+	* gas/i386/invpcid.s: Likewise.
+	* gas/i386/x86-64-arch-2-lzcnt.d: Likewise.
+	* gas/i386/x86-64-avx-gather-intel.d: Likewise.
+	* gas/i386/x86-64-avx-gather.d: Likewise.
+	* gas/i386/x86-64-avx-gather.s: Likewise.
+	* gas/i386/x86-64-avx2-intel.d: Likewise.
+	* gas/i386/x86-64-avx2.d: Likewise.
+	* gas/i386/x86-64-avx2.s: Likewise.
+	* gas/i386/x86-64-avx256int-intel.d: Likewise.
+	* gas/i386/x86-64-avx256int.d: Likewise.
+	* gas/i386/x86-64-avx256int.s: Likewise.
+	* gas/i386/x86-64-bmi2-intel.d: Likewise.
+	* gas/i386/x86-64-bmi2.d: Likewise.
+	* gas/i386/x86-64-bmi2.s: Likewise.
+	* gas/i386/x86-64-inval-invpcid.l: Likewise.
+	* gas/i386/x86-64-inval-invpcid.s: Likewise.
+	* gas/i386/x86-64-invpcid-intel.d: Likewise.
+	* gas/i386/x86-64-invpcid.d: Likewise.
+	* gas/i386/x86-64-invpcid.s: Likewise.
+
+2011-06-09  James Greenhalgh  <james.greenhalgh@arm.com>
+
+	* gas/arm/ldrd-unpredicatble.d: New testcase.
+	* gas/arm/ldrd-unpredicatble.s: Likewise.
+	* gas/arm/ldrd-unpredicatble.l: Likewise.
+
+2011-06-02  Jie Zhang <jie@codesourcery.com>
+	    Nathan Sidwell <nathan@codesourcery.com>
+
+	* gas/arm/inst.d: Adjust for signed zero offsets.
+	* gas/arm/ldst-offset0.d: New test.
+	* gas/arm/ldst-offset0.s: New test.
+	* gas/arm/offset-1.d: New test.
+	* gas/arm/offset-1.s: New test.
+
+2011-05-31  Paul Brook  <paul@codesourcery.com>
+
+	* gas/arm/arm-idiv-bad.d: New test.
+	* gas/arm/arm-idiv-bad.s: New test.
+	* gas/arm/arm-idiv-bad.l: New test.
+	* gas/arm/arm-idiv.d: New test.
+	* gas/arm/arm-idiv.s: New test.
+
+2011-05-31  Paul Brook  <paul@codesourcery.com>
+
+	* gas/arm/ldr-global.d: New test.
+	* gas/arm/ldr-global.s: New test.
+
+2011-05-31  Paul Brook  <paul@codesourcery.com>
+
+	* arm/t2-branch-global.d: New test.
+	* arm/t2-branch-global.s: New test.
+
+2011-05-24  Andreas Krebbel  <Andreas.Krebbel@de.ibm.com>
+
+	* gas/s390/esa-g5.d: Fix fp register pair operands.
+	* gas/s390/esa-g5.s: Likewise.
+	* gas/s390/zarch-z196.d: Likewise.
+	* gas/s390/zarch-z196.s: Likewise.
+	* gas/s390/zarch-z9-109.d: Likewise.
+	* gas/s390/zarch-z9-109.s: Likewise.
+	* gas/s390/zarch-z9-ec.d: Likewise.
+	* gas/s390/zarch-z9-ec.s: Likewise.
+
+2011-05-24  Andreas Krebbel  <Andreas.Krebbel@de.ibm.com>
+
+	* gas/s390/esa-g5.d: Fix register pair operands.
+	* gas/s390/esa-g5.s: Likewise.
+	* gas/s390/esa-z9-109.d: Likewise.
+	* gas/s390/esa-z9-109.s: Likewise.
+	* gas/s390/zarch-z196.d: Likewise.
+	* gas/s390/zarch-z196.s: Likewise.
+	* gas/s390/zarch-z9-109.d: Likewise.
+	* gas/s390/zarch-z9-109.s: Likewise.
+	* gas/s390/zarch-z900.d: Likewise.
+	* gas/s390/zarch-z900.s: Likewise.
+	* gas/s390/zarch-z990.d: Likewise.
+	* gas/s390/zarch-z990.s: Likewise.
+
+2011-05-20  Bernd Schmidt  <bernds@codesourcery.com>
+
+	* gas/tic6x/pcr-relocs.d: New test.
+	* gas/tic6x/pcr-relocs.s: New test.
+	* gas/tic6x/pcr-relocs-undef.d: New test.
+	* gas/tic6x/pcr-relocs-undef.s: New test.
+	* gas/tic6x/reloc-bad-2.s: Update for pcr_offset.
+	* gas/tic6x/reloc-bad-2.l: Update for pcr_offset.
+
+2011-05-18  Nick Clifton  <nickc@redhat.com>
+
+	* gas/arm/req.l: Updated expected warning message.
+
+2011-05-18  Tristan Gingold  <gingold@adacore.com>
+
+	* gas/ppc/xcoff-dwsect-1-32.d: New test.
+	* gas/ppc/xcoff-dwsect-1-64.d: Ditto.
+	* gas/ppc/xcoff-dwsect-1.s: New file.
+	* gas/ppc/aix.exp (do_align_test): Add tests.
+
+2011-05-16  Hans-Peter Nilsson  <hp@axis.com>
+
+	* gas/cris/rd-brokw-pic-1.d, gas/cris/rd-brokw-pic-2.d,
+	gas/cris/rd-fragtest-pic.d: Gate on targets cris-*-*elf* and
+	cris-*-linux-gnu.
+	* gas/cris/pic-err-2.s, gas/cris/pic-err-3.s: New tests.
+
 2011-05-14  Alan Modra  <amodra@gmail.com>
 
 	* gas/all/gas.exp: Fix typo last change.
