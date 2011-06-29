@@ -1,3 +1,10 @@
+2011-06-29  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld-plugin/lto.exp (lto_run_elf_tests): Add "LTO TLS IE".
+
+	* ld-plugin/run-ie.c: New.
+	* ld-plugin/run-ie.out: Likewise.
+
 2011-05-14  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12760
