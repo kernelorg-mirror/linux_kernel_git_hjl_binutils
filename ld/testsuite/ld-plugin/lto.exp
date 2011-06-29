@@ -220,6 +220,9 @@ set lto_run_elf_tests {
   {"LTO 8"
    "-O2 -flto -fuse-linker-plugin tmpdir/lto-8b.o tmpdir/lto-8a.o" ""
    {dummy.c} "lto-8.exe" "lto-8.out" "" "c"}
+  {"LTO TLS IE"
+   "-O2 -flto -fuse-linker-plugin" ""
+   {run-ie.c} "run-ie.exe" "run-ie.out" "" "c"}
 }
 
 run_cc_link_tests $lto_link_tests
