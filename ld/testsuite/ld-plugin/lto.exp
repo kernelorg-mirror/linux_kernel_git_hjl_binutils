@@ -145,6 +145,15 @@ set lto_link_elf_tests {
   {"Build libdummy.a 8b"
    "" "-flto -O2"
    {lto-8b.c} {} "libdummy.a"}
+  {"Build liblto-17a.so"
+   "-shared -O2 -fpic -flto -fuse-linker-plugin" "-O2 -fpic -flto"
+   {lto-17a.c} {{"nm" {} "lto-17a.d"}} "liblto-17a.so" "c"}
+  {"Build liblto-17b.so 1"
+   "-shared -O2 -fpic -flto -fuse-linker-plugin tmpdir/lto-17a.o" "-O2 -fpic -flto"
+   {lto-17b.c} {{"nm" {} "lto-17b-1.d"}} "liblto-17b.so"}
+  {"Build liblto-17b.so 2"
+   "-shared -O2 -fpic -flto -fuse-linker-plugin tmpdir/lto-17a.o" "-O2 -fpic -flto"
+   {lto-17b.c} {{"nm" {} "lto-17b-2.d"}} "liblto-17b.so"}
 }
 
 # Check final symbols in executables.
