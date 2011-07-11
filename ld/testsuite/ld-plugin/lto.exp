@@ -160,6 +160,9 @@ set lto_link_elf_tests {
   {"Build liblto-17b.so 2"
    "-shared -O2 -fpic -flto -fuse-linker-plugin tmpdir/lto-17a.o" "-O2 -fpic -flto"
    {lto-17b.c} {{"nm" {} "lto-17b-2.d"}} "liblto-17b.so"}
+  {"PR ld/12982"
+   "-O2 -flto -fuse-linker-plugin" "-O2 -flto"
+   {pr12982.c} {{"readelf" {-l --wide} "pr12982.d"}} "pr12982.exe"}
 }
 
 # Check final symbols in executables.
