@@ -234,6 +234,9 @@ set lto_run_tests {
   {"PR ld/12942 (2)"
    "-O2 -flto -fuse-linker-plugin tmpdir/pr12942a.o tmpdir/pr12942c.o" ""
    {dummy.c} "pr12942c.exe" "pr12942.out" "" "c++"}
+  {"PR ld/13066"
+   "-O2 -flto -fuse-linker-plugin" ""
+   {pr13066.cc} "pr13066.exe" "pr13066.out" "" "c++"}
 }
 
 # LTO run-time tests for ELF

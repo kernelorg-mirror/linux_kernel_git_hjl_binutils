@@ -1,3 +1,11 @@
+2011-08-09  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/13066
+	* ld-plugin/lto.exp (lto_run_tests): Add a test for PR ld/13066.
+
+	* ld-plugin/pr13066.cc: New.
+	* ld-plugin/pr13066.out: Likewise.
+
 2011-07-11  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12942
