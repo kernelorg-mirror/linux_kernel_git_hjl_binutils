@@ -1,3 +1,158 @@
+2011-08-01  Cary Coutant  <ccoutant@google.com>
+
+	* gold/testsuite/Makefile.am (justsyms_exec): New testcase.
+	* gold/testsuite/Makefile.in: Regenerate.
+	* gold/testsuite/justsyms_exec.c: New source file.
+	* gold/testsuite/justsyms_lib.c: New source file.
+
+2011-08-01  Cary Coutant  <ccoutant@google.com>
+
+	* layout.cc (Layout::set_segment_offsets): Don't realign text
+	segment if -Ttext was specified.
+	* object.cc (Sized_relobj_file::Sized_relobj_file): Store the ELF
+	file type.
+	* object.h (Sized_relobj_file::e_type): New function.
+	(Sized_relobj_file::e_type_): New data member.
+	* symtab.cc (Symbol_table::add_from_relobj): Don't add section
+	base address for ET_EXEC files.
+	* target.cc (Target::do_make_elf_object_implementation): Allow
+	ET_EXEC files with --just-symbols option.
+
+2011-07-28  Cary Coutant  <ccoutant@google.com>
+
+	* workqueue-internal.h (Workqueue_threader::should_cancel_thread):
+	Add thread_number parameter.
+	(Workqueue_threader_threadpool::should_cancel_thread): Likewise.
+	* workqueue-threads.cc
+	(Workqueue_threader_threadpool::should_cancel_thread): Cancel
+	current thread if its thread number is greater than desired thread
+	count.
+	* workqueue.cc (Workqueue_threader_single::should_cancel_thread):
+	Add thread_number parameter.
+	(Workqueue::should_cancel_thread): Likewise.
+	(Workqueue::find_runnable_or_wait): Pass thread_number to
+	should_cancel_thread.
+	* workqueue.h (Workqueue::should_cancel_thread): Add thread_number
+	parameter.
+
+2011-07-22  Sriraman Tallam  <tmsriram@google.com>
+
+	* symtab.cc (Symbol_table::add_from_relobj): Mark symbol as referenced
+	only after checking if it cannot be forced local.
+	* symtab.h (is_externally_visible): Check if the symbol is not forced
+	local.
+
+2011-07-15  Ian Lance Taylor  <iant@google.com>
+
+	* options.h (class General_options): Add --print-output-format.
+	Move -EL next to -EB, for  better --help output.
+	* target-select.cc: Include <cstdio>, "options.h", and
+	"parameters.h".
+	(Target_selector::do_target_bfd_name): New function.
+	(print_output_format): New function.
+	* target-select.h (class Target_selector): Update declarations.
+	(Target_selector::target_bfd_name): New function.
+	(print_output_format): Declare.
+	* main.cc: Include "target-select.h".
+	(main): Handle --print-output-format.
+	* gold.cc: Include "target-select.h".
+	(queue_initial_tasks): Handle --print-output-format when there are
+	no input files.
+	* parameters.cc (parameters_force_valid_target): Give a better
+	error message if -EB/-EL does not match target.
+	* freebsd.h (Target_selector_freebsd::do_target_bfd_name): New
+	function.
+
+2011-07-15  Ian Lance Taylor  <iant@google.com>
+
+	* i386.cc (class Output_data_plt_i386): Add layout_ field.
+	(Output_data_plt_i386::Output_data_plt_i386): Initialize layout_.
+	(Output_data_plt_i386::do_write): Write address of .dynamic
+	section to first entry in .got.plt section.
+	* x86_64.cc (class Output_data_plt_x86_64): Add layout_ field.
+	(Output_data_plt_x86_64::Output_data_plt_x86_64) [both versions]:
+	Initialize layout_.
+	(Output_data_plt_x86_64::do_write): Write address of .dynamic
+	section to first entry in .got.plt section.
+	* layout.h (Layout::dynamic_section): New function.
+
+2011-07-13  Sriraman Tallam  <tmsriram@google.com>
+
+	* archive.cc (Archive::get_elf_object_for_member): Add extra parameter
+	to claim_file call.
+	* layout.cc (Layout::Layout): Initialize section_ordering_specified_,
+	input_section_position_, and input_section_glob_.
+	(read_layout_from_file): Call function section_ordering_specified.
+	* layout.h (is_section_ordering_specified): New function.
+	(section_ordering_specified): New function.
+	(section_ordering_specified_): New boolean member.
+	* main.cc(main): Call load_plugins after layout object is defined.
+	* output.cc (Output_section::add_input_section): Use
+	function section_ordering_specified to check if section ordering is
+	needed.
+	* output.cc (Output_section::add_relaxed_input_section): Use
+	function section_ordering_specified to check if section ordering is
+	needed.
+	(Output_section::update_section_layout): New function.
+	(Output_section::sort_attached_input_sections): Check if input section
+	must be reordered.
+	* output.h (Output_section::update_section_layout): New function.
+	* plugin.cc (get_section_count): New function.
+	(get_section_type): New function.
+	(get_section_name): New function.
+	(get_section_contents): New function.
+	(update_section_order): New function.
+	(allow_section_ordering): New function.	
+	(Plugin::load): Add the new interfaces to the transfer vector.
+	(Plugin_manager::load_plugins): New parameter.
+	(Plugin_manager::all_symbols_read): New parameter.
+	(Plugin_manager::claim_file): New parameter. Save the elf object for
+	unclaimed objects.
+	(Plugin_manager::get_elf_object): New function.
+	(Plugin_manager::get_view): Change to directly use the bool to check
+	if get_view is called from claim_file_hook.
+	* plugin.h (input_objects): New function
+	(Plugin__manager::load_plugins): New parameter.
+	(Plugin_manager::claim_file): New parameter.
+	(Plugin_manager::get_elf_object): New function.
+	(Plugin_manager::in_claim_file_handler): New function.
+	(Plugin_manager::in_claim_file_handler_): New member.
+	(layout): New function.
+	* readsyms.cc (Read_symbols::do_read_symbols): Call the claim_file
+	handler with an extra parameter. Make the elf object before calling
+	claim_file handler.
+	* testsuite/plugin_test.c (get_section_count): New function pointer.
+	(get_section_type): New function pointer.
+	(get_section_name): New function pointer.
+	(get_section_contents): New function pointer.
+	(update_section_order): New function pointer.
+	(allow_section_ordering): New function pointer.
+	(onload): Check if the new interfaces exist.
+
+2011-07-13  Ian Lance Taylor  <iant@google.com>
+
+	* i386.cc (Target_i386::got_section): If -z now, make .got.plt a
+	relro section.
+	* x86_64.cc (Target_x86_64::got_section): Likewise.
+	* testsuite/Makefile.am (check_PROGRAMS): Add relro_now_test.
+	(relro_now_test_SOURCES): New variable.
+	(relro_now_test_DEPENDENCIES): New variable.
+	(relro_now_test_LDFLAGS): New variable.
+	(relro_now_test_LDADD): New variable.
+	(relro_now_test.so): New target.
+	* testsuite/Makefile.in: Rebuild.
+
+2011-07-12  Ian Lance Taylor  <iant@google.com>
+
+	PR gold/12980
+	* i386.cc (Target_i386::Scan::global): For a GOT reloc, use a
+	GLOB_DAT relocation rather than a RELATIVE relocation for a
+	protected symbol when creating a shared library.
+	* x86_64.cc (Target_x86_64::Scan::global): Likewise.
+	* testsuite/protected_1.cc (f2, get_f2_addr): New functions.
+	* testsuite/protected_main_1.cc (main): Test that protected
+	function has same address.
+
 2011-07-11  Ian Lance Taylor  <iant@google.com>
 
 	PR gold/12979
@@ -1966,7 +2121,7 @@
 	* testsuite/Makefile.am (final_layout.stdout): Use -n option with nm.
 	* testsuite/Makefile.in: Regenerate.
 
-2010-03-23  Rafael Ávila de Espíndola <respindola@mozilla.com>
+2011-03-23  Rafael Ávila de Espíndola <respindola@mozilla.com>
 
 	* plugin.cc (get_view): New.
 	(Plugin::load): Pass get_view to the plugin.
@@ -2067,7 +2222,7 @@
 	the toolchain building binutils.
 	* configure: Rebuild.
 
-2010-02-18  Rafael Ávila de Espíndola <respindola@mozilla.com>
+2011-02-18  Rafael Ávila de Espíndola <respindola@mozilla.com>
 
 	* symtab.cc (Symbol::should_add_dynsym_entry) Return false for
 	plugin only symbols.
@@ -2086,7 +2241,7 @@
 	* reloc.cc (Sized_relobj::do_relocate): Don't call
 	clear_local_symbols.
 
-2010-02-08  Rafael Ávila de Espíndola <respindola@mozilla.com>
+2011-02-08  Rafael Ávila de Espíndola <respindola@mozilla.com>
 
 	* plugin.cc (is_visible_from_outside): Return true for symbols
 	in the -u option.
