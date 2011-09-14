@@ -1,3 +1,94 @@
+2011-09-08  Mark Fortescue <mark@mtfhpc.demon.co.uk>
+
+	* gas/sparc/imm-plus-rreg.[sd]: New test.
+	* gas/sparc/sparc.exp: Run new test.
+
+	* gas/sparc/ticc-imm-reg.[sd]: New test.
+	* gas/sparc/v8-movwr-imm.[sd]: New test.
+	* gas/sparc/sparc.exp: Run new tests.
+
+	* gas/sparc/save-args.[sd]: New test.
+	* gas/sparc/sparc.exp: Run new test.
+
+2011-09-08  David S. Miller  <davem@davemloft.net>
+
+	* gas/sparc/hpcvis3.s: Correct pdistn test.
+	* gas/sparc/hpcvis3.d: Likewise.
+
+2011-09-08  Richard Sandiford  <rdsandiford@googlemail.com>
+
+	PR gas/13167
+	* gas/ia64/pr13167.d, gas/ia64/pr13167.s: New test.
+	* gas/ia64/ia64.exp: Run it.
+
+2011-09-07  Andreas Schwab  <schwab@linux-m68k.org>
+
+	PR gas/13145
+	* gas/m68k/all.exp: Run "mode5" test also with -mcpu=5200.
+	* gas/m68k/mode5.s: Add moveml testcases.
+	* gas/m68k/mode5.d: Update.
+
+2011-09-05  Richard Sandiford  <rdsandiford@googlemail.com>
+
+	* gas/mips/loc-swap-2.s, gas/mips/loc-swap-2.d,
+	gas/mips/micromips@loc-swap-2.d,
+	gas/mips/mips16@loc-swap-2.d: New test.
+	* gas/mips/mips.exp: Run it.
+
+2011-08-19  Sergey A. Guriev  <sergeya.a.guriev@intel.com>
+
+	* gas/i386/avx-gather-intel.d: Added missing vpgather tests.
+	* gas/i386/avx-gather.d: Likewise.
+	* gas/i386/x86-64-avx-gather-intel.d: Likewise.
+	* gas/i386/x86-64-avx-gather.d: Likewise.
+
+	* gas/i386/avx-intel.d: Added missing vpinsrd and removed
+	duplicated vpinsrb instructions.
+	* gas/i386/avx.d: Likewise.
+	* gas/i386/avx.s: Likewise.
+	* gas/i386/ilp32/x86-64-avx-intel.d: Likewise.
+	* gas/i386/ilp32/x86-64-avx.d: Likewise.
+	* gas/i386/x86-64-avx-intel.d: Likewise.
+	* gas/i386/x86-64-avx.d: Likewise.
+	* gas/i386/x86-64-avx.s: Likewise.
+
+2011-08-10  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* gas/mips/micromips@mips5.d: Rename to...
+	* gas/mips/micromips@mips5-fp.d: ... this.
+	* gas/mips/mips5.d: Rename to...
+	* gas/mips/mips5-fp.d: ... this.
+	* gas/mips/mips5.l: Rename to...
+	* gas/mips/mips5-fp.l: ... this.
+	* gas/mips/mips5.s: Rename to...
+	* gas/mips/mips5-fp.s: ... this.
+	* gas/mips/mips.exp: Update accordingly.
+
+2011-08-10  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* gas/mips/mips.exp: Define new "fpisa3", "fpisa4" and "fpisa5"
+	architecture properties adding them to "mips3", "mips4", "mips5"
+	and "mips32r2" architectures.  Use the new properties for the
+	"24k-triple-stores-1", "24k-triple-stores-3", "mips4-fp",
+	"mips5" and "alnv_ps-swap" tests.
+
+2011-08-09  Maciej W. Rozycki  <macro@codesourcery.com>
+            Chao-ying Fu  <fu@mips.com>
+
+	* gas/mips/micromips@mcu.d: New test.
+	* gas/mips/mcu.d: Likewise.
+	* gas/mips/mcu.s: New test source.
+	* gas/mips/mips.exp: Run the new tests.
+
+2011-08-09  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* gas/mips/micromips.d: Update according to changes to enable
+	microMIPS branch swapping.
+	* gas/mips/micromips-trap.d: Likewise.
+	* gas/mips/micromips@jal-svr4pic.d: Likewise.
+	* gas/mips/micromips@loc-swap.d: Likewise.
+	* gas/mips/micromips@loc-swap-dis.d: Likewise.
+
 2011-08-05  David S. Miller  <davem@davemloft.net>
 
 	* gas/sparc/hpcvis3.d: New test.
