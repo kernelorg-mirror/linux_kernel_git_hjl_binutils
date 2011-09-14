@@ -135,6 +135,12 @@ set lto_link_tests {
   {"Build libdummy.a PR ld/12942 (2)"
    "" "-O0"
    {pr12942b.cc} {} "libdummy.a" "c++"}
+  {"Build libpr13183.a"
+   "-T" "-flto -O2"
+   {pr13183a.c} {} "libpr13183.a"}
+  {"Build libdummy.a PR ld/13183"
+   "" "-flto -O2"
+   {pr13183b.c} {} "libdummy.a"}
 }
 
 # Generate input files for complex LTO tests for ELF.
@@ -182,6 +188,9 @@ set lto_link_symbol_tests {
   {"LTO 16b symbol"
    "-O2 -Wl,-e,foo -u bar -nostdlib -flto -fuse-linker-plugin" "-flto"
    {lto-16a.c lto-16b.c} {{"nm" {} "lto-16b.d"}} "lto-16b.exe" "c"}
+  {"PR ld/13183"
+   "-O2 -flto -fuse-linker-plugin tmpdir/pr13183b.o tmpdir/libpr13183.a" ""
+   {dummy.c} {{"nm" {} "pr13183.d"}} "pr13183.exe" "c"}
 }
 
 # LTO run-time tests.
