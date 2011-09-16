@@ -169,6 +169,9 @@ set lto_link_elf_tests {
   {"PR ld/12982"
    "-O2 -flto -fuse-linker-plugin" "-O2 -flto"
    {pr12982.c} {{"readelf" {-l --wide} "pr12982.d"}} "pr12982.exe"}
+  {"PR ld/12975"
+   "-shared -O2 -fPIC -flto -fuse-linker-plugin -nostdlib -Wl,-version-script,pr12975.t" "-O2 -flto"
+   {pr12975.c} {{"readelf" {-s --wide} "pr12975.d"}} "pr12975.so" "c"}
 }
 
 # Check final symbols in executables.
