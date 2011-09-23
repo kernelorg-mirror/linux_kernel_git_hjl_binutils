@@ -1,3 +1,12 @@
+2011-09-23  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/13201
+	* ld-plugin/lto.exp (lto_link_tests): Add a test for PR ld/13201.
+	(lto_run_tests): Likewise.
+
+	* ld-plugin/pr13201.c: New.
+	* ld-plugin/pr13201.out: Likewise.
+
 2011-09-16  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/12975
