@@ -141,6 +141,9 @@ set lto_link_tests {
   {"Build libdummy.a PR ld/13183"
    "" "-flto -O2"
    {pr13183b.c} {} "libdummy.a"}
+  {"Build libdummy.a PR ld/13201"
+   "" "-flto -O2"
+   {pr13201.c} {} "libdummy.a"}
 }
 
 # Generate input files for complex LTO tests for ELF.
@@ -249,6 +252,9 @@ set lto_run_tests {
   {"PR ld/13066"
    "-O2 -flto -fuse-linker-plugin" ""
    {pr13066.cc} "pr13066.exe" "pr13066.out" "" "c++"}
+  {"PR ld/13201"
+   "-O2 -flto -fuse-linker-plugin -Wl,--as-needed tmpdir/pr13201.o -lm" ""
+   {dummy.c} "pr13201.exe" "pr13201.out" "" "c"}
 }
 
 # LTO run-time tests for ELF
