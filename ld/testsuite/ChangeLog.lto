@@ -1,3 +1,15 @@
+2011-10-07  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/13229
+	PR ld/13244
+	* ld-plugin/lto.exp (lto_link_elf_tests): Add tests for PRs
+	ld/13229 and ld/13244.
+
+	* ld-plugin/pr13229.cc: New.
+	* ld-plugin/pr13229.d: Likewise.
+	* ld-plugin/pr13244.c: Likewise.
+	* ld-plugin/pr13244.d: Likewise.
+
 2011-09-23  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/13201
