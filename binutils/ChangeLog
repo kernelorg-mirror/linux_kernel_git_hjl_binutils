@@ -1,3 +1,36 @@
+2011-10-05  DJ Delorie  <dj@redhat.com>
+	    Nick Clifton  <nickc@redhat.com>
+
+	* readelf.c (get_machine_dlags): Add support for RX's PID mode.
+
+2011-10-04  Paul Woegerer  <paul_woegerer@mentor.com>
+	    Carlos O'Donell  <carlos@codesourcery.com>
+
+	* dwarf.c (display_debug_lines_decoded): Index directory_table with
+	directory_index from file_table entry.
+
+2011-09-30  Cary Coutant  <ccoutant@google.com>
+
+	* binutils/dwarf.h (dwarf_section_display_enum): Add missing enum
+	constant.
+
+2011-09-28  Tristan Gingold  <gingold@adacore.com>
+
+	* od-xcoff.c (dump_xcoff32_aout_header): Fix typo.
+
+2011-09-27  Tristan Gingold  <gingold@adacore.com>
+
+	* od-xcoff.c (dump_xcoff32_aout_header): Remove some gettext macros.
+	(dump_xcoff32_sections_header): Likewise.
+	(dump_xcoff32_symbols, dump_xcoff32_relocs): Likewise.
+	(dump_xcoff32_lineno, dump_xcoff32_loader): Likewise.
+	(dump_xcoff32_except): Likewise.
+	(dump_xcoff32_typchk, dump_xcoff32_tbtags): Likewise.
+
+2011-09-27  Tristan Gingold  <gingold@adacore.com>
+
+	* readelf.c (print_ia64_vms_note): Fix xgettext warnings.
+
 2011-09-22  Tristan Gingold  <gingold@adacore.com>
 
 	* NEWS: Add marker for 2.22.
