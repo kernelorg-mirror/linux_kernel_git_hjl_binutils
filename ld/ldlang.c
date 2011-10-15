@@ -8998,62 +8998,17 @@ cmdline_emit_object_only_section (void)
 static const char *
 cmdline_extract_object_only_section (bfd *abfd)
 {
-  asection *sec = abfd->object_only_section;
-  const char *name;
-  int fd;
-  bfd_byte *memhunk = NULL;
-  size_t off, size;
-  const char *err;
+  const char *name = bfd_extract_object_only_section (abfd);
 
-  /* Get a temporary object-only file.  */
-  name = make_temp_file (".obj-only.o");
-
-  /* Open the object-only file.  */
-  fd = open (name, O_WRONLY | O_BINARY);
-  if (fd < 0)
-    {
-      bfd_set_error (bfd_error_system_call);
-      einfo (_("%P%F:%s: cannot open object-only output: %E"), name);
-    }
-
-  if (!bfd_get_full_section_contents (abfd, sec, &memhunk))
-    {
-      err = bfd_errmsg (bfd_get_error ());
-      goto loser;
-    }
-
-  off = 0;
-  size = sec->size;
-  while (off != size)
-    {
-      ssize_t written;
-
-      written = write (fd, memhunk + off, size - off);
-      if (written < 0)
-	{
-	  bfd_set_error (bfd_error_system_call);
-	  einfo (_("%P%F:%s: write failed on object-only output: %E"),
-		 name);
-	}
-
-      off += written;
-    }
-
-  free (memhunk);
-
-  close (fd);
+  if (name == NULL)
+    einfo (_("%P%F: cannot extract object-only section from %B: %E"),
+	   abfd);
 
   /* It should be removed after it is done.  */
   cmdline_list_append (&cmdline_temp_object_only_list,
 		       cmdline_is_file_enum, (void *) name);
 
   return name;
-
-loser:
-  einfo (_("%P%F: failed to extract object-only section: %s\n"),
-	 err);
-
-  return NULL;
 }
 
 /* Check and handle the object-only section.   */
