@@ -1,5 +1,12 @@
 2011-10-16  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* plugin.c (add_symbols): Call
+	bfd_plugin_get_symbols_in_object_only.
+	(bfd_plugin_get_symtab_upper_bound): Don't call
+	bfd_plugin_get_symbols_in_object_only.
+
+2011-10-16  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* plugin.c (bfd_plugin_get_symbols_in_object_only): Optimized.
 
 2011-10-16  H.J. Lu  <hongjiu.lu@intel.com>
