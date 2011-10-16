@@ -1,5 +1,9 @@
 2011-10-16  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* plugin.c (bfd_plugin_get_symbols_in_object_only): Optimized.
+
+2011-10-16  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* plugin.c (bfd_plugin_get_symbols_in_object_only): Properly
 	remove the object only section file.
 

@@ -452,32 +452,24 @@ bfd_plugin_get_symbols_in_object_only (bfd *abfd)
       flagword flags = object_only_syms[i]->flags;
       asymbol *s;
       if (bfd_is_com_section (sec))
-	{
-	  s = bfd_alloc (abfd, sizeof (asymbol)); 
-	  s->section = &bfd_plugin_fake_common_section;
-	}
+	sec = &bfd_plugin_fake_common_section;
       else if (bfd_is_und_section (sec))
-	{
-	  s = bfd_alloc (abfd, sizeof (asymbol)); 
-	  s->section = bfd_und_section_ptr;
-	}
+	;
       else if ((flags & (BSF_GLOBAL | BSF_WEAK | BSF_GNU_UNIQUE)) != 0)
-	{
-	  s = bfd_alloc (abfd, sizeof (asymbol)); 
-	  s->section = &bfd_plugin_fake_text_section;
-	}
+	sec = &bfd_plugin_fake_text_section;
       else
 	continue;
 
+      s = bfd_alloc (abfd, sizeof (asymbol)); 
       BFD_ASSERT (s);
-      added_syms[added_nsyms] = s;
+      added_syms[added_nsyms++] = s;
 
+      s->section = sec;
       s->the_bfd = abfd;
       s->name = xstrdup (object_only_syms[i]->name);
       s->value = 0;
       s->flags = flags;
       s->udata.p = NULL;
-      added_nsyms++;
     }
 
   plugin_data->object_only_syms = added_syms;
