@@ -1,3 +1,8 @@
+2011-10-16  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* plugin.c (bfd_plugin_get_symbols_in_object_only): Properly
+	remove the object only section file.
+
 2011-10-15  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/13298

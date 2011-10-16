@@ -435,10 +435,7 @@ bfd_plugin_get_symbols_in_object_only (bfd *abfd)
 	  (_("%B: failed to get symbol table in object only section: %s"),
 	   abfd, bfd_errmsg (bfd_get_error ()));
 
-quit:
-      unlink (nbfd->filename);
-      bfd_close (nbfd);
-      return;
+      goto quit;
     }
 
   object_only_syms = (asymbol **) bfd_malloc (storage);
@@ -488,9 +485,10 @@ quit:
 
   free (object_only_syms);
 
-  /* Remove and close the object only section file.  */
-  unlink (nbfd->filename);
+quit:
+  /* Close and remove the object only section file.  */
   bfd_close (nbfd);
+  unlink (object_only_file);
 }
 
 static long
