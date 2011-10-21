@@ -1,3 +1,10 @@
+2011-10-21  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR ld/13287
+	* ld-plugin/lto.exp (lto_link_tests): Add a test for PR ld/13287.
+
+	* ld-plugin/pr13287.cc: New.
+
 2011-10-07  H.J. Lu  <hongjiu.lu@intel.com>
 
 	PR ld/13229
