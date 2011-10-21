@@ -144,6 +144,9 @@ set lto_link_tests {
   {"Build libdummy.a PR ld/13201"
    "" "-flto -O2"
    {pr13201.c} {} "libdummy.a"}
+  {"PR ld/13287"
+   "-flto -fuse-linker-plugin -Wl,--as-needed" "-flto"
+   {pr13287.cc} {} "pr13287.exe" "c++"}
 }
 
 # Generate input files for complex LTO tests for ELF.
