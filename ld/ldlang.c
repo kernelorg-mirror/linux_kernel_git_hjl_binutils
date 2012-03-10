@@ -8862,7 +8862,7 @@ cmdline_emit_object_only_section (void)
 
   /* Call cmdline_on_object_only_archive_list_p to check which member
      should be loaded.  */
-  whole_archive = TRUE;
+  input_flags.whole_archive = TRUE;
 
   /* Set it to avoid adding more to cmdline lists.  */
   link_info.emitting_gnu_object_only = TRUE;
