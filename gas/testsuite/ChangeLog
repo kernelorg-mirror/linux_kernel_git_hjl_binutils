@@ -1,3 +1,174 @@
+2012-05-25  Alan Modra  <amodra@gmail.com>
+
+	* gas/lns/lns-big-delta.s: Add nops.
+	* gas/lns/lns-big-delta.d: Update.
+
+2012-05-19  Alan Modra  <amodra@gmail.com>
+
+	* gas/tic6x/unwind-1.d: Update for readelf changes.
+	* gas/tic6x/unwind-2.d: Likewise.
+	* gas/tic6x/unwind-3.d: Likewise.
+
+2012-05-17  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* gas/all/weakref1.d: Expect addend as signed.
+	* gas/arm/pic_vxworks.d: Likewise.
+	* gas/arm/wince.d: Likewise.
+	* gas/h8300/h8300.exp: Likewise.
+	* gas/i386/sub.d: Likewise.
+	* gas/mips/ecoff@ld.d: Likewise.
+	* gas/mips/ecoff@sd.d: Likewise.
+	* gas/mips/l_d-n32.d: Likewise.
+	* gas/mips/l_d-n64.d: Likewise.
+	* gas/mips/l_d.d: Likewise.
+	* gas/mips/ld-n32.d: Likewise.
+	* gas/mips/ld-n64.d: Likewise.
+	* gas/mips/ld.d: Likewise.
+	* gas/mips/mips1@l_d.d: Likewise.
+	* gas/mips/mips1@ld-forward.d: Likewise.
+	* gas/mips/mips1@ld.d: Likewise.
+	* gas/mips/mips1@s_d.d: Likewise.
+	* gas/mips/s_d-n32.d: Likewise.
+	* gas/mips/s_d-n64.d: Likewise.
+	* gas/mips/s_d.d: Likewise.
+	* gas/mips/sd-n32.d: Likewise.
+	* gas/mips/sd-n64.d: Likewise.
+	* gas/mips/sd.d: Likewise.
+	* gas/mmix/bz-c.d: Likewise.
+	* gas/mmix/geta-c.d: Likewise.
+	* gas/mmix/jump-c.d: Likewise.
+	* gas/mmix/pushj-c.d: Likewise.
+	* gas/mmix/pushj-cs.d: Likewise.
+	* gas/mmix/reloc16-n.d: Likewise.
+	* gas/mmix/reloc16-r.d: Likewise.
+	* gas/mmix/reloc16.d: Likewise.
+	* gas/mmix/reloc8-r.d: Likewise.
+	* gas/mmix/reloc8.d: Likewise.
+	* gas/mmix/relocxrn.d: Likewise.
+	* gas/sh/sh64/case-1.d: Likewise.
+	* gas/sh/sh64/mix-1.d: Likewise.
+	* gas/sh/sh64/pt32-1.d: Likewise.
+	* gas/sh/sh64/pt64-1.d: Likewise.
+	* gas/sh/sh64/pt64-32-2.d: Likewise.
+	* gas/sh/sh64/rel32-2.d: Likewise.
+	* gas/sh/sh64/rel32-4.d: Likewise.
+	* gas/sh/sh64/rel64-2.d: Likewise.
+	* gas/sh/sh64/rel64-4.d: Likewise.
+	* gas/tic6x/data-reloc.d: Likewise.
+	* gas/tic6x/pcr-relocs.d: Likewise.
+	* gas/xstormy16/allinsn.d: Likewise.
+	* gas/xstormy16/reloc-1.d: Likewise.
+	* gas/xstormy16/reloc-2.d: Likewise.
+
+2012-05-17  Alan Modra  <amodra@gmail.com>
+
+	* gas/elf/dwarf2-1.d: Update.
+	* gas/elf/dwarf2-2.d: Update.
+	* gas/i386/dw2-compress-1.d: Update.
+
+2012-05-17  Alan Modra  <amodra@gmail.com>
+
+	* gas/ppc/vle.d: Pass -a32 to assembler.
+	* gas/ppc/vle-reloc.d: Likewise.
+	* gas/ppc/vle-simple-1.d: Likewise, also match wider addresses.
+	* gas/ppc/vle-simple-2.d: Likewise.
+	* gas/ppc/vle-simple-3.d: Likewise.
+	* gas/ppc/vle-simple-4.d: Likewise.
+	* gas/ppc/vle-simple-5.d: Likewise.
+	* gas/ppc/vle-simple-6.d: Likewise.
+
+2012-05-16  Meador Inge  <meadori@codesourcery.com>
+
+	* gas/arm/stm-ldm.d: STMFD/LDMIA sp!, {reg} don't disassemble to
+	PUSH/POP {reg} any longer.  Some new test cases have been added as well.
+	* gas/arm/stm-ldm.s: Likewise.
+
+2012-05-15  James Murray <jsm@jsm-net.demon.co.uk>
+
+	* gas/m68hc11/insns9s12x.s: New
+	* gas/m68hc11/insns9s12x.d: New
+	* gas/m68hc11/hexprefix.s: New
+	* gas/m68hc11/hexprefix.d: New
+	* gas/m68hc11/9s12x-exg-sex-tfr.s: New
+	* gas/m68hc11/9s12x-exg-sex-tfr.d: New
+	* gas/m68hc11/insns9s12xg.s: New
+	* gas/m68hc11/insns9s12xg.d: New
+	* gas/m68hc11/9s12x-mov.s: New
+	* gas/m68hc11/9s12x-mov.d: New
+	* gas/m68hc11/m68hc11.exp: Updated
+	* gas/m68hc11/*.d: Brought in line with changed objdump output.
+	* gas/all/gas.exp: XFAIL all hc11/12 targets for redef2,3.
+	* gas/elf/elf.exp: XFAIL all hc11/12 targets for redef.
+
+2012-05-14  Catherine Moore  <clm@codesourcery.com>
+	    Maciej W. Rozycki  <macro@codesourcery.com>
+	    Rhonda Wittels  <rhonda@codesourcery.com>
+
+	* gas/ppc/ppc.exp: Run new tests.
+	* gas/ppc/vle-reloc.d: New test.
+	* gas/ppc/vle-reloc.s: New test.
+	* gas/ppc/vle-simple-1.d: New test.
+	* gas/ppc/vle-simple-1.s: New test.
+	* gas/ppc/vle-simple-2.d: New test.
+	* gas/ppc/vle-simple-2.s: New test.
+	* gas/ppc/vle-simple-3.d: New test.
+	* gas/ppc/vle-simple-3.s: New test.
+	* gas/ppc/vle-simple-4.d: New test.
+	* gas/ppc/vle-simple-4.s: New test.
+	* gas/ppc/vle-simple-5.d: New test.
+	* gas/ppc/vle-simple-5.s: New test.
+	* gas/ppc/vle-simple-6.d: New test.
+	* gas/ppc/vle-simple-6.s: New test.
+	* gas/ppc/vle.d: New test.
+	* gas/ppc/vle.s: New test.
+
+2012-05-14  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* gas/cris/rd-pic-1.d: Expect addend as signed.
+	* gas/cris/rd-tls-1.d: Likewise.
+	* gas/cris/rd-tls-2.d: Likewise.
+
+2012-05-13  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* gas/all/fwdexp.d: Expect addend as signed.
+	* gas/alpha/elf-reloc-1.d: Likewise.
+	* gas/i386/mixed-mode-reloc64.d: Likewise.
+	* gas/i386/reloc64.d: Likewise.
+	* gas/i386/ilp32/mixed-mode-reloc64.d: Expect addend as signed.
+	* gas/i386/ilp32/reloc64.d: Likewise.
+	* gas/ia64/pcrel.d: Likewise.
+	* gas/mips/branch-misc-2-64.d: Likewise.
+	* gas/mips/branch-misc-2pic-64.d: Likewise.
+	* gas/mips/branch-misc-4-64.d: Likewise.
+	* gas/mips/ldstla-n64-sym32.d: Likewise.
+	* gas/mips/micromips@branch-misc-2-64.d: Likewise.
+	* gas/mips/micromips@branch-misc-2pic-64.d: Likewise.
+	* gas/mips/micromips@branch-misc-4-64.d: Likewise.
+	* gas/mips/mips16-hilo-n32.d: Likewise.
+	* gas/ppc/astest.d: Likewise.
+	* gas/ppc/astest2.d: Likewise.
+	* gas/ppc/astest2_64.d: Likewise.
+	* gas/ppc/astest64.d: Likewise.
+	* gas/ppc/test1elf32.d: Likewise.
+	* gas/ppc/test1elf64.d: Likewise.
+	* gas/sparc/reloc64.d: Likewise.
+
+2012-05-12  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* gas/mips/elf-rel10.d: Updated.
+	* gas/mips/elf-rel22.d: Likewise.
+	* gas/mmix/comment-1.d: Likewise.
+
+2012-05-12  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* gas/i386/ilp32/ilp32.exp: Don't run reloc64-inval.
+
+	* gas/i386/ilp32/reloc64.s: Add test for -4294967295 addend.
+	* gas/i386/ilp32/reloc64.d: Updated.
+
+	* gas/i386/ilp32/reloc64-inval.l: Removed.
+	* gas/i386/ilp32/reloc64-inval.s: Likewise.
+
 2012-05-09  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* gas/i386/ilp32/ilp32.exp: Run reloc64-inval.
