@@ -275,12 +275,13 @@ add_symbols (void * handle,
   plugin_data->nsyms = nsyms;
   plugin_data->syms = syms;
 
+  abfd->tdata.plugin_data = plugin_data;
+
   bfd_plugin_get_symbols_in_object_only (abfd);
 
   if ((nsyms + plugin_data->object_only_nsyms) != 0)
     abfd->flags |= HAS_SYMS;
 
-  abfd->tdata.plugin_data = plugin_data;
   return LDPS_OK;
 }
 
