@@ -1,3 +1,42 @@
+2012-06-22  Roland McGrath  <mcgrathr@google.com>
+
+	* gas/i386/rep-ret.d: New file.
+	* gas/i386/rep-ret.s: New file.
+	* gas/i386/i386.exp: Add the new test.
+
+	* gas/i386/rep-bsf.d: New file.
+	* gas/i386/rep-bsf.s: New file.
+	* gas/i386/i386.exp: Add the new test.
+
+2012-06-13  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* gas/i386/ilp32/x86-64-dc_a.d: New.
+	* gas/i386/ilp32/x86-64-dc_a.s: Likewise.
+
+2012-06-11  Andreas Schwab  <schwab@linux-m68k.org>
+
+	* gas/ppc/e500mc.d: Update.
+	* gas/ppc/476.d: Update.
+
+2012-06-07  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* gas/all/gas.exp: Don't run rept.
+
+	* gas/all/rept.d: Moved to ...
+	* gas/i386/rept.d: Here.
+	* gas/all/rept.s: Moved to ...
+	* gas/i386/rept.s: Here.
+
+	* gas/i386/i386.exp: Run rept.
+
+2012-06-07  H.J. Lu  <hongjiu.lu@intel.com>
+
+	PR gas/14201
+	* gas/all/gas.exp: Run rept.
+
+	* gas/all/rept.d: New file.
+	* gas/all/rept.s: Likewise.
+
 2012-05-29  Roland McGrath  <mcgrathr@google.com>
 
 	* gas/i386/bundle-bad.s: Remove nested .bundle_lock case.
