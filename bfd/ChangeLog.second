@@ -1,5 +1,10 @@
 2012-06-30  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* elf.c (swap_out_syms): Output undefined secondary symbols
+	as weak.
+
+2012-06-30  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* elflink.c (_bfd_elf_merge_symbol): Allow overriding secondary
 	symbols.
 	(elf_link_add_object_symbols): Treat secondary symbols as weak
