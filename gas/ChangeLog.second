@@ -1,5 +1,10 @@
 2012-06-30  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* config/obj-elf.c (elf_frob_symbol): Handle secondary symbol
+	for .symver.  Also remove the unused secondary symbol.
+
+2012-06-30  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* symbols.c (S_IS_SECONDARY): New.
 	(S_SET_SECONDARY): Likewise.
 	(S_FORCE_RELOC): Handle BSF_SECONDARY like BSF_WEAK.
