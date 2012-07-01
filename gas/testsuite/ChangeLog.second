@@ -6,8 +6,10 @@
 	* gas/elf/common4.d: Likewise.
 	* gas/elf/common4.l: Likewise.
 	* gas/elf/common4.s: Likewise.
+	* gas/elf/secondary.e: Likewise.
+	* gas/elf/secondary.s: Likewise.
 
-	* gas/elf/elf.exp: Run common3 and common4.
+	* gas/elf/elf.exp: Run common3, common4 and secondary.
 
 	* gas/elf/type.s: Add .secondary tests.
 	* gas/elf/type.e: Updated.

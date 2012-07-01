@@ -191,6 +191,8 @@ if { [is_elf_format] } then {
     run_dump_test "common3"
     run_dump_test "common4"
 
+    run_elf_list_test "secondary" "" "" "-s" "| grep \"secondary_\""
+
 load_lib gas-dg.exp
 dg-init
 dg-runtest [lsort [glob -nocomplain $srcdir/$subdir/err-*.s $srcdir/$subdir/warn-*.s]] "" ""
