@@ -48,6 +48,12 @@ set build_tests {
   {"Build secondary2.so"
    "-Wl,-z,secondary -shared" "-fPIC"
    {secondary.c} {{readelf {--dyn-syms} secondary2.rd}} "secondary2.so"}
+  {"Build libfoo.so"
+   "-shared" "-fPIC"
+   {secondary-foo.c} {} "libfoo.so"}
+  {"Build secondary-main with secondary.o"
+   "-Wl,-z,secondary tmpdir/secondary.o tmpdir/libfoo.so" ""
+   {secondary-main.c} {{readelf {--dyn-syms} secondary1.rd}} "secondary"}
   {"Build library1.so"
    "-shared" "-fPIC -DSHARED"
    {library1.c} {} "library1.so"}
@@ -66,34 +72,34 @@ run_cc_link_tests $build_tests
 
 set run_tests {
     {"Run secondary-main with secondary.o"
-     "tmpdir/secondary.o" ""
+     "tmpdir/secondary.o tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary1" "secondary1.out"}
     {"Run secondary-main with secondary1.so"
-     "tmpdir/secondary1.so" ""
+     "tmpdir/secondary1.so tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary2" "secondary1.out"}
     {"Run secondary-main with secondary.o library1.o"
-     "tmpdir/secondary.o tmpdir/secondary.o tmpdir/library1.o" ""
+     "tmpdir/secondary.o tmpdir/secondary.o tmpdir/library1.o tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary3" "library1.out"}
     {"Run secondary-main with library1.o secondary.o"
-     "tmpdir/library1.o tmpdir/secondary.o tmpdir/secondary.o" ""
+     "tmpdir/library1.o tmpdir/secondary.o tmpdir/secondary.o tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary4" "library1.out"}
     {"Run secondary-main with secondary.o library2.o"
-     "tmpdir/secondary.o tmpdir/library2.o" ""
+     "tmpdir/secondary.o tmpdir/library2.o tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary5" "library2.out"}
     {"Run secondary-main with library2.o secondary.o"
-     "tmpdir/library2.o tmpdir/secondary.o" ""
+     "tmpdir/library2.o tmpdir/secondary.o tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary6" "library2.out"}
     {"Run secondary-main with secondary.o library1.so"
-     "tmpdir/secondary.o tmpdir/library1.so" ""
+     "tmpdir/secondary.o tmpdir/library1.so tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary7" "library3.out"}
     {"Run secondary-main with library1.so secondary.o"
-     "tmpdir/library1.so tmpdir/secondary.o" ""
+     "tmpdir/library1.so tmpdir/secondary.o tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary8" "library3.out"}
     {"Run secondary-main with secondary.o library2.so"
-     "tmpdir/secondary.o tmpdir/library2.so" ""
+     "tmpdir/secondary.o tmpdir/library2.so tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary9" "library4.out"}
     {"Run secondary-main with library2.so secondary.o"
-     "tmpdir/library2.so tmpdir/secondary.o" ""
+     "tmpdir/library2.so tmpdir/secondary.o tmpdir/libfoo.so" ""
      {secondary-main.c} "secondary10" "library4.out"}
 }
 

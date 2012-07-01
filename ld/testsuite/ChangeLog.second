@@ -6,6 +6,7 @@
 	* ld-elf/library2.out: Likewise.
 	* ld-elf/library3.out: Likewise.
 	* ld-elf/library4.out: Likewise.
+	* ld-elf/secondary-foo.c: Likewise.
 	* ld-elf/secondary-main.c: Likewise.
 	* ld-elf/secondary.c: Likewise.
 	* ld-elf/secondary.exp: Likewise.

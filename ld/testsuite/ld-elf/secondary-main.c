@@ -1,8 +1,8 @@
-extern void bar (void);
+extern void foo (void);
 
 int
 main (void)
 {
-  bar ();
+  foo ();
   return 0;
 }
