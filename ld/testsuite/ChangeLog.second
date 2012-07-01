@@ -9,4 +9,7 @@
 	* ld-elf/secondary-main.c: Likewise.
 	* ld-elf/secondary.c: Likewise.
 	* ld-elf/secondary.exp: Likewise.
+	* ld-elf/secondary.rd: Likewise.
 	* ld-elf/secondary1.out: Likewise.
+	* ld-elf/secondary1.rd: Likewise.
+	* ld-elf/secondary2.rd: Likewise.
