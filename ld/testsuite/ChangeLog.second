@@ -14,3 +14,8 @@
 	* ld-elf/secondary1.out: Likewise.
 	* ld-elf/secondary1.rd: Likewise.
 	* ld-elf/secondary2.rd: Likewise.
+	* ld-elf/secondary3.rd: Likewise.
+	* ld-elf/secondary3a.s: Likewise.
+	* ld-elf/secondary3b.s: Likewise.
+	* ld-elf/secondary4.rd: Likewise.
+	* ld-elf/secondary4.s: Likewise.
