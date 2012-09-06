@@ -1,4 +1,4 @@
-2012-06-30  H.J. Lu  <hongjiu.lu@intel.com>
+2012-09-05  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* gas/elf/common3.d: New file.
 	* gas/elf/common3.l: Likewise.
@@ -6,10 +6,13 @@
 	* gas/elf/common4.d: Likewise.
 	* gas/elf/common4.l: Likewise.
 	* gas/elf/common4.s: Likewise.
-	* gas/elf/secondary.e: Likewise.
-	* gas/elf/secondary.s: Likewise.
+	* gas/elf/secondary1.e: Likewise.
+	* gas/elf/secondary1.s: Likewise.
+	* gas/elf/secondary2.e: Likewise.
+	* gas/elf/secondary2.s: Likewise.
 
-	* gas/elf/elf.exp: Run common3, common4 and secondary.
+	* gas/elf/elf.exp: Run common3, common4, secondary1 and
+	secondary2.
 
 	* gas/elf/type.s: Add .secondary tests.
 	* gas/elf/type.e: Updated.

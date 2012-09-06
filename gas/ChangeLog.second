@@ -1,3 +1,8 @@
+2012-09-05  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* config/obj-elf.c (obj_elf_weak): Don't set symbol weak on
+	secondary symbol.
+
 2012-06-30  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* config/obj-elf.c (elf_frob_symbol): Handle secondary symbol
