@@ -1,4 +1,4 @@
-2012-06-30  H.J. Lu  <hongjiu.lu@intel.com>
+2012-09-06  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ld-elf/library1.c: New file.
 	* ld-elf/library1.out: Likewise.
@@ -6,6 +6,8 @@
 	* ld-elf/library2.out: Likewise.
 	* ld-elf/library3.out: Likewise.
 	* ld-elf/library4.out: Likewise.
+	* ld-elf/library5a.c: Likewise.
+	* ld-elf/library5b.c: Likewise.
 	* ld-elf/secondary-foo.c: Likewise.
 	* ld-elf/secondary-main.c: Likewise.
 	* ld-elf/secondary.c: Likewise.
@@ -19,3 +21,5 @@
 	* ld-elf/secondary3b.s: Likewise.
 	* ld-elf/secondary4.rd: Likewise.
 	* ld-elf/secondary4.s: Likewise.
+	* ld-elf/secondary5.c: Likewise.
+	* ld-elf/secondary5.out: Likewise.

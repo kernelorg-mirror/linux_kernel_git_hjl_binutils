@@ -1,3 +1,12 @@
+2012-09-06  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* elflink.c (is_global_data_symbol_definition): Add an argument
+	to ignore secondary symbols.
+	(elf_link_is_defined_archive_symbol): Likewise and pass it to
+	is_global_data_symbol_definition.
+	(elf_link_add_archive_symbols): Ignore another secondary
+	definition.
+
 2012-06-30  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* elflink.c (elf_link_output_extsym): Generate STB_SECONDARY
