@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 asm (".secondary bar");
-asm (".secondary weak");
+asm (".weak bar");
 
 void
 bar (void)
