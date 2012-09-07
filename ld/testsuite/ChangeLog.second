@@ -8,6 +8,12 @@
 	* ld-elf/library4.out: Likewise.
 	* ld-elf/library5a.c: Likewise.
 	* ld-elf/library5b.c: Likewise.
+	* ld-elf/library6a.c: Likewise.
+	* ld-elf/library6b.c: Likewise.
+	* ld-elf/library6c.c: Likewise.
+	* ld-elf/library7a.c: Likewise.
+	* ld-elf/library7b.c: Likewise.
+	* ld-elf/library7c.c: Likewise.
 	* ld-elf/secondary-foo.c: Likewise.
 	* ld-elf/secondary-main.c: Likewise.
 	* ld-elf/secondary.c: Likewise.
@@ -23,3 +29,7 @@
 	* ld-elf/secondary4.s: Likewise.
 	* ld-elf/secondary5.c: Likewise.
 	* ld-elf/secondary5.out: Likewise.
+	* ld-elf/secondary6.c: Likewise.
+	* ld-elf/secondary6.out: Likewise.
+	* ld-elf/secondary7.c: Likewise.
+	* ld-elf/secondary7.out: Likewise.
