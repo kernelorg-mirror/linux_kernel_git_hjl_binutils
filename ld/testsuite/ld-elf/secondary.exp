@@ -43,16 +43,16 @@ set build_tests {
    "-r -nostdlib" ""
    {secondary.c} {{readelf {-s} secondary.rd}} "secondary1.o"}
   {"Build secondary1.so"
-   "-shared" "-fPIC"
+   "-Wl,-z,nosecondary -shared" "-fPIC"
    {secondary.c} {{readelf {--dyn-syms} secondary1.rd}} "secondary1.so"}
   {"Build secondary2.so"
-   "-Wl,-z,secondary -shared" "-fPIC"
+   "-shared" "-fPIC"
    {secondary.c} {{readelf {--dyn-syms} secondary2.rd}} "secondary2.so"}
   {"Build libfoo.so"
    "-shared" "-fPIC"
    {secondary-foo.c} {} "libfoo.so"}
   {"Build secondary-main with secondary.o"
-   "-Wl,-z,secondary tmpdir/secondary.o tmpdir/libfoo.so" ""
+   "tmpdir/secondary.o tmpdir/libfoo.so" ""
    {secondary-main.c} {{readelf {--dyn-syms} secondary1.rd}} "secondary"}
   {"Build library1.so"
    "-shared" "-fPIC -DSHARED"
