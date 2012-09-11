@@ -932,7 +932,8 @@ _bfd_elf_mark_dynamic_def_weak (struct elf_link_hash_entry *h,
    SIZE_CHANGE_OK if it is OK for the size to change.  By OK to
    change, we mean that we shouldn't warn if the type or size does
    change.  We set POLD_ALIGNMENT if an old common symbol in a dynamic
-   object is overridden by a regular object.  */
+   object is overridden by a regular object.  If OLDSECONARY is TRUE,
+   the old definion is a secondary symbol.  */
 
 bfd_boolean
 _bfd_elf_merge_symbol (bfd *abfd,
@@ -942,6 +943,7 @@ _bfd_elf_merge_symbol (bfd *abfd,
 		       asection **psec,
 		       bfd_vma *pvalue,
 		       unsigned int *pold_alignment,
+		       bfd_boolean oldsecondary,
 		       struct elf_link_hash_entry **sym_hash,
 		       bfd_boolean *skip,
 		       bfd_boolean *override,
@@ -955,7 +957,7 @@ _bfd_elf_merge_symbol (bfd *abfd,
   int bind;
   bfd *oldbfd;
   bfd_boolean newdyn, olddyn, olddef, newdef, newdyncommon, olddyncommon;
-  bfd_boolean newweak, oldweak, newfunc, oldfunc, weakbind, oldsecondary;
+  bfd_boolean newweak, oldweak, newfunc, oldfunc, weakbind;
   const struct elf_backend_data *bed;
 
   *skip = FALSE;
@@ -1039,14 +1041,17 @@ _bfd_elf_merge_symbol (bfd *abfd,
       break;
     }
 
-  oldsecondary = h->root.secondary != 0;
+  /* Set OLDSECONADRY if it isn't TRUE.  */
+  if (!oldsecondary)
+    oldsecondary = h->root.secondary != 0;
 
   /* Treat secondary symbols as weak symbols.  */
   weakbind = bind == STB_WEAK || bind == STB_SECONDARY;
 
   /* Differentiate strong and weak symbols.  */
   newweak = weakbind;
-  oldweak = (h->root.type == bfd_link_hash_defweak
+  oldweak = (oldsecondary
+	     || h->root.type == bfd_link_hash_defweak
 	     || h->root.type == bfd_link_hash_undefweak);
 
   /* In cases involving weak versioned symbols, we may wind up trying
@@ -1295,7 +1300,7 @@ _bfd_elf_merge_symbol (bfd *abfd,
 
   if (newdef && !newdyn && olddyn)
     newweak = FALSE;
-  if (olddef && newdyn)
+  if (olddef && newdyn && !oldsecondary)
     oldweak = FALSE;
 
   /* Allow changes between different types of function symbol.  */
@@ -1605,8 +1610,8 @@ _bfd_elf_merge_symbol (bfd *abfd,
 
 /* This function is called to create an indirect symbol from the
    default for the symbol with the default version if needed. The
-   symbol is described by H, NAME, SYM, PSEC, VALUE, and OVERRIDE.  We
-   set DYNSYM if the new indirect symbol is dynamic.  */
+   symbol is described by H, NAME, SYM, PSEC, VALUE, OVERRIDE and
+   OLDSECONDARY.  We set DYNSYM if the new indirect symbol is dynamic.  */
 
 static bfd_boolean
 _bfd_elf_add_default_symbol (bfd *abfd,
@@ -1616,6 +1621,7 @@ _bfd_elf_add_default_symbol (bfd *abfd,
 			     Elf_Internal_Sym *sym,
 			     asection **psec,
 			     bfd_vma *value,
+			     bfd_boolean oldsecondary,
 			     bfd_boolean *dynsym,
 			     bfd_boolean override)
 {
@@ -1677,7 +1683,7 @@ _bfd_elf_add_default_symbol (bfd *abfd,
   size_change_ok = FALSE;
   sec = *psec;
   if (!_bfd_elf_merge_symbol (abfd, info, shortname, sym, &sec, value,
-			      NULL, &hi, &skip, &override,
+			      NULL, oldsecondary, &hi, &skip, &override,
 			      &type_change_ok, &size_change_ok))
     return FALSE;
 
@@ -1786,7 +1792,7 @@ nondefault:
   size_change_ok = FALSE;
   sec = *psec;
   if (!_bfd_elf_merge_symbol (abfd, info, shortname, sym, &sec, value,
-			      NULL, &hi, &skip, &override,
+			      NULL, oldsecondary, &hi, &skip, &override,
 			      &type_change_ok, &size_change_ok))
     return FALSE;
 
@@ -3899,7 +3905,7 @@ error_free_dyn:
       unsigned int old_alignment;
       bfd *old_bfd;
       bfd * undef_bfd = NULL;
-      unsigned int secondary;
+      bfd_boolean oldsecondary;
 
       override = FALSE;
 
@@ -4175,8 +4181,8 @@ error_free_dyn:
 		undef_bfd = h->root.u.undef.abfd;
 	    }
 
-	  if (!_bfd_elf_merge_symbol (abfd, info, name, isym, &sec,
-				      &value, &old_alignment,
+	  if (!_bfd_elf_merge_symbol (abfd, info, name, isym, &sec, 
+				      &value, &old_alignment, FALSE,
 				      sym_hash, &skip, &override,
 				      &type_change_ok, &size_change_ok))
 	    goto error_free_vers;
@@ -4221,10 +4227,10 @@ error_free_dyn:
 	    h->verinfo.verdef = &elf_tdata (abfd)->verdef[vernum - 1];
 
 	  /* Remember if the old definition is secondary.  */
-	  secondary = h->root.secondary;
+	  oldsecondary = h->root.secondary != 0;
 	}
       else
-	secondary = 0;
+	oldsecondary = FALSE;
 
       if (! (_bfd_generic_link_add_one_symbol
 	     (info, abfd, name, flags, sec, value, NULL, FALSE, bed->collect,
@@ -4449,9 +4455,9 @@ error_free_dyn:
 		  h->dynamic_def = 1;
 		  hi->def_dynamic = 1;
 		  hi->dynamic_def = 1;
-		  /* Dynamic definition overrides regular secondary
+		  /* Dynamic definition overrides regular old secondary
 		     definition.  */
-		  if (secondary)
+		  if (oldsecondary)
 		    {
 		      h->def_regular = 0;
 		      hi->def_regular = 0;
@@ -4484,8 +4490,8 @@ error_free_dyn:
 	     the default name.  */
 	  if (definition || h->root.type == bfd_link_hash_common)
 	    if (!_bfd_elf_add_default_symbol (abfd, info, h, name, isym,
-					      &sec, &value, &dynsym,
-					      override))
+					      &sec, &value, oldsecondary,
+					      &dynsym, override))
 	      goto error_free_vers;
 
 	  if (definition && !dynamic)
