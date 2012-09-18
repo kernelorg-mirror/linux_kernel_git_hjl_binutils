@@ -1,3 +1,46 @@
+2012-09-15  Jiong Wang  <jiwang@tilera.com>
+
+	* tilegx.cc: New file.
+	* Makefile.am (TARGETSOURCES): Add tilegx.cc
+	(ALL_TARGETOBJS): Add tilegx.$(OBJEXT)
+	* configure.tgt: Add entries for tilegx*.
+	* configure.ac: Likewise.
+	* Makefile.in: Rebuild.
+	* configure: Likewise.
+	* testsuite/icf_safe_test.sh (arch_specific_safe_fold): Handle
+	tilegx.
+
+2012-09-13  Alan Modra  <amodra@gmail.com>
+
+	* target-reloc.h (scan_relocs): Call scan.local for relocs
+	against symbols in discarded sections.  Pass is_discarded
+	param.
+	* arm.cc, * i386.cc, * sparc.cc, * x86_64.cc (Target_*::Scan::local):
+	Add is_discarded param.
+	* powerpc (Target_powerpc::Scan::local): Likewise.  Use
+	is_discarded to flag opd entry as discarded.  Don't emit dyn
+	relocs on such entries.
+	(Target_powerpc::Scan::global): Similarly detect and handle
+	such opd entries.
+	(Powerpc_relobj): Replace opd_ent_shndx_ and opd_ent_off_ with
+	opd_ent_.  Update all uses.
+	(Powerpc_relobj::get_opd_discard, set_opd_discard): New functions.
+	(Target_powerpc::relocate_section): Zero out discarded opd
+	entry relocs.
+
+2012-09-12  Ian Lance Taylor  <iant@google.com>
+
+	PR gold/14570
+	* output.cc: Rename Output_data_got template parameter from size
+	to got_size for all functions.  Compile all variants of
+	Output_data_got.
+	(Output_data_got::Got_entry::write): Correct use of size for
+	symbol value.  Use local_is_tls rather than casting to
+	Sized_relobj_file.
+	* object.h (class Object): Add local_is_tls and do_local_is_tls.
+	(class Sized_relobj_file): Add do_local_is_tls.
+	* incremental.h (class Sized_relobj_incr): Add do_local_is_tls.
+
 2012-09-11  Alan Modra  <amodra@gmail.com>
 
 	PR gold/14566
