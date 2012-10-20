@@ -1,3 +1,7 @@
+2012-10-20  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld-plugin/lto.exp: Update expected error message.
+
 2012-06-24  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* lib/ld-lib.exp (check_lto_available): Test the new linker to
