@@ -6735,7 +6735,7 @@ lang_process (void)
 	    }
 	}
 
-      if (trace_file_tries
+      if (verbose
 	  && (cmdline_object_only_file_list.head
 	      || cmdline_object_only_archive_list.head))
 	{
