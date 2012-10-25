@@ -1,5 +1,10 @@
 2012-10-25  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ld-plugin/lto.exp (lto_run_tests): Move tmpdir/lto-15a.o
+	after tmpdir/liblto-15.a.
+
+2012-10-25  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/lto-8a.c (foo): New prototype.
 
 	* ld-plugin/pr13201.c: Include <stdlib.h>.
