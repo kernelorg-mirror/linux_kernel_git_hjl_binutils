@@ -1,5 +1,18 @@
 2012-10-25  H.J. Lu  <hongjiu.lu@intel.com>
 
+	* ld-plugin/lto-8a.c (foo): New prototype.
+
+	* ld-plugin/pr13201.c: Include <stdlib.h>.
+
+	* ld-plugin/pr13229.cc (call_something): Changed return type
+	to void.
+	(optimize_me_out): Likewise.
+	(optimize_me_out2): Likewise.
+	* ld-plugin/pr13244.c (do_nothing): Likewise.
+	(bar): Likewise.
+
+2012-10-25  H.J. Lu  <hongjiu.lu@intel.com>
+
 	* ld-plugin/lto.exp: Filter-out -Wp,-D_FORTIFY_SOURCE= from
 	CFLAGS and CXXFLAGS.
 
