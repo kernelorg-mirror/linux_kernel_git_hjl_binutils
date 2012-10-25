@@ -2435,6 +2435,7 @@ _bfd_elf_fix_symbol_flags (struct elf_link_hash_entry *h,
 			   struct elf_info_failed *eif)
 {
   const struct elf_backend_data *bed;
+  struct elf_link_hash_table *htab = elf_hash_table (eif->info);
 
   /* If this symbol was mentioned in a non-ELF file, try to set
      DEF_REGULAR and REF_REGULAR correctly.  This is the only way to
@@ -2478,8 +2479,12 @@ _bfd_elf_fix_symbol_flags (struct elf_link_hash_entry *h,
   else
     {
       /* If a plugin symbol is referenced from a non-IR file, mark
-	 the symbol as undefined.  */         
-      if (h->root.non_ir_ref
+	 the symbol as undefined, except for _GLOBAL_OFFSET_TABLE_,
+	 _PROCEDURE_LINKAGE_TABLE_ and _DYNAMIC.  */         
+      if (h != htab->hgot
+	  && h != htab->hplt
+	  && h != htab->hdynamic
+	  && h->root.non_ir_ref
 	  && (h->root.type == bfd_link_hash_defined
 	      || h->root.type == bfd_link_hash_defweak)
 	  && h->root.u.def.section->owner != NULL
@@ -2507,7 +2512,7 @@ _bfd_elf_fix_symbol_flags (struct elf_link_hash_entry *h,
     }
 
   /* Backend specific symbol fixup.  */
-  bed = get_elf_backend_data (elf_hash_table (eif->info)->dynobj);
+  bed = get_elf_backend_data (htab->dynobj);
   if (bed->elf_backend_fixup_symbol
       && !(*bed->elf_backend_fixup_symbol) (eif->info, h))
     return FALSE;
