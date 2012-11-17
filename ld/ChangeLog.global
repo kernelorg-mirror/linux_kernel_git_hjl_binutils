@@ -1,0 +1,7 @@
+2012-11-16  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld.texinfo: Document "-z global".
+
+	* emultempl/elf32.em (gld${EMULATION_NAME}_handle_option): Support
+	"-z global".
+	(gld${EMULATION_NAME}_list_options): Likewise.
