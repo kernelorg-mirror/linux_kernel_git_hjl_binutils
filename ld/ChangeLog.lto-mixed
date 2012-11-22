@@ -1,3 +1,13 @@
+2012-11-22  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* lexsup.c (parse_args): Don't check plugin_opt_plugin return.
+
+	* plugin.c (dl_error): New.
+	(plugin_opt_plugin): Change return type to void.  Stop on
+	dlopen error and report error with dl_error ().
+	(plugin_load_plugins): Stop on dlsym error and report error
+	with dl_error ().
+
 2012-10-20  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* ldlang.c (lang_process): Replace trace_file_tries with
