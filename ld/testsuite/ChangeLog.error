@@ -1,0 +1,4 @@
+2012-11-22  H.J. Lu  <hongjiu.lu@intel.com>
+
+	* ld-plugin/plugin-2.d: Update expected error message.
+	* ld-plugin/plugin-4.d: Likewise.
