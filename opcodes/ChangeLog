@@ -1,3 +1,26 @@
+2012-11-30  Oleg Raikhman  <oleg@adapteva.com>
+	    Joern Rennecke  <joern.rennecke@embecosm.com>
+
+	* epiphany-desc.c, epiphany-desc.h, epiphany-opc.c: Regenerate.
+
+2012-11-29  Roland McGrath  <mcgrathr@google.com>
+
+	* s390-mkopc.c (file_header): Add const.
+
+2012-11-29  David Holsgrove  <david.holsgrove@xilinx.com>
+
+	* microblaze-opc.h: Rename INST_TYPE_RD_R1_SPECIAL to
+	INST_TYPE_R1_R2_SPECIAL
+	* microblaze-dis.c (print_insn_microblaze): Same.
+
+2012-11-23  Alan Modra  <amodra@gmail.com>
+
+	* ppc-dis.c (ppc_parse_cpu): Add "sticky" param.  Track bits
+	set from ppc_opts.sticky in it.  Delete "retain_mask".
+	(powerpc_init_dialect): Choose default dialect from info->mach
+	before parsing -M options.  Handle more bfd_mach_ppc variants.
+	Update common default to power7.
+
 2012-11-21  David Holsgrove  <david.holsgrove@xilinx.com>
 
 	* microblaze-opc.h (op_code_struct): Add swapb, swaph Increase MAX_OPCODES.
@@ -37,7 +60,7 @@
 
 2012-11-14  Edgar E. Iglesias <edgar.iglesias@gmail.com>
 
-	* microblaze-opc.h: Increase MAX_OPCODES (op_code_struct):  add lbur, 
+	* microblaze-opc.h: Increase MAX_OPCODES (op_code_struct):  add lbur,
 	lhur, lwr, sbr, shr, swr
 	* microblaze-opcm.h (microblaze_instr): add lbur, lhur, lwr, sbr, shr,
 	swr

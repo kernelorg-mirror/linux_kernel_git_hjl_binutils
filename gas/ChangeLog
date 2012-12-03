@@ -1,3 +1,18 @@
+2012-11-29  David Holsgrove  <david.holsgrove@xilinx.com>
+
+	* config/tc-microblaze.c: Rename INST_TYPE_RD_R1_SPECIAL to
+	INST_TYPE_R1_R2_SPECIAL, don't set RD for wic.
+
+2012-11-28  Julian Brown  <julian@codesourcery.com>
+
+	* config/tc-arm.c (md_apply_fix): Fix conversion of BL to BLX for
+	local targets in Thumb mode.
+
+2012-11-23  Alan Modra  <amodra@gmail.com>
+
+	* config/tc-ppc.c (sticky): New var.
+	(md_parse_option, ppc_machine): Update ppc_parse_cpu calls.
+
 2012-11-21  Edgar E. Iglesias <edgar.iglesias@gmail.com>
 
 	* config/tc-microblaze.c (parse_reg): Parse REG_SLR, REG_SHR

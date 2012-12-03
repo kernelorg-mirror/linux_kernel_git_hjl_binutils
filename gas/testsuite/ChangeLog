@@ -1,3 +1,18 @@
+2012-11-28  Julian Brown  <julian@codesourcery.com>
+
+	* gas/arm/bl-local-2.s: New test.
+	* gas/arm/bl-local-2.d: New.
+
+2012-11-27  Roland McGrath  <mcgrathr@google.com>
+
+	* lib/gas-defs.exp (run_dump_test): If as options include
+	--compress-debug-sections and zlib is not available, report
+	the test as unsupported.
+
+2012-11-23  Alan Modra  <amodra@gmail.com>
+
+	* gas/ppc/astest2.d: Pass -Mppc to objdump.
+
 2012-11-21  David Holsgrove  <david.holsgrove@xilinx.com>
 
 	* gas/microblaze/allinsn.s: Add swapb, swaph
