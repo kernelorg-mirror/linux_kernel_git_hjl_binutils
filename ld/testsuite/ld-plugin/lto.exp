@@ -142,7 +142,7 @@ set lto_link_tests {
    {pr12760b.c} {} "libpr12760.a"}
   {"PR ld/12760"
    "-O2 -Wl,-e,foo -nostdlib -flto -fuse-linker-plugin tmpdir/pr12760a.o -Wl,--start-group tmpdir/libpr12760.a -Wl,--end-group" ""
-   {dummy.c} {} "pr12760.exe"}
+   {dummy.c} {} "pr12760.exe" "c" "warning: Bad bar"}
   {"Build libdummy.a PR ld/12942 (1)"
    "" "-flto -O2"
    {pr12942a.cc pr12942c.cc} {} "libdummy.a" "c++"}
