@@ -1253,10 +1253,11 @@ lang_init (bfd_boolean object_only)
 }
 
 void
-lang_finish (void)
+lang_finish (bfd_boolean object_only)
 {
   bfd_link_hash_table_free (link_info.output_bfd, link_info.hash);
-  bfd_hash_table_free (&lang_definedness_table);
+  if (!object_only)
+    bfd_hash_table_free (&lang_definedness_table);
   output_section_statement_table_free ();
 }
 
@@ -8914,7 +8915,7 @@ cmdline_emit_object_only_section (void)
   
   ldwrite ();
 
-  lang_finish ();
+  lang_finish (TRUE);
 
   if (! bfd_close (link_info.output_bfd))
     einfo (_("%P%F:%s: final close failed on object-only output: %E\n"),
