@@ -1,3 +1,36 @@
+2013-04-29  Nick Clifton  <nickc@redhat.com>
+
+	* dwarf.c (read_debug_line_header): New function.  Reads in a
+	header in a .debug_line section.
+	(display_debug_lines_raw): Use new function.  Handle fragmentary
+	.debug_line sections.
+	(display_debug_lines_decoded): Likewise.
+	* readelf.c (process_section_headers): Handle fragmenatry
+	.debug_line sections.
+	(display_debug_section): Likewise.
+
+2013-04-26  Ian Lance Taylor  <iant@google.com>
+
+	* MAINTAINERS: Add myself and Cary as gold maintainers.
+
+2013-04-08  Tom Tromey  <tromey@redhat.com>
+
+	* dwarf.c (process_debug_info): Check dwarf_cutoff_level.
+
+2013-04-08  Tom Tromey  <tromey@redhat.com>
+
+	* dwarf-mode.el: Bump version number.
+	(dwarf-mode): Remove autoload.
+	(dwarf-die-reference): Relax regexp.
+
+2013-04-05  Alan Modra  <amodra@gmail.com>
+
+	PR binutils/15324
+	* configure.in: Add strnlen to AC_CHECK_DECLS, sort.
+	* dwarf.c (strnlen): Provide fallback decl.
+	* config.in: Regnerate.
+	* configure: Regenerate.
+
 2013-03-29  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* dwarf.c (process_debug_info): Increment hdrptr by 8 after
