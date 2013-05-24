@@ -1,3 +1,80 @@
+2013-05-21  Alan Modra  <amodra@gmail.com>
+
+	PR ld/12982
+	* ld-plugin/pr12982.d: Fail if RWE GNU_STACK present.
+
+2013-05-21  Alan Modra  <amodra@gmail.com>
+
+	* ld-powerpc/export-class.exp (supports_ppc64): Delete.
+	(powerpc_export_class_test): Add "endian" param.
+	(abis): Add little-endian targets and test.
+	* ld-powerpc/powerpc-64-export-class.xd: Update for little-endian.
+
+2013-05-10  Joel Brobecker  <brobecker@adacore.com>
+
+	* ld-powerpc/aix-core-sec-1.hd, ld-powerpc/aix-core-sec-2.hd,
+	ld-powerpc/aix-core-sec-3.hd: Adjust expected section flags
+	for section .loader.
+
+2013-05-03  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	PR ld/15365
+	* ld-elf/ehdr_start.d: Expect __ehdr_start to be STB_LOCAL.
+	* ld-mips-elf/ehdr_start-1.nd: New test.
+	* ld-mips-elf/ehdr_start-2.nd: New test.
+	* ld-mips-elf/ehdr_start-1.ld: New test linker script.
+	* ld-mips-elf/ehdr_start-2.ld: New test linker script.
+	* ld-mips-elf/ehdr_start-new.s: New test source.
+	* ld-mips-elf/ehdr_start-o32.s: New test source.
+	* ld-mips-elf/mips-elf.exp: Run the new tests.
+
+2013-05-03  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* ld-elf/provide-hidden-s.nd: New test.
+	* ld-elf/provide-hidden-abs.nd: New test.
+	* ld-elf/provide-hidden-def.nd: New test.
+	* ld-elf/provide-hidden-dyn.nd: New test.
+	* ld-elf/provide-hidden-sec.nd: New test.
+	* ld-elf/provide-hidden-dynabs.nd: New test.
+	* ld-elf/provide-hidden-dynsec.nd: New test.
+	* ld-elf/provide-hidden-s.ld: New test linker script.
+	* ld-elf/provide-hidden-1.ld: New test linker script.
+	* ld-elf/provide-hidden-2.ld: New test linker script.
+	* ld-elf/provide-hidden-1.s: New test source.
+	* ld-elf/provide-hidden-2.s: New test source.
+	* ld-elf/provide-hidden-3.s: New test source.
+	* ld-elf/provide-hidden-4.s: New test source.
+	* ld-elf/provide-hidden.exp: New test script.
+
+2013-05-02  Nick Clifton  <nickc@redhat.com>
+
+	* ld-elf/flags1.d: Expect this test to pass on the MSP430.
+	* ld-elf/init-fini-arrays.d: Expect this test to fail on the
+	MSP430.
+	* ld-elf/merge.d: Expect this test to pass on the MSP430.
+	* ld-elf/sec64k.exp: Skip these tests for the MSP430.
+	* ld-gc/pr13683.d: Expect this test to fail on the MSP430.
+	* ld-srec/srec.exp: Expect these tests to fail on the MSP430.
+	* ld-undefined/undefined.exp: Expect the UNDEFINED LINE test to
+	fail on the MSP430.
+
+2013-05-01  Maciej W. Rozycki  <macro@codesourcery.com>
+
+	* lib/ld-lib.exp (check_shared_lib_support): Also exclude
+	mips*-*-elf.
+
+2013-04-30  Hans-Peter Nilsson  <hp@axis.com>
+
+	* lib/ld-lib.exp (check_shared_lib_support): Match cris*-*-elf as
+	a negative pattern instead of cris*-*-*.
+
+2013-04-30  Will Newton  <will.newton@linaro.org>
+
+	* ld-arm/arm-elf.exp: Use linker script for IFUNC test 17.
+	* ld-arm/ifunc-17.dd: Update offsets for linker script.
+	* ld-arm/ifunc-17.gd: Likewise.
+	* ld-arm/ifunc-17.rd: Likewise.
+
 2013-04-29  Will Newton  <will.newton@linaro.org>
 
 	* ld-arm/arm-elf.exp: Add IFUNC test 17.

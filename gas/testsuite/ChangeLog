@@ -1,3 +1,113 @@
+2013-05-23  Andreas Krebbel  <Andreas.Krebbel@de.ibm.com>
+
+	* gas/s390/zarch-zEC12.d: Adjust length operands for cdzt, cxzt,
+	czdt, and czxt.
+	* gas/s390/zarch-zEC12.d: Likewise.
+
+2013-05-22  Jürgen Urban  <JuergenUrban@gmx.de>
+
+	* gas/mips/r5900-full.s, gas/mips/r5900-full.d: Add tests for LQ
+	and SQ macros.
+	* gas/mips/r5900-vu0.s, gas/mips/r5900-vu0.d: New test.
+	* gas/mips/mips.exp: Run it.
+
+2013-05-21  Alan Modra  <amodra@gmail.com>
+
+	* gas/ppc/vsx2.d: Ignore trailing padding.
+
+2013-05-20  Peter Bergner <bergner@vnet.ibm.com>
+
+	* gas/ppc/altivec2.d <bcdadd., bcdadd., vaddcuq, vaddecuq, vaddeuqm,
+	vaddudm, vadduqm, vbpermq, vcipher, vcipherlast, vclzb, vclzd, vclzh,
+	vclzw, vcmpequd, vcmpequd., vcmpgtsd, vcmpgtsd., vcmpgtud, vcmpgtud.,
+	veqv, vgbbd, vmaxsd, vmaxud, vminsd, vminud, vmrgew, vmrgow, vmulesw,
+	vmuleuw, vmulosw, vmulouw, vmuluwm, vnand, vncipher, vncipherlast,
+	vorc, vpermxor, vpksdss, vpksdus, vpkudum, vpkudus, vpmsumb, vpmsumd,
+	vpmsumh, vpmsumw, vpopcntb, vpopcntd, vpopcnth, vpopcntw, vrld, vsbox,
+	vshasigmad, vshasigmaw, vsld, vsrad, vsrd, vsubcuq, vsubecuq, vsubeuqm,
+	vsubudm, vsubuqm, vupkhsw, vupklsw>: Add new tests.
+	* gas/ppc/altivec2.s: Likewise.
+	* gas/ppc/power8.d <bcdadd., bcdsub., bctar, bctarl, clrbhrb, fmrgew,
+	fmrgow, lqarx, lxsiwax, lxsiwzx, lxsspx, mfbhrbe, mfvsrd, mfvsrwz,
+	msgclrp, msgsndp, mtsle, mtvsrd, mtvsrwa, mtvsrwz, pbt., rfebb,
+	stqcx., stxsiwx, stxsspx, vaddcuq, vaddecuq, vaddeuqm, vaddudm,
+	vadduqm, vbpermq, vcipher, vcipherlast, vclzb, vclzd, vclzh, vclzw,
+	vcmpequd, vcmpequd., vcmpgtsd, vcmpgtsd., vcmpgtud, vcmpgtud., veqv,
+	vgbbd, vmaxsd, vmaxud, vminsd, vminud, vmrgow, vmulesw, vmuleuw,
+	vmulosw, vmulouw, vmuluwm, vnand, vncipher, vncipherlast, vorc,
+	vpermxor, vpksdss, vpksdus, vpkudum, vpkudus, vpmsumb, vpmsumd,
+	vpmsumh, vpmsumw, vpopcntb, vpopcntd, vpopcnth, vpopcntw, vrld, vsbox,
+	vshasigmad, vshasigmaw, vsld, vsrad, vsrd, vsubcuq, vsubecuq, vsubeuqm,
+	vsubuqm, vupkhsw, vupklsw, waitasec, xsaddsp, xscvdpspn, xscvspdpn,
+	xscvsxdsp, xscvuxdsp, xsdivsp, xsmaddasp, xsmaddmsp, xsmsubasp,
+	xsmsubmsp, xsmulsp, xsnmaddasp, xsnmaddmsp, xsnmsubasp, xsnmsubmsp,
+	xsresp, xsrsp, xsrsqrtesp, xssqrtsp, xssubsp, xxleqv, xxlnand,
+	xxlorc>: Add new tests.
+	* gas/ppc/power8.s Likewise.
+	* gas/ppc/vsx.d <lxvd2x, stxvd2x>: Add new tests.
+	* gas/ppc/vsx.s Likewise.
+	* gas/ppc/vsx2.d: New test file.
+	* gas/ppc/vsx2.s: Likewise.
+	* gas/ppc/ppc.exp: Run it.
+
+2013-05-16  Tristan Gingold  <gingold@adacore.com>
+
+	* gas/ppc/ppc.exp: Do not run simpshft on aix.
+
+2013-05-16  Nick Clifton  <nickc@redhat.com>
+
+	* gas/msp430/opcodes.s: Use correct value for .arch pseudo.
+	* gas/msp430/msp430x.d: Use correct value for -mcpu option.
+
+2013-05-13  Yufeng Zhang  <yufeng.zhang@arm.com>
+
+	* gas/aarch64/diagnostic.s: Update.
+	* gas/aarch64/diagnostic.l: Ditto.
+	* gas/aarch64/movi.s: Add new tests.
+	* gas/aarch64/movi.d: Update.
+
+2013-05-09  Andrew Pinski  <apinski@cavium.com>
+
+	* gas/mips/mips.exp: Run virt and virt64 testcases.
+	* gas/mips/virt.d: New file.
+	* gas/mips/virt.s: New file.
+	* gas/mips/virt64.d: New file.
+	* gas/mips/virt64.s: New file.
+
+2013-05-04  Richard Sandiford  <rdsandiford@googlemail.com>
+
+	* gas/mips/micromips-warn-branch-delay.d: Use numeric registers.
+
+2013-05-02  Richard Sandiford  <rdsandiford@googlemail.com>
+
+	* gas/mips/mips16-stabs.s, gas/mips/mips16-stabs.d: New test.
+	* gas/mips/mips.exp: Run it.
+
+2013-05-02  Nick Clifton  <nickc@redhat.com>
+
+	* gas/all/gas.exp: Skip the DIFF1 test for the MSP430.
+	Expect the FORWARD test to pass for the MSP430.
+	Skip the REDEF tests for the MSP430.
+	Expect the 930509A test to fail for the MSP430.
+	* gas/all/sleb128-4.d: Skip for the MSP430.
+	* gas/elf/elf.exp: Set target_machine to msp430 for the MSP430.
+	Skip the EHOPT0 test for the MSP430.
+	Skip the REDEF and EQU-RELOC tests for the MSP430.
+	* gas/elf/section2.e-msp430: New file.
+	* gas/lns/lns-big-delta.d: Remove expectation of 20-bit
+	addresses.
+	* gas/lns/lns.exp: Use alternate LNS COMMON test for the MSP430.
+	* gas/msp430/msp430x.s: New test.
+	* gas/msp430/msp430x.d: Expected disassembly.
+	* gas/msp430/msp430.exp: Run new test.
+	* gas/msp430/opcode.d: Update expected disassembly.
+
+2013-04-30  Chao-ying Fu  <Chao-ying.Fu@imgtec.com>
+
+	* gas/mips/ext-ill.s: New file.
+	* gas/mips/ext-ill.l: New file.
+	* gas/mips/mips.exp: Run new tests.
+
 2013-04-29  Nick Clifton  <nickc@redhat.com>
 
 	* gas/elf/dwarf2-3.d: Fix expected readelf output.
